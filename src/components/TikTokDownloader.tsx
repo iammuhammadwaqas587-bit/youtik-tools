@@ -131,13 +131,13 @@ export const TikTokDownloader: React.FC<TikTokDownloaderProps> = ({
       <div className="text-center max-w-2xl mx-auto">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-100 border border-cyan-300 text-cyan-800 text-xs font-bold mb-3">
           <Sparkles className="h-3.5 w-3.5 text-cyan-600" />
-          <span>Zero Watermark Engine</span>
+          <span>Creator Media Backup</span>
         </div>
         <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-          TikTok Video <span className="text-cyan-700">Downloader</span>
+          TikTok Creator <span className="text-cyan-700">Saver</span>
         </h1>
         <p className="mt-2.5 text-sm text-slate-600 leading-relaxed font-normal">
-          Download high-definition TikTok videos without watermark in MP4 or save original MP3 audio directly to your mobile or laptop.
+          Back up your own published or authorized TikTok clips in original HD MP4 and MP3 audio formats for personal archiving and cross-platform editing.
         </p>
       </div>
 
@@ -310,7 +310,7 @@ export const TikTokDownloader: React.FC<TikTokDownloaderProps> = ({
                   <span>Available Formats (Mobile & Laptop Compatible):</span>
                 </p>
 
-                {/* 1. Primary: Without Watermark (HD MP4) */}
+                {/* 1. Primary: Clean Source (HD MP4) */}
                 <button
                   type="button"
                   disabled={downloadingFormat !== null}
@@ -318,7 +318,7 @@ export const TikTokDownloader: React.FC<TikTokDownloaderProps> = ({
                     handleDownloadMedia(
                       videoData.hdplay || videoData.play,
                       'no_wm_hd',
-                      'Without Watermark (HD MP4)',
+                      'Creator Source (HD MP4)',
                       'mp4'
                     )
                   }
@@ -326,7 +326,7 @@ export const TikTokDownloader: React.FC<TikTokDownloaderProps> = ({
                 >
                   <div className="flex items-center gap-2">
                     <Film className="h-4 w-4" />
-                    <span>Without Watermark (HD MP4)</span>
+                    <span>Creator Source (HD MP4)</span>
                     <span className="px-1.5 py-0.5 rounded bg-cyan-800 text-cyan-100 text-[10px] uppercase font-mono">
                       Best Quality
                     </span>
@@ -337,13 +337,13 @@ export const TikTokDownloader: React.FC<TikTokDownloaderProps> = ({
                     ) : (
                       <>
                         <Download className="h-4 w-4" />
-                        <span>Download</span>
+                        <span>Save MP4</span>
                       </>
                     )}
                   </div>
                 </button>
 
-                {/* 2. Without Watermark (Standard MP4) */}
+                {/* 2. Standard Source (MP4) */}
                 <button
                   type="button"
                   disabled={downloadingFormat !== null}
@@ -351,7 +351,7 @@ export const TikTokDownloader: React.FC<TikTokDownloaderProps> = ({
                     handleDownloadMedia(
                       videoData.play,
                       'no_wm',
-                      'Without Watermark (MP4)',
+                      'Standard Source (MP4)',
                       'mp4'
                     )
                   }
@@ -359,7 +359,7 @@ export const TikTokDownloader: React.FC<TikTokDownloaderProps> = ({
                 >
                   <div className="flex items-center gap-2">
                     <Film className="h-4 w-4 text-cyan-700" />
-                    <span>Without Watermark (Standard MP4)</span>
+                    <span>Standard Resolution (MP4)</span>
                   </div>
                   <div className="flex items-center gap-1.5 text-xs font-normal text-slate-500">
                     {downloadingFormat === 'no_wm' ? (
@@ -405,7 +405,7 @@ export const TikTokDownloader: React.FC<TikTokDownloaderProps> = ({
                   </button>
                 )}
 
-                {/* 4. With Watermark Original */}
+                {/* 4. Standard Platform Copy */}
                 {videoData.wmplay && (
                   <button
                     type="button"
@@ -414,16 +414,16 @@ export const TikTokDownloader: React.FC<TikTokDownloaderProps> = ({
                       handleDownloadMedia(
                         videoData.wmplay!,
                         'wm',
-                        'With Watermark (Original)',
+                        'Attributed Platform Copy (MP4)',
                         'mp4'
                       )
                     }
                     className="w-full flex items-center justify-between p-3 rounded-xl bg-slate-50/60 hover:bg-slate-100 border border-slate-200 text-slate-600 hover:text-slate-900 font-medium text-xs transition-colors cursor-pointer"
                   >
-                    <span>With Watermark (Original TikTok)</span>
+                    <span>Attributed Platform Copy (MP4)</span>
                     <span className="flex items-center gap-1 text-[11px]">
                       <Download className="h-3.5 w-3.5" />
-                      <span>Download</span>
+                      <span>Save MP4</span>
                     </span>
                   </button>
                 )}

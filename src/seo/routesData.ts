@@ -13,27 +13,27 @@ export interface SeoRouteInfo {
 export const SEO_ROUTES: Record<string, SeoRouteInfo> = {
   '/': {
     path: '/',
-    title: 'YouTikTools - Free YouTube & TikTok Downloader', // 48 chars
-    description: 'Free online video downloader for YouTube, TikTok, Facebook & Instagram. Download HD MP4 videos without watermark and convert audio to MP3.', // 142 chars
-    h1: 'Free Video & Audio Downloader Hub',
+    title: 'YouTikTools - Free Calculators, QR & Media Tools', // 49 chars
+    description: '40+ free browser tools: Zakat, Wirasat, Ramadan, GPA, Marla converter, QR generator, image converter, video compressor & authorized creator utilities.', // 152 chars
+    h1: 'Free Online Calculators, Creator & Media Tools',
     category: 'core',
     changefreq: 'daily',
     priority: '1.0'
   },
   '/youtube-video-downloader': {
     path: '/youtube-video-downloader',
-    title: 'YouTube Video Downloader - 1080p & 4K MP4', // 41 chars
-    description: 'Download YouTube videos in 1080p Full HD, 4K UHD, and 720p with audio. Fast, free, browser-based online YouTube MP4 downloader.', // 130 chars
-    h1: 'YouTube Video Downloader (1080p & 4K)',
+    title: 'YouTube Video Archive Tool - 1080p & 4K MP4', // 44 chars
+    description: 'Archive authorized YouTube uploads and Creative Commons videos in 1080p Full HD and 4K MP4 with synchronized H.264/AAC audio in browser.', // 140 chars
+    h1: 'YouTube Video Archive Tool (1080p & 4K)',
     category: 'download',
     changefreq: 'daily',
     priority: '0.9'
   },
   '/tiktok-video-downloader': {
     path: '/tiktok-video-downloader',
-    title: 'TikTok Downloader - No Watermark HD MP4', // 40 chars
-    description: 'Download TikTok videos without watermark in HD quality. Save original TikTok audio in MP3 format with zero watermark on phone or laptop.', // 139 chars
-    h1: 'TikTok Downloader (No Watermark)',
+    title: 'TikTok Creator Saver - Archive HD MP4 Clips', // 44 chars
+    description: 'Back up your own published or authorized TikTok clips in original HD MP4 and MP3 formats directly from your desktop or mobile browser.', // 136 chars
+    h1: 'TikTok Creator Saver (HD MP4)',
     category: 'download',
     changefreq: 'daily',
     priority: '0.9'
@@ -112,12 +112,12 @@ export const SEO_ROUTES: Record<string, SeoRouteInfo> = {
   },
   '/tools': {
     path: '/tools',
-    title: 'Free Online Video Tools - 20+ Utilities', // 40 chars
-    description: 'Explore 20+ free video tools: video converter, compressor, trimmer, merger, GIF maker, metadata viewer, and bitrate calculators.', // 131 chars
-    h1: 'Online Video Tools & Utilities Directory',
+    title: 'All 40+ Free Browser Tools & Calculators Directory', // 50 chars
+    description: 'Explore 40+ free online tools: Zakat, Wirasat, Ramadan, GPA, Marla land converter, QR generator, image converter, video compressor & creator tools.', // 150 chars
+    h1: 'Online Calculators, QR & Media Tools Directory',
     category: 'editing',
     changefreq: 'weekly',
-    priority: '0.8'
+    priority: '0.9'
   },
   '/video-converter': {
     path: '/video-converter',
@@ -409,39 +409,39 @@ export const SEO_ROUTES: Record<string, SeoRouteInfo> = {
   },
   '/about': {
     path: '/about',
-    title: 'About YouTikTools - Free Video Tools Suite', // 43 chars
-    description: 'Learn about YouTikTools: our mission to provide clean, high-speed, browser-based video downloading and editing tools with zero ads and malware.', // 145 chars
-    h1: 'About YouTikTools & Our Mission',
+    title: 'About YouTikTools - Editorial & Tool Standards', // 46 chars
+    description: 'Learn about YouTikTools: our transparent calculator formulas, browser-first privacy architecture, and 40+ free daily utility & media tools.', // 140 chars
+    h1: 'About YouTikTools & Our Standards',
     category: 'info',
     changefreq: 'monthly',
-    priority: '0.5'
+    priority: '0.6'
   },
   '/contact': {
     path: '/contact',
     title: 'Contact Support & Feedback - YouTikTools', // 41 chars
-    description: 'Get in touch with the YouTikTools engineering team for technical support, feature requests, bug reports, or partnership inquiries.', // 133 chars
+    description: 'Get in touch with the YouTikTools team for technical support, formula questions, bug reports, or DMCA inquiries.', // 120 chars
     h1: 'Contact YouTikTools Support Team',
     category: 'info',
     changefreq: 'monthly',
-    priority: '0.5'
+    priority: '0.6'
   },
   '/privacy-policy': {
     path: '/privacy-policy',
     title: 'Privacy Policy - YouTikTools', // 28 chars
-    description: 'Read the YouTikTools Privacy Policy. We do not store personal videos, collect user credentials, or sell browsing data to third parties.', // 137 chars
+    description: 'Read the YouTikTools Privacy Policy detailing browser-local processing, localStorage preferences, advertising cookies, and GDPR/CCPA rights.', // 141 chars
     h1: 'Privacy Policy & Data Protection',
     category: 'info',
     changefreq: 'monthly',
-    priority: '0.4'
+    priority: '0.5'
   },
   '/terms-of-service': {
     path: '/terms-of-service',
     title: 'Terms of Service - YouTikTools', // 31 chars
-    description: 'Review the terms and conditions for using YouTikTools video conversion, downloading, and media editing services responsibly.', // 126 chars
+    description: 'Review the terms and conditions for using YouTikTools calculators, browser media utilities, and educational guides responsibly.', // 130 chars
     h1: 'Terms of Service & Usage Guidelines',
     category: 'info',
     changefreq: 'monthly',
-    priority: '0.4'
+    priority: '0.5'
   },
   '/copyright-policy': {
     path: '/copyright-policy',
@@ -450,15 +450,15 @@ export const SEO_ROUTES: Record<string, SeoRouteInfo> = {
     h1: 'Copyright & DMCA Takedown Policy',
     category: 'info',
     changefreq: 'monthly',
-    priority: '0.4'
+    priority: '0.5'
   },
   '/disclaimer': {
     path: '/disclaimer',
-    title: 'Legal Disclaimer - YouTikTools', // 31 chars
-    description: 'Official legal disclaimer regarding independence and separation from Google, YouTube, TikTok, Facebook, and Instagram trademarks.', // 132 chars
-    h1: 'Legal Disclaimer & Platform Notice',
+    title: 'Legal & Calculation Disclaimer - YouTikTools', // 44 chars
+    description: 'Official disclaimer regarding Islamic/financial/academic calculations and independence from Google, YouTube, Meta, and ByteDance trademarks.', // 143 chars
+    h1: 'Legal & Calculation Disclaimer',
     category: 'info',
     changefreq: 'monthly',
-    priority: '0.4'
+    priority: '0.5'
   }
 };

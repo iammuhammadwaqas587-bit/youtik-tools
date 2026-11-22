@@ -55,44 +55,33 @@ export const AdSlot: React.FC<AdSlotProps> = ({
     }
   };
 
+  if (!effectiveClient) {
+    return null;
+  }
+
   return (
     <aside 
       aria-label="Advertisement"
       className={`my-6 w-full ${getContainerStyle()} ${className}`}
     >
       <div className="rounded-2xl border border-slate-200/80 bg-slate-50/60 p-3 sm:p-4 flex flex-col items-center justify-center text-center transition-all overflow-hidden">
-        {/* Google AdSense Policy Mandated Label */}
         <div className="flex items-center gap-1.5 mb-2 select-none">
           <span className="text-[10px] uppercase font-mono tracking-wider text-slate-400 font-bold">
             Advertisement
           </span>
         </div>
 
-        {/* Real AdSense Unit or Placeholder */}
-        {effectiveClient ? (
-          <div className="w-full flex items-center justify-center overflow-hidden">
-            <ins
-              ref={adRef}
-              className="adsbygoogle"
-              style={{ display: 'block', width: '100%' }}
-              data-ad-client={effectiveClient}
-              data-ad-slot={slotId}
-              data-ad-format="auto"
-              data-full-width-responsive="true"
-            />
-          </div>
-        ) : (
-          <div className="w-full flex items-center justify-center py-4 px-2 text-slate-400 text-xs">
-            <div className="text-center space-y-1">
-              <span className="inline-block text-[11px] text-slate-400 font-medium">
-                Google AdSense Space
-              </span>
-              <p className="text-[10px] text-slate-400/80 max-w-xs mx-auto">
-                Clean, non-intrusive ad placement complying with Google Better Ads Standards.
-              </p>
-            </div>
-          </div>
-        )}
+        <div className="w-full flex items-center justify-center overflow-hidden">
+          <ins
+            ref={adRef}
+            className="adsbygoogle"
+            style={{ display: 'block', width: '100%' }}
+            data-ad-client={effectiveClient}
+            data-ad-slot={slotId}
+            data-ad-format="auto"
+            data-full-width-responsive="true"
+          />
+        </div>
       </div>
     </aside>
   );

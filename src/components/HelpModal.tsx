@@ -29,30 +29,30 @@ export const HelpModal: React.FC<HelpModalProps> = ({ isOpen, onClose }) => {
           <div className="space-y-1">
             <h4 className="font-bold text-slate-900 flex items-center gap-1.5 text-sm">
               <Zap className="h-4 w-4 text-red-600" />
-              1. Paste Any YouTube or TikTok Link
+              1. Pick Any Calculator or Utility
             </h4>
             <p className="pl-5 leading-relaxed">
-              Copy standard watch URLs, short links (<code className="text-slate-800 font-semibold bg-slate-100 px-1 py-0.5 rounded">youtu.be</code>, <code className="text-slate-800 font-semibold bg-slate-100 px-1 py-0.5 rounded">tiktok.com</code>), or Shorts. Press <kbd className="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-300 text-[10px] text-slate-800">Ctrl+K</kbd> to quick-focus.
+              Open our Islamic, academic, property, or media utilities directly from the navigation bar, or paste an authorized creator URL into a media inspector. Press <kbd className="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-300 text-[10px] text-slate-800">Ctrl+K</kbd> to quick-focus.
             </p>
           </div>
 
           <div className="space-y-1">
             <h4 className="font-bold text-slate-900 flex items-center gap-1.5 text-sm">
               <ShieldCheck className="h-4 w-4 text-emerald-600" />
-              2. Select Quality & Format
+              2. Configure Format &amp; Local Standards
             </h4>
             <p className="pl-5 leading-relaxed">
-              Choose from recommended 360p MP4, Full HD 1080p, or TikTok without watermark. All video streams are formatted in H.264 + AAC MP4 to run smoothly on both mobile phones and laptops.
+              Choose your preferred regional standards (Nisab, Marla size, university GPA scale, or Hanafi timings) or H.264 + AAC MP4 / Canvas image export settings right inside your browser.
             </p>
           </div>
 
           <div className="space-y-1">
             <h4 className="font-bold text-slate-900 flex items-center gap-1.5 text-sm">
               <Terminal className="h-4 w-4 text-cyan-600" />
-              3. Save Straight to Device
+              3. Export or Print Locally
             </h4>
             <p className="pl-5 leading-relaxed">
-              Downloads complete directly to your Downloads folder or phone Camera Roll. Zero adware, zero toolbars, 100% free forever.
+              Results, schedules, and converted files export directly from your browser to your device without mandatory account sign-ups or desktop software installation.
             </p>
           </div>
         </div>

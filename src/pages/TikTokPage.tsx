@@ -46,12 +46,12 @@ export const TikTokPage: React.FC<TikTokPageProps> = ({
         <ResponsibleUseNotice variant="compact" />
       </div>
 
-      {/* High-Impact SEO Strategy Section for TikTok No Watermark */}
+      {/* Creator Archival & Compatibility Overview */}
       <section className="max-w-4xl mx-auto space-y-10 px-4 text-slate-700 text-xs sm:text-sm leading-relaxed">
         {/* Feature comparison */}
         <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm">
           <h2 className="text-lg sm:text-xl font-bold text-slate-900 mb-4">
-            Why Download TikTok Videos with YouTik?
+            Creator Backup &amp; Media Compatibility Features
           </h2>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
@@ -59,9 +59,9 @@ export const TikTokPage: React.FC<TikTokPageProps> = ({
               <div className="w-8 h-8 rounded-lg bg-cyan-100 text-cyan-800 font-bold flex items-center justify-center">
                 <Sparkles className="h-4 w-4" />
               </div>
-              <h3 className="font-bold text-slate-900 text-sm">True Zero Watermark</h3>
+              <h3 className="font-bold text-slate-900 text-sm">Clean Creator Archives</h3>
               <p className="text-xs text-slate-600">
-                YouTik bypasses the watermark encoding pipeline, pulling the original camera-uploaded stream directly from TikTok content delivery networks.
+                Retrieve standard H.264 MP4 backups of your own published clips or authorized public posts for cross-platform editing.
               </p>
             </div>
 
@@ -69,9 +69,9 @@ export const TikTokPage: React.FC<TikTokPageProps> = ({
               <div className="w-8 h-8 rounded-lg bg-cyan-100 text-cyan-800 font-bold flex items-center justify-center">
                 <Music className="h-4 w-4" />
               </div>
-              <h3 className="font-bold text-slate-900 text-sm">Direct MP3 Audio</h3>
+              <h3 className="font-bold text-slate-900 text-sm">Standard MP3 Audio</h3>
               <p className="text-xs text-slate-600">
-                Need that viral trending background sound? Download the isolated soundtrack as an uncompressed MP3 audio file with one click.
+                Export original creator voiceovers or licensed soundtrack tracks as clean MP3 files for podcasting or accessibility transcripts.
               </p>
             </div>
 
@@ -79,9 +79,9 @@ export const TikTokPage: React.FC<TikTokPageProps> = ({
               <div className="w-8 h-8 rounded-lg bg-cyan-100 text-cyan-800 font-bold flex items-center justify-center">
                 <Film className="h-4 w-4" />
               </div>
-              <h3 className="font-bold text-slate-900 text-sm">HD 1080p Quality</h3>
+              <h3 className="font-bold text-slate-900 text-sm">Original Source Resolution</h3>
               <p className="text-xs text-slate-600">
-                Unlike converters that downsample video to 480p, YouTik delivers the highest available resolution uploaded by the creator.
+                Preserves native 1080×1920 vertical framing and frame rate so backed-up clips look crisp in timeline editors.
               </p>
             </div>
           </div>
@@ -90,14 +90,14 @@ export const TikTokPage: React.FC<TikTokPageProps> = ({
         {/* How to save to camera roll on iPhone and Android */}
         <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-3">
           <h2 className="text-lg sm:text-xl font-bold text-slate-900">
-            How to Save TikTok Videos to Camera Roll (iPhone & Android)
+            How to Save Archived Clips to Camera Roll (iPhone &amp; Android)
           </h2>
           <div className="space-y-2 text-xs text-slate-600">
             <p>
-              <strong>iPhone / iPad (iOS Safari):</strong> Open Safari, paste the TikTok link into YouTik, and tap <em>"Without Watermark (HD MP4)"</em>. Safari will display a download prompt. Tap <em>"Download"</em>. Once finished, tap the Safari download arrow in the address bar, open the video, tap <em>"Share"</em>, and choose <strong>"Save Video"</strong> to place it directly in your Photos camera roll.
+              <strong>iPhone / iPad (iOS Safari):</strong> Open Safari, paste an authorized clip URL into YouTikTools, and start the MP4 export. Once finished, tap the Safari download arrow in the address bar, open the video, tap <em>&quot;Share&quot;</em>, and choose <strong>&quot;Save Video&quot;</strong> to store it in Photos.
             </p>
             <p>
-              <strong>Android (Google Chrome):</strong> Paste the link and tap download. The MP4 file saves instantly to your <em>Downloads</em> folder and is immediately visible in Google Photos and Samsung Gallery.
+              <strong>Android (Google Chrome):</strong> Paste the authorized link and select MP4. The file saves directly into your device&apos;s <em>Downloads</em> folder and appears in Google Photos or Samsung Gallery.
             </p>
           </div>
         </div>

@@ -8,28 +8,28 @@ interface FaqItem {
 
 const FAQ_LIST: FaqItem[] = [
   {
-    question: "How do I download YouTube videos in 1080p Full HD or 4K with audio?",
-    answer: "Copy the YouTube video link, paste it into the YouTikTools search bar above, and click Download. In the format menu, choose '1080p MP4' or '4K'. YouTikTools automatically multiplexes (merges) the separate video and audio streams into a single universally compatible MP4 file so you never get a silent video."
+    question: "Are my photos, videos, and calculator entries kept private?",
+    answer: "Yes. Tools such as the Image Format Converter, Video Compressor, Video Trimmer, QR Code Generator, Zakat Calculator, Wirasat Calculator, and GPA Calculator run locally inside your browser. Your personal documents, photos, and financial numbers stay on your own device."
   },
   {
-    question: "How can I download TikTok videos without any watermark?",
-    answer: "On TikTok, tap 'Share' > 'Copy Link' on your desired clip. Open YouTikTools's TikTok Downloader (/tiktok-video-downloader) and paste the link. Click 'Without Watermark (HD MP4)'. YouTikTools retrieves the original source stream directly from the CDN without the logo watermark or username stamp."
+    question: "Do I need an account or paid subscription to use YouTikTools?",
+    answer: "No. Every calculator, converter, QR tool, and Knowledge Hub guide on YouTikTools is free to access directly in your web browser without registration, credit cards, or desktop software downloads."
   },
   {
-    question: "Will the downloaded videos play smoothly on my laptop and smartphone?",
-    answer: "Yes, 100%. All video streams are formatted in standard H.264 (AVC) video with AAC audio inside an MP4 container. This is the universal standard recognized natively by Windows Media Player, macOS QuickTime, iPhone/iPad Safari & Photos, and all Android devices without needing any external codec packs."
+    question: "Which standards do the Islamic and Pakistani calculators follow?",
+    answer: "Our Prayer Times and Ramadan Timetable default to the University of Islamic Sciences, Karachi calculation method and Hanafi Asr timing. Our Zakat Calculator supports both Silver (52.5 tola / 612.36 g) and Gold (7.5 tola / 87.48 g) Nisab, our Wirasat Calculator models Sunni Hanafi inheritance rules, and our Land Area Converter supports both 272.25 and 225 sq ft Marla conventions."
   },
   {
-    question: "Can I convert YouTube videos to MP3 audio in 320 kbps studio quality?",
-    answer: "Absolutely. Head to the 'Audio (MP3)' section (/youtube-to-mp3), paste any YouTube link, and select 'MP3 · 320 kbps'. YouTikTools will extract the audio track at maximum fidelity with balanced equalization, perfect for music, podcasts, and speeches."
+    question: "Can I convert iPhone HEIC or WebP images without uploading them?",
+    answer: "Yes. Open the Image Format Converter (/image-converter) to batch-convert HEIC, WebP, AVIF, PNG, JPG, BMP, and ICO files offline inside your browser using HTML5 Canvas, automatically stripping sensitive camera EXIF location metadata."
   },
   {
-    question: "Is YouTikTools completely free to use?",
-    answer: "Yes, YouTikTools is 100% free with unlimited downloads. There is no software to install, no account registration required, and no hidden subscription fees."
+    question: "What are the usage rules for URL-based video and caption tools?",
+    answer: "URL utilities such as the YouTube Player, Subtitles & Captions Downloader, Thumbnail Downloader, and Media Extractor are intended strictly for content you own, Creative Commons / public-domain material, accessibility transcripts, and authorized educational workflows."
   },
   {
-    question: "Can I download videos on iPhone and iPad?",
-    answer: "Yes. In Safari on iOS 13 and newer, simply paste the video URL and tap download. Safari will prompt you with 'Do you want to download this file?', and it will save directly into your Files app or Photos camera roll."
+    question: "Does YouTikTools work on mobile phones as well as laptops?",
+    answer: "Yes. Every tool and Knowledge Hub guide adapts smoothly to iOS Safari, Android Chrome, and desktop browsers, with printable A4 schedules and local file exports."
   }
 ];
 
@@ -43,15 +43,15 @@ export const FaqSection: React.FC = () => {
   return (
     <section className="mt-16 pt-12 border-t border-slate-200 max-w-4xl mx-auto px-4">
       <div className="text-center max-w-xl mx-auto mb-10">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-50 border border-red-200 text-red-700 text-xs font-bold mb-2">
-          <HelpCircle className="h-3.5 w-3.5 text-red-600" />
+        <div className="flex items-center justify-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-red-600 mb-2">
+          <HelpCircle className="h-3.5 w-3.5" />
           <span>Frequently Asked Questions</span>
         </div>
         <h3 className="text-2xl font-extrabold text-slate-900 tracking-tight">
-          Everything You Need to Know About YouTikTools
+          Common Questions About YouTikTools
         </h3>
-        <p className="text-xs text-slate-500 mt-2">
-          Common questions regarding YouTube 1080p extraction, TikTok watermark removal, and device playback.
+        <p className="text-xs text-slate-600 mt-2">
+          Answers on browser privacy, calculator methodology, media formats, and responsible usage.
         </p>
       </div>
 

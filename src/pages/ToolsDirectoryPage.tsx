@@ -64,12 +64,12 @@ const ALL_TOOLS: ToolDefinition[] = [
   },
   {
     id: 'tt-down',
-    name: 'TikTok Video Downloader',
+    name: 'TikTok Creator Saver',
     path: '/tiktok-video-downloader',
-    description: 'Download TikTok clips without watermarks or username logos for personal archiving.',
+    description: 'Archive your own published or authorized TikTok clips cleanly in standard HD MP4 for offline editing.',
     category: 'download',
     icon: <Sparkles className="h-5 w-5 text-cyan-600" />,
-    badge: 'No Watermark'
+    badge: 'HD MP4'
   },
   {
     id: 'fb-down',
@@ -412,15 +412,14 @@ export const ToolsDirectoryPage: React.FC<ToolsDirectoryPageProps> = ({ onNaviga
     <div className="space-y-10 max-w-5xl mx-auto px-4 py-4 sm:py-6">
       {/* Header */}
       <header className="text-center max-w-2xl mx-auto space-y-3">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 text-slate-800 text-xs font-bold border border-slate-200 shadow-2xs">
-          <Wrench className="h-3.5 w-3.5 text-slate-700" />
-          <span>Professional Media Suite</span>
-        </div>
+        <p className="text-[11px] font-bold uppercase tracking-wider text-red-600">
+          40+ Free Browser Utilities
+        </p>
         <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight">
-          Complete Video & Audio Tools Directory
+          Complete Online Calculators, QR &amp; Media Tools Directory
         </h1>
         <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
-          A comprehensive suite of free, web-based utilities for video conversion, compression, inspection, frame capture, and metadata analysis.
+          Explore our complete suite of Islamic &amp; Pakistan calculators, university GPA planners, Marla land converters, QR &amp; image tools, and authorized media editing utilities.
         </p>
       </header>
 
@@ -526,23 +525,23 @@ export const ToolsDirectoryPage: React.FC<ToolsDirectoryPageProps> = ({ onNaviga
       <section className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-xs space-y-4">
         <div className="flex items-center gap-2 text-slate-900 font-bold text-base">
           <ShieldCheck className="h-5 w-5 text-emerald-600" />
-          <h2>Why Use YouTik Media Utilities?</h2>
+          <h2>Why Use YouTikTools?</h2>
         </div>
         <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-          YouTik provides client-assisted and server-optimized video processing utilities. Whether you need to inspect raw stream codecs, convert containers, calculate accurate bitrate budgets, or generate social media thumbnails, every tool is engineered with speed, privacy, and zero malware in mind.
+          YouTikTools brings together transparent calculation tools and client-side media utilities in one fast workspace. From Sunni Hanafi Wirasat and 52.5-tola Zakat Nisab math to HTML5 Canvas image conversion and video bitrate estimation, every tool prioritizes accuracy, browser privacy, and ease of use.
         </p>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 text-xs text-slate-700">
           <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
-            <span className="font-bold text-slate-900 block mb-1">100% Free Access</span>
-            <p className="text-slate-500">No account required, no subscription paywalls, and no software installations.</p>
+            <span className="font-bold text-slate-900 block mb-1">Open Browser Access</span>
+            <p className="text-slate-500">No account registration, no paywalls, and no desktop installers needed.</p>
           </div>
           <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
             <span className="font-bold text-slate-900 block mb-1">Privacy Focused</span>
-            <p className="text-slate-500">Video inspection and frame extraction tools process media directly in your browser memory.</p>
+            <p className="text-slate-500">Calculators, QR tools, image conversion, and frame extraction run directly inside your browser.</p>
           </div>
           <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
-            <span className="font-bold text-slate-900 block mb-1">Universal Standards</span>
-            <p className="text-slate-500">Outputs standards-compliant H.264, MP4, and WebM files playable on laptops and smartphones.</p>
+            <span className="font-bold text-slate-900 block mb-1">Documented Standards</span>
+            <p className="text-slate-500">Uses Karachi Hanafi Salah schedules, HEC 4.0 grading defaults, 272.25 sq ft Marla, and standard H.264/AAC.</p>
           </div>
         </div>
       </section>

@@ -1,5 +1,5 @@
 import React from 'react';
-import { FileText, ShieldAlert, CheckCircle2, Lock, ChevronRight } from 'lucide-react';
+import { FileText, ChevronRight } from 'lucide-react';
 
 interface TermsOfServicePageProps {
   onNavigate: (path: string) => void;
@@ -18,73 +18,69 @@ export const TermsOfServicePage: React.FC<TermsOfServicePageProps> = ({ onNaviga
       </nav>
 
       <header className="space-y-2 border-b border-slate-200 pb-5">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 text-slate-800 text-xs font-bold border border-slate-200">
-          <FileText className="h-3.5 w-3.5 text-slate-700" />
-          <span>Last Updated: October 2026</span>
-        </div>
+        <p className="text-[11px] font-bold uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
+          <FileText className="h-3.5 w-3.5" />
+          <span>Last Updated: November 2026</span>
+        </p>
         <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight">
           Terms of Service
         </h1>
         <p className="text-slate-600">
-          Please review these terms carefully before accessing or using the YouTik Downloader website and media processing utilities.
+          Please review these terms carefully before using the YouTikTools website, calculators, guides, and browser media utilities.
         </p>
       </header>
 
       <section className="bg-white border border-slate-200 rounded-2xl p-6 shadow-xs space-y-4">
         <h2 className="text-base font-bold text-slate-900">1. Acceptance of Terms</h2>
         <p>
-          By visiting, browsing, or utilizing YouTik Downloader ("YouTik", "the Service"), you signify your agreement to be bound by these Terms of Service and our Privacy Policy. If you do not agree with any portion of these terms, you are prohibited from using the website.
+          By accessing or using YouTikTools (&quot;the Service&quot;, located at youtiktools.com), you agree to comply with these Terms of Service and our{' '}
+          <button type="button" onClick={() => onNavigate('/privacy-policy')} className="text-red-600 font-semibold hover:underline cursor-pointer">
+            Privacy Policy
+          </button>. If you do not agree with these terms, please discontinue use of the website.
         </p>
       </section>
 
       <section className="bg-white border border-slate-200 rounded-2xl p-6 shadow-xs space-y-4">
-        <h2 className="text-base font-bold text-slate-900">2. Acceptable Use & User Responsibility</h2>
+        <h2 className="text-base font-bold text-slate-900">2. Informational Calculators &amp; Educational Content</h2>
         <p>
-          YouTik is provided as a utility for personal archiving, educational fair use, content creators optimizing authorized media, and research workflows.
+          Our Zakat, Wirasat inheritance, Ramadan timetable, Salah, Hijri date, GPA/CGPA, land area, and gold calculators—together with Knowledge Hub articles—are provided strictly as informational and educational aids. Before making binding legal, financial, academic, or religious decisions, verify figures with your university registrar, licensed surveyor, tax advisor, or a qualified Islamic scholar.
         </p>
-        <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2 text-xs">
-          <span className="font-bold text-slate-900 block">User Legal Affirmation:</span>
-          <p>
-            You represent and warrant that you only upload, download, convert, or inspect content that you own, have created, or hold express authorization or license to process. You agree to comply with all applicable local, national, and international copyright and intellectual property statutes.
-          </p>
-        </div>
       </section>
 
       <section className="bg-white border border-slate-200 rounded-2xl p-6 shadow-xs space-y-4">
-        <h2 className="text-base font-bold text-slate-900">3. Prohibited Activities & DRM Restrictions</h2>
+        <h2 className="text-base font-bold text-slate-900">3. Acceptable Use of Media &amp; Creator Tools</h2>
         <p>
-          YouTik enforces strict compliance boundaries. You agree NOT to:
+          YouTikTools media utilities are intended for personal backups of media you own, Creative Commons and public-domain content, accessibility caption workflows, and authorized content creation. You represent and warrant that you hold all necessary rights or permission for any media file or URL you submit or process.
+        </p>
+      </section>
+
+      <section className="bg-white border border-slate-200 rounded-2xl p-6 shadow-xs space-y-4">
+        <h2 className="text-base font-bold text-slate-900">4. Prohibited Activities &amp; DRM Restrictions</h2>
+        <p>
+          You agree NOT to use YouTikTools to:
         </p>
         <ul className="list-disc pl-5 space-y-1.5 text-slate-600">
-          <li>Attempt to circumvent Digital Rights Management (DRM), Widevine, FairPlay, or access controls.</li>
-          <li>Access, process, or download private, unlisted-restricted, paywalled, or subscriber-only content without authorization.</li>
-          <li>Utilize automated scripts, spiders, scrapers, or botnets to flood our servers or disrupt system stability.</li>
-          <li>Upload viruses, malware, or corrupted binary payloads to our client or server processing pipelines.</li>
-          <li>Re-distribute or commercially monetize copyrighted media belonging to third parties.</li>
+          <li>Attempt to circumvent Digital Rights Management (DRM), encryption, paywalls, or subscriber-only access controls.</li>
+          <li>Infringe copyrights, trademarks, or privacy rights belonging to any third party.</li>
+          <li>Run automated scrapers, denial-of-service scripts, or abusive request floods against our API endpoints.</li>
+          <li>Upload malicious payloads or disrupt browser service availability for other users.</li>
         </ul>
       </section>
 
       <section className="bg-white border border-slate-200 rounded-2xl p-6 shadow-xs space-y-4">
-        <h2 className="text-base font-bold text-slate-900">4. Independent Third-Party Status</h2>
+        <h2 className="text-base font-bold text-slate-900">5. Independent Third-Party Status &amp; Warranties</h2>
         <p>
-          YouTik Downloader is an independent utility. It is not affiliated with, endorsed by, sponsored by, or associated in any manner with Google LLC, YouTube, ByteDance Ltd., TikTok, or any of their parent organizations or subsidiaries. All third-party platform trademarks, names, and emblems belong strictly to their respective owners.
+          YouTikTools is an independent service and is not affiliated with, endorsed by, or sponsored by Google LLC, YouTube, Meta Platforms Inc., or ByteDance Ltd. All services are provided &quot;AS IS&quot; and &quot;AS AVAILABLE&quot; without express or implied warranties of uninterrupted uptime or fitness for a particular commercial purpose.
         </p>
       </section>
 
       <section className="bg-white border border-slate-200 rounded-2xl p-6 shadow-xs space-y-4">
-        <h2 className="text-base font-bold text-slate-900">5. Service Limitations & Disclaimer of Warranties</h2>
+        <h2 className="text-base font-bold text-slate-900">6. Contact &amp; Legal Inquiries</h2>
         <p>
-          The service is provided on an "AS IS" and "AS AVAILABLE" basis. While we strive for maximum uptime and universal codec playback, YouTik makes no guarantees that processing will be uninterrupted, error-free, or compatible with every legacy device. We disclaim all warranties of any kind, whether express or implied.
-        </p>
-      </section>
-
-      <section className="bg-white border border-slate-200 rounded-2xl p-6 shadow-xs space-y-4">
-        <h2 className="text-base font-bold text-slate-900">6. Contact & Legal Inquiries</h2>
-        <p>
-          For legal notices or questions regarding these terms, please contact:
+          For questions regarding these Terms of Service, please contact our team:
         </p>
         <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 font-mono text-xs text-slate-800">
-          Email: legal@youtik.tools · Subject: Terms of Service Inquiry
+          Email: <a href="mailto:support@youtiktools.com" className="text-red-700 hover:underline">support@youtiktools.com</a> · Subject: Terms of Service Inquiry
         </div>
       </section>
     </div>

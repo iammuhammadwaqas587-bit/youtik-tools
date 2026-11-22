@@ -89,7 +89,7 @@ export const FacebookPage: React.FC<FacebookPageProps> = ({
             </h2>
           </div>
           <p className="text-xs text-slate-500 mb-6">
-            The cleanest, fastest web tool to archive Facebook Watch streams, viral creator Reels, and educational clips without annoying ads or third-party desktop software.
+            A streamlined browser utility for creators and educators to archive authorized public Facebook Watch streams and Reels into standard MP4 files without installing desktop software.
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">

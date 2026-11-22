@@ -48,6 +48,34 @@ app.use((req, res, next) => {
 // Register all unified multi-tier media extraction, conversion & proxy routes
 registerMediaRoutes(app);
 
+// Contact form API endpoint
+app.post('/api/contact', (req, res) => {
+  const { name, email, subject, message } = req.body || {};
+  const cleanName = typeof name === 'string' ? name.trim() : '';
+  const cleanEmail = typeof email === 'string' ? email.trim() : '';
+  const cleanSubject = typeof subject === 'string' ? subject.trim() : 'General Feedback';
+  const cleanMessage = typeof message === 'string' ? message.trim() : '';
+
+  if (cleanName.length < 2 || cleanName.length > 120) {
+    return res.status(400).json({ ok: false, error: 'Please provide your full name (2–120 characters).' });
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail) || cleanEmail.length > 180) {
+    return res.status(400).json({ ok: false, error: 'Please provide a valid email address.' });
+  }
+  if (cleanMessage.length < 10 || cleanMessage.length > 5000) {
+    return res.status(400).json({ ok: false, error: 'Please write a message of at least 10 characters.' });
+  }
+
+  const referenceId = `YT-${Date.now().toString(36).toUpperCase()}`;
+  console.info(`[Contact] ${referenceId} | ${cleanSubject} | ${cleanEmail}`);
+  return res.status(200).json({
+    ok: true,
+    referenceId,
+    subject: cleanSubject,
+    receivedAt: new Date().toISOString(),
+  });
+});
+
 // 301 Canonical Redirect Middleware
 // Rules:
 // 1. Redirect www to non-www

@@ -154,42 +154,42 @@ export default function App() {
 
   // Advanced Dynamic SEO Head & Schema.org JSON-LD Manager
   useEffect(() => {
-    let title = 'YouTikTools - Free YouTube & TikTok Video Downloader (1080p, 4K, No Watermark)';
-    let desc = 'YouTikTools: Free online tool to download YouTube videos in 1080p/4K MP4 with synced audio, save TikTok videos without watermark, convert to 320kbps MP3, and extract captions.';
+    let title = 'YouTikTools - Free Calculators, QR & Media Tools';
+    let desc = '40+ free browser tools: Zakat, Wirasat, Ramadan, GPA, Marla converter, QR generator, image converter, video compressor & authorized creator utilities.';
 
     if (currentPath === '/youtube-video-downloader') {
-      title = 'YouTube Video Downloader - Download 1080p & 4K MP4 with Audio | YouTikTools';
-      desc = 'Best free YouTube video downloader in 1080p Full HD and 4K 60fps. Automatically muxes video and audio for guaranteed playback on Windows, Mac, iPhone, and Android.';
+      title = 'YouTube Video Archive Tool - 1080p & 4K MP4 | YouTikTools';
+      desc = 'Archive authorized YouTube uploads and Creative Commons videos in 1080p Full HD and 4K MP4 with synchronized H.264/AAC audio in browser.';
     } else if (currentPath === '/tiktok-video-downloader') {
-      title = 'TikTok Video Downloader Without Watermark - Fast HD MP4 | YouTikTools';
-      desc = 'Download TikTok videos without watermark or logos in high-definition MP4. Direct CDN extraction with clean audio and zero compression loss.';
+      title = 'TikTok Creator Saver - Archive HD MP4 Clips | YouTikTools';
+      desc = 'Back up your own published or authorized TikTok clips in original HD MP4 and MP3 formats directly from your desktop or mobile browser.';
     } else if (currentPath === '/facebook-video-downloader') {
-      title = 'Facebook Video & Reels Downloader - 1080p Full HD MP4 | YouTikTools';
-      desc = 'Download Facebook videos, Reels, and Watch clips in 1080p Full HD MP4 and 320kbps MP3 audio. Fast, free, and no account required.';
+      title = 'Facebook Video & Reels Archive Tool - 1080p MP4 | YouTikTools';
+      desc = 'Archive public or authorized Facebook videos, Reels, and Watch clips in standard 1080p Full HD MP4 and MP3 audio cleanly in browser.';
     } else if (currentPath === '/instagram-video-downloader') {
-      title = 'Instagram Reels & Video Downloader - Save 1080p HD MP4 Free | YouTikTools';
-      desc = 'Download Instagram Reels, video posts, and IGTV in 1080p Full HD MP4 without watermark and extract original MP3 audio. 100% free.';
+      title = 'Instagram Reels & Media Archive Tool - HD MP4 | YouTikTools';
+      desc = 'Back up your own or authorized Instagram Reels, carousel posts, and video clips in original HD MP4 and MP3 audio formats.';
     } else if (currentPath === '/youtube-to-mp3') {
-      title = 'YouTube to MP3 Converter - Free 320 kbps Studio Audio Downloader | YouTikTools';
-      desc = 'Convert YouTube videos to pure 320 kbps constant bitrate MP3 audio. Fast, lossless transcoding for music, podcasts, speeches, and sound effects.';
+      title = 'Audio Extraction Helper - 320 kbps Studio MP3 | YouTikTools';
+      desc = 'Extract clean 320 kbps MP3 audio from authorized video sources for personal podcasts, voiceovers, and offline study playback.';
     } else if (currentPath === '/youtube-player') {
       title = YOUTUBE_PLAYER_SEO.title;
       desc = YOUTUBE_PLAYER_SEO.description;
     } else if (currentPath === '/video-captions-downloader') {
-      title = 'YouTube Captions & Subtitles Downloader (SRT, VTT, TXT) | YouTikTools';
+      title = 'Video Subtitles & Captions Tool (SRT, VTT, TXT) | YouTikTools';
       desc = 'Download YouTube subtitles and closed captions in standard .SRT, .VTT, or clean .TXT formats. Supports English, Spanish, Arabic, Hindi, and 8+ languages.';
     } else if (currentPath === '/youtube-tags-extractor') {
-      title = 'YouTube Tags & SEO Keyword Extractor Tool - 1-Click Copy | YouTikTools';
-      desc = 'Discover and extract hidden YouTube video tags and high-ranking SEO keywords to optimize your own YouTube videos, Shorts, and creator channel.';
+      title = 'YouTube Tags & SEO Keyword Extractor Tool | YouTikTools';
+      desc = 'Discover and analyze public YouTube video tags and SEO keywords to optimize your own YouTube videos, Shorts, and creator channel.';
     } else if (currentPath === '/video-script-transcript-downloader') {
-      title = 'YouTube Video Script & Transcript Downloader - Clean Text & Timestamps | YouTikTools';
-      desc = 'Extract full timestamped scripts and clean text transcripts from any YouTube video. Perfect for creators, researchers, note-taking, and AI summaries.';
+      title = 'Video Script & Transcript Extractor - Clean Text | YouTikTools';
+      desc = 'Extract full timestamped scripts and clean text transcripts from authorized YouTube videos for study notes, editing, and accessibility.';
     } else if (currentPath === '/batch-downloader') {
-      title = 'Batch YouTube Video Downloader - Multi-URL Bulk Download Queue | YouTikTools';
-      desc = 'Download multiple YouTube videos and audio files at once. Paste links in bulk to process queues of playlists, lectures, and music tracks.';
+      title = 'Batch Creator Archive Queue - Multi-URL Tool | YouTikTools';
+      desc = 'Process multiple authorized video links and playlists in a clean browser queue for creators, educators, and media teams.';
     } else if (currentPath === '/blog') {
-      title = 'YouTikTools Knowledge Hub - Guides, Tutorials & Video Streaming Tech Articles';
-      desc = 'In-depth tech guides on YouTube 4K & 1080p stream muxing, TikTok watermark removal algorithms, audio bitrates (320kbps vs 128kbps), and codec compatibility.';
+      title = 'Knowledge Hub & Free Guides - YouTikTools';
+      desc = 'Practical guides on Zakat, Wirasat, Ramadan, GPA, Marla land conversion, QR codes, YouTube SEO, and browser media optimization.';
     } else if (currentPath.startsWith('/blog/')) {
       const slug = currentPath.replace('/blog/', '').trim();
       const post = getBlogPostBySlug(slug);
@@ -201,11 +201,11 @@ export default function App() {
         desc = `Read our complete tutorial and technical breakdown on ${slug.replace(/-/g, ' ')} with expert recommendations.`;
       }
     } else if (currentPath === '/tools') {
-      title = 'Free Online Video Tools Directory - 18+ Converter, Compressor & Creator Utilities | YouTikTools';
-      desc = 'Explore YouTikTools\'s complete suite of free video utilities: converter, compressor, trimmer, merger, GIF maker, frame extractor, bitrate calculator, and metadata inspector.';
+      title = 'All 40+ Free Browser Tools & Calculators Directory | YouTikTools';
+      desc = 'Explore 40+ free online tools: Zakat, Wirasat, Ramadan, GPA, Marla land converter, QR generator, image converter, video compressor & creator tools.';
     } else if (currentPath === '/video-converter') {
-      title = 'Online Video Converter - Convert MP4, WebM, MOV, MKV, AVI Free | YouTikTools';
-      desc = 'Convert video files between MP4, WebM, MOV, MKV, and AVI right in your browser. Fast, private, high quality transcoding with zero watermark.';
+      title = 'Online Video Converter - MP4, WebM, MOV | YouTikTools';
+      desc = 'Convert video files between MP4, WebM, MOV, MKV, and AVI in your browser. Fast, private client-side conversion with zero watermarks.';
     } else if (currentPath in IMAGE_CONVERTER_ROUTES) {
       const imgCfg = IMAGE_CONVERTER_ROUTES[currentPath as ImageConverterRoutePath];
       title = imgCfg.title;
@@ -595,7 +595,7 @@ export default function App() {
               "name": "YouTikTools",
               "url": window.location.origin,
               "description": desc,
-              "applicationCategory": "MultimediaApplication",
+              "applicationCategory": "UtilitiesApplication",
               "operatingSystem": "All (Windows, macOS, Linux, iOS, Android)",
               "offers": {
                 "@type": "Offer",
@@ -603,13 +603,11 @@ export default function App() {
                 "priceCurrency": "USD"
               },
               "featureList": [
-                "YouTube 1080p Full HD & 4K 60fps Video Download with Synchronized Sound",
-                "TikTok Video Download Without Watermark in HD MP4",
-                "YouTube to 320 kbps Studio Quality MP3 Audio Conversion",
-                "Closed Captions & Subtitles Extraction in SRT, VTT, and TXT",
-                "YouTube Video Tags and High-Ranking SEO Keywords Scraper",
-                "Full Video Script and Timestamped Transcript Downloader",
-                "Guaranteed Native Playback on Mobile Phones and Laptop Players (H.264 / AAC)"
+                "Zakat, Wirasat, Ramadan Timetable, and Hijri Date Calculators",
+                "University GPA/CGPA, Marla Land Area, Gold Rate, and Exact Age Calculators",
+                "Client-Side Image Format Converter (JPG, PNG, WebP, AVIF, HEIC)",
+                "Browser Video Compressor, Trimmer, Merger, and Frame Inspector",
+                "Custom QR Code Generator & Scanner plus YouTube Tag & Thumbnail Helpers"
               ]
             },
             {
@@ -635,26 +633,26 @@ export default function App() {
               "mainEntity": [
                 {
                   "@type": "Question",
-                  "name": "How do I download YouTube videos in 1080p Full HD or 4K with audio?",
+                  "name": "Do YouTikTools media converters and calculators upload my personal files?",
                   "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Paste your YouTube link into YouTikTools, select 1080p MP4 or 4K from the format dropdown, and click Download. YouTikTools automatically merges the high-definition video and audio streams so the resulting MP4 plays perfectly with synchronized sound on laptops and phones."
+                    "text": "No. Client-side converters, image tools, video trimmers, QR generators, and calculators run locally in your browser using HTML5 Canvas and WebAssembly so personal files stay on your device."
                   }
                 },
                 {
                   "@type": "Question",
-                  "name": "How do I download TikTok videos without any watermark?",
+                  "name": "Are the Zakat, Wirasat, and university GPA calculations customizable?",
                   "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Copy the TikTok video link, open YouTikTools's TikTok Downloader (/tiktok-video-downloader), and click 'Without Watermark (HD MP4)'. The raw stream is extracted directly from TikTok servers without logo watermarks."
+                    "text": "Yes. Each calculator displays transparent rules and lets you adjust market gold/silver prices, Nisab standards, grading scales, or Marla unit conventions (272.25 vs 225 sq ft) for your region or university."
                   }
                 },
                 {
                   "@type": "Question",
-                  "name": "Will the downloaded videos play on Windows Media Player and iPhone?",
+                  "name": "Are all YouTikTools calculators and guides free on mobile and desktop?",
                   "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Yes, 100%. All files are encoded in standard H.264 (AVC) and AAC inside an MP4 container, which is universally supported across Windows, Mac QuickTime, iOS Safari & Camera Roll, and Android."
+                    "text": "Yes. All 40+ browser utilities and 95+ Knowledge Hub guides are free to access across iPhone, Android, Windows, and macOS without software installation."
                   }
                 }
               ]
@@ -1474,29 +1472,29 @@ export default function App() {
                 </span>
               </div>
               <p className="text-xs text-slate-600 leading-relaxed font-normal">
-                All-in-one free media hub. Save 1080p/4K YouTube videos with audio, remove TikTok watermarks, convert to MP3, and edit videos directly in your browser.
+                Browser-first utility hub featuring Islamic &amp; Pakistan calculators, university GPA &amp; property tools, private QR &amp; image converters, and authorized creator media utilities.
               </p>
-              <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 text-[11px] font-semibold border border-emerald-200">
-                <ShieldCheck className="h-3.5 w-3.5" />
-                <span>100% Free · No Malware · Privacy-First</span>
-              </div>
+              <p className="text-[11px] text-emerald-800 font-semibold flex items-center gap-1.5">
+                <ShieldCheck className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
+                <span>Browser-Local Processing · Responsible Use</span>
+              </p>
               <p className="text-[10px] text-slate-400 pt-1">
-                Independent tool. Not affiliated with Google, YouTube, or ByteDance.
+                Independent platform. Not affiliated with Google, YouTube, Meta, or ByteDance.
               </p>
             </div>
 
             {/* Col 2: Downloader Tools */}
             <div className="space-y-2">
-              <h4 className="font-bold text-slate-900 text-xs uppercase tracking-wider">Downloaders</h4>
+              <h4 className="font-bold text-slate-900 text-xs uppercase tracking-wider">Media &amp; Creator</h4>
               <ul className="space-y-1.5">
                 <li>
                   <a href="/youtube-video-downloader" onClick={(e) => { e.preventDefault(); navigate('/youtube-video-downloader'); }} className="text-slate-600 hover:text-red-600 hover:underline cursor-pointer block">
-                    YouTube 1080p & 4K
+                    YouTube Archive (1080p/4K)
                   </a>
                 </li>
                 <li>
                   <a href="/tiktok-video-downloader" onClick={(e) => { e.preventDefault(); navigate('/tiktok-video-downloader'); }} className="text-slate-600 hover:text-cyan-700 hover:underline cursor-pointer block">
-                    TikTok No Watermark
+                    TikTok Creator Saver
                   </a>
                 </li>
                 <li>
@@ -1544,14 +1542,13 @@ export default function App() {
 
             {/* Col 3: Video Utilities */}
             <div className="space-y-2">
-              <h4 className="font-bold text-slate-900 text-xs uppercase tracking-wider flex items-center gap-1.5">
-                <span>Video Tools</span>
-                <span className="px-1.5 py-0.2 rounded bg-red-100 text-red-700 font-mono text-[9px] font-bold">NEW</span>
+              <h4 className="font-bold text-slate-900 text-xs uppercase tracking-wider">
+                Video &amp; Image Tools
               </h4>
               <ul className="space-y-1.5">
                 <li>
                   <a href="/tools" onClick={(e) => { e.preventDefault(); navigate('/tools'); }} className="text-slate-900 font-semibold hover:text-red-600 hover:underline cursor-pointer block">
-                    All 18+ Tools Directory →
+                    All 40+ Tools Directory →
                   </a>
                 </li>
                 <li>
@@ -1744,10 +1741,14 @@ export default function App() {
 
           <div className="border-t border-slate-100 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-slate-500 text-[11px]">
             <div>
-              © 2026 <span className="font-bold text-slate-800">YouTikTools</span> · High-Speed Free Video & Audio Extractor.
+              © 2026 <span className="font-bold text-slate-800">YouTikTools</span> · Calculators, QR &amp; Browser Media Utilities.
             </div>
 
             <div className="flex flex-wrap items-center gap-3 sm:gap-4 text-slate-500">
+              <button onClick={() => navigate('/about')} className="hover:text-slate-800 cursor-pointer">About</button>
+              <span>·</span>
+              <button onClick={() => navigate('/contact')} className="hover:text-slate-800 cursor-pointer">Contact</button>
+              <span>·</span>
               <button onClick={() => navigate('/privacy-policy')} className="hover:text-slate-800 cursor-pointer">Privacy</button>
               <span>·</span>
               <button onClick={() => navigate('/terms-of-service')} className="hover:text-slate-800 cursor-pointer">Terms</button>
@@ -1755,8 +1756,6 @@ export default function App() {
               <button onClick={() => navigate('/copyright-policy')} className="hover:text-slate-800 cursor-pointer">DMCA</button>
               <span>·</span>
               <button onClick={() => navigate('/disclaimer')} className="hover:text-slate-800 cursor-pointer">Disclaimer</button>
-              <span>·</span>
-              <span>Universal H.264 Playback</span>
             </div>
           </div>
         </div>

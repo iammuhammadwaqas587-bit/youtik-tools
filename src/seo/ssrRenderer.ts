@@ -17,6 +17,7 @@ import {
   toUpdatedIsoDateString,
   POPULAR_TOOL_HUB_LINKS,
 } from '../utils/blogInterlinking';
+import { renderRouteSpecificSsrHtml } from './ssrRouteContent';
 
 function renderRelatedBlogsSsrSection(toolPath: string): string {
   const posts = getRelatedBlogsForTool(toolPath, BLOG_POSTS, 3);
@@ -520,19 +521,20 @@ export function renderPageHtml(pathname: string, canonicalDomain: string): {
   if (!isFound) {
     bodyContent = `
       <main class="max-w-4xl mx-auto px-4 py-20 text-center space-y-6">
-        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-red-100 text-red-700 text-xs font-bold">
-          HTTP 404 Status
-        </div>
-        <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">${meta.h1}</h1>
+        <p class="text-xs font-bold uppercase tracking-wider text-red-600">HTTP 404 · Page Not Found</p>
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">${escapeHtml(meta.h1)}</h1>
         <p class="text-sm sm:text-base text-slate-600 max-w-lg mx-auto leading-relaxed">
-          The link you followed may be broken, or the page may have been removed. Use the directory below to find all free download and conversion tools.
+          The link you followed may be broken, or the page may have moved. Browse our calculators, converters, or Knowledge Hub below.
         </p>
         <div class="pt-4 flex flex-wrap justify-center gap-3">
           <a href="/" class="px-5 py-3 rounded-xl bg-red-600 text-white font-bold text-sm shadow-md hover:bg-red-700 transition-colors">
-            Go to Home Downloader
+            Go to Home Hub
           </a>
           <a href="/tools" class="px-5 py-3 rounded-xl bg-slate-100 text-slate-800 font-bold text-sm hover:bg-slate-200 transition-colors">
-            Browse All 20+ Tools
+            Browse All 40+ Tools
+          </a>
+          <a href="/blog" class="px-5 py-3 rounded-xl bg-slate-100 text-slate-800 font-bold text-sm hover:bg-slate-200 transition-colors">
+            Knowledge Hub
           </a>
         </div>
       </main>
@@ -752,47 +754,11 @@ export function renderPageHtml(pathname: string, canonicalDomain: string): {
       </main>
     `;
   } else {
-    // Standard tool or legal page
-    bodyContent = `
-      <main class="max-w-5xl mx-auto px-4 py-8 space-y-8">
-        <header class="text-center max-w-3xl mx-auto space-y-3">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 text-slate-800 text-xs font-bold border border-slate-200">
-            YouTikTools Universal Platform
-          </div>
-          <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">${meta.h1}</h1>
-          <p class="text-sm sm:text-base text-slate-600 leading-relaxed font-normal">${meta.description}</p>
-        </header>
-
-        <section class="bg-white border border-slate-200 rounded-3xl p-6 sm:p-10 shadow-sm space-y-6">
-          <h2 class="text-lg font-bold text-slate-900">Online Service Overview & Features</h2>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs text-slate-600">
-            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100 space-y-1">
-              <h3 class="font-bold text-slate-900">100% Free & Unlimited</h3>
-              <p>No subscriptions, no registration, and no artificial daily download limits.</p>
-            </div>
-            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100 space-y-1">
-              <h3 class="font-bold text-slate-900">Zero Watermark & Native HD</h3>
-              <p>Direct original stream quality for iPhone, Android, Windows, and Mac.</p>
-            </div>
-            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100 space-y-1">
-              <h3 class="font-bold text-slate-900">Privacy & Security</h3>
-              <p>Encrypted transfer, zero tracking cookies, and in-browser processing.</p>
-            </div>
-          </div>
-        </section>
-
-        <section class="bg-white border border-slate-200 rounded-3xl p-6 sm:p-10 shadow-sm space-y-4">
-          <h2 class="text-lg font-bold text-slate-900">How to Use This Tool</h2>
-          <ol class="list-decimal list-inside space-y-2 text-xs sm:text-sm text-slate-700 leading-relaxed">
-            <li>Copy the link from YouTube, TikTok, Facebook, or Instagram (or upload your file).</li>
-            <li>Paste the URL in the downloader box above.</li>
-            <li>Select your target format (Full HD MP4, 320kbps MP3 audio, or image).</li>
-            <li>Click Download to save the original file directly to your device without redirects.</li>
-          </ol>
-        </section>
-        ${meta.category === 'download' || meta.category === 'editing' || meta.category === 'calculator' ? renderRelatedBlogsSsrSection(pathname) : ''}
-      </main>
-    `;
+    const relatedBlogsHtml =
+      meta.category === 'download' || meta.category === 'editing' || meta.category === 'calculator'
+        ? renderRelatedBlogsSsrSection(pathname)
+        : '';
+    bodyContent = renderRouteSpecificSsrHtml(pathname, meta, relatedBlogsHtml);
   }
 
   // Crawlable Navigation Bar
@@ -800,15 +766,15 @@ export function renderPageHtml(pathname: string, canonicalDomain: string): {
     <header class="sticky top-0 z-40 w-full border-b border-slate-200 bg-white/95 backdrop-blur-md">
       <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
         <a href="/" class="flex items-center gap-2.5 font-extrabold text-lg text-slate-900">
-          <span class="text-red-600">YouTik</span><span>Tools</span>
+          <span>YouTik<span class="text-red-600">Tools</span></span>
         </a>
         <nav class="hidden md:flex items-center gap-5 text-xs font-semibold text-slate-700">
-          <a href="/youtube-video-downloader" class="hover:text-red-600 transition-colors">YouTube HD</a>
-          <a href="/tiktok-video-downloader" class="hover:text-cyan-700 transition-colors">TikTok No WM</a>
-          <a href="/facebook-video-downloader" class="hover:text-blue-600 transition-colors">Facebook 1080p</a>
-          <a href="/instagram-video-downloader" class="hover:text-pink-600 transition-colors">Instagram Reels</a>
-          <a href="/youtube-to-mp3" class="hover:text-red-600 transition-colors">MP3 320kbps</a>
-          <a href="/tools" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-900 hover:bg-slate-200 transition-colors">All 20+ Tools</a>
+          <a href="/tools" class="hover:text-red-600 transition-colors">All Tools (40+)</a>
+          <a href="/zakat-calculator" class="hover:text-emerald-700 transition-colors">Islamic &amp; Daily</a>
+          <a href="/gpa-calculator" class="hover:text-red-600 transition-colors">GPA &amp; Property</a>
+          <a href="/image-converter" class="hover:text-indigo-600 transition-colors">Media &amp; QR</a>
+          <a href="/youtube-player" class="hover:text-red-600 transition-colors">Creator Tools</a>
+          <a href="/blog" class="hover:text-red-600 transition-colors">Knowledge Hub</a>
         </nav>
       </div>
     </header>
@@ -819,73 +785,76 @@ export function renderPageHtml(pathname: string, canonicalDomain: string): {
     <footer class="mt-20 border-t border-slate-200 bg-white text-xs text-slate-600">
       <div class="max-w-6xl mx-auto px-4 py-12 grid grid-cols-2 md:grid-cols-4 gap-8">
         <div class="space-y-2">
-          <h3 class="font-bold text-slate-900 uppercase tracking-wider text-[11px]">Downloaders</h3>
+          <h3 class="font-bold text-slate-900 uppercase tracking-wider text-[11px]">Media &amp; Creator</h3>
           <ul class="space-y-1.5">
-            <li><a href="/youtube-video-downloader" class="hover:text-red-600 hover:underline">YouTube 1080p & 4K</a></li>
-            <li><a href="/tiktok-video-downloader" class="hover:text-cyan-700 hover:underline">TikTok No Watermark</a></li>
-            <li><a href="/facebook-video-downloader" class="hover:text-blue-600 hover:underline">Facebook Video & Reels</a></li>
-            <li><a href="/instagram-video-downloader" class="hover:text-pink-600 hover:underline">Instagram Reels & Posts</a></li>
+            <li><a href="/youtube-video-downloader" class="hover:text-red-600 hover:underline">YouTube Archive (1080p/4K)</a></li>
+            <li><a href="/tiktok-video-downloader" class="hover:text-cyan-700 hover:underline">TikTok Creator Saver</a></li>
+            <li><a href="/facebook-video-downloader" class="hover:text-blue-600 hover:underline">Facebook Video &amp; Reels</a></li>
+            <li><a href="/instagram-video-downloader" class="hover:text-pink-600 hover:underline">Instagram Reels &amp; Posts</a></li>
             <li><a href="/youtube-to-mp3" class="hover:text-red-600 hover:underline">YouTube to MP3 (320kbps)</a></li>
             <li><a href="/youtube-player" class="hover:text-red-600 hover:underline">YouTube Player (Clean View)</a></li>
-            <li><a href="/video-captions-downloader" class="hover:text-red-600 hover:underline">Subtitles & Captions (SRT)</a></li>
+            <li><a href="/video-captions-downloader" class="hover:text-red-600 hover:underline">Subtitles &amp; Captions (SRT)</a></li>
             <li><a href="/batch-downloader" class="hover:text-slate-900 hover:underline">Batch Multi-Link Queue</a></li>
           </ul>
         </div>
         <div class="space-y-2">
-          <h3 class="font-bold text-slate-900 uppercase tracking-wider text-[11px]">Video Utilities</h3>
+          <h3 class="font-bold text-slate-900 uppercase tracking-wider text-[11px]">Video &amp; Image Tools</h3>
           <ul class="space-y-1.5">
-            <li><a href="/tools" class="font-semibold text-slate-900 hover:text-red-600 hover:underline">All Tools Directory →</a></li>
+            <li><a href="/tools" class="font-semibold text-slate-900 hover:text-red-600 hover:underline">All 40+ Tools Directory →</a></li>
             <li><a href="/video-converter" class="hover:text-red-600 hover:underline">Video Converter (MP4/WebM)</a></li>
             <li><a href="/image-converter" class="hover:text-red-600 hover:underline">Image Format Converter</a></li>
+            <li><a href="/qr-code-generator" class="hover:text-red-600 hover:underline">QR Code Generator</a></li>
             <li><a href="/video-compressor" class="hover:text-red-600 hover:underline">Video Compressor</a></li>
-            <li><a href="/video-trimmer" class="hover:text-red-600 hover:underline">Video Trimmer & Cutter</a></li>
-            <li><a href="/video-merger" class="hover:text-red-600 hover:underline">Video Merger & Combiner</a></li>
+            <li><a href="/video-trimmer" class="hover:text-red-600 hover:underline">Video Trimmer &amp; Cutter</a></li>
+            <li><a href="/video-merger" class="hover:text-red-600 hover:underline">Video Merger &amp; Combiner</a></li>
             <li><a href="/video-to-gif" class="hover:text-red-600 hover:underline">Video to GIF Maker</a></li>
-            <li><a href="/video-thumbnail" class="hover:text-red-600 hover:underline">Thumbnail Extractor</a></li>
             <li><a href="/video-metadata" class="hover:text-red-600 hover:underline">Video Metadata Inspector</a></li>
           </ul>
         </div>
         <div class="space-y-2">
-          <h3 class="font-bold text-slate-900 uppercase tracking-wider text-[11px]">Calculators & Hub</h3>
+          <h3 class="font-bold text-slate-900 uppercase tracking-wider text-[11px]">Calculators &amp; Hub</h3>
           <ul class="space-y-1.5">
-            <li><a href="/video-size-calculator" class="hover:text-red-600 hover:underline">Video Size Calculator</a></li>
-            <li><a href="/video-resolution-checker" class="hover:text-red-600 hover:underline">Resolution Checker</a></li>
-            <li><a href="/aspect-ratio-calculator" class="hover:text-red-600 hover:underline">Aspect Ratio Calculator</a></li>
-            <li><a href="/bitrate-calculator" class="hover:text-red-600 hover:underline">Bitrate Calculator</a></li>
-            <li><a href="/fps-calculator" class="hover:text-red-600 hover:underline">FPS Calculator</a></li>
-            <li><a href="/age-calculator" class="hover:text-red-600 hover:underline">Age Calculator (Hijri & Desi)</a></li>
+            <li><a href="/zakat-calculator" class="hover:text-emerald-700 hover:underline">Zakat Calculator</a></li>
+            <li><a href="/wirasat-calculator" class="hover:text-emerald-700 hover:underline">Wirasat Calculator</a></li>
+            <li><a href="/ramadan-timetable" class="hover:text-emerald-700 hover:underline">Ramadan Timetable</a></li>
             <li><a href="/prayer-times" class="hover:text-emerald-700 hover:underline">Prayer Times &amp; Qibla</a></li>
+            <li><a href="/hijri-date-converter" class="hover:text-emerald-700 hover:underline">Hijri Date Converter</a></li>
+            <li><a href="/islamic-baby-names" class="hover:text-emerald-700 hover:underline">Islamic Baby Names</a></li>
+            <li><a href="/gpa-calculator" class="hover:text-red-600 hover:underline">GPA &amp; CGPA Calculator</a></li>
             <li><a href="/land-area-converter" class="hover:text-emerald-700 hover:underline">Land Area Converter</a></li>
             <li><a href="/gold-calculator" class="hover:text-amber-600 hover:underline">Gold Rate Calculator</a></li>
-            <li><a href="/gpa-calculator" class="hover:text-red-600 hover:underline">GPA &amp; CGPA Calculator</a></li>
-            <li><a href="/qr-code-generator" class="hover:text-red-600 hover:underline">QR Code Generator</a></li>
+            <li><a href="/age-calculator" class="hover:text-red-600 hover:underline">Age Calculator (Hijri &amp; Desi)</a></li>
             <li><a href="/youtube-thumbnail-downloader" class="hover:text-red-600 hover:underline">YouTube Thumbnail Downloader</a></li>
             <li><a href="/youtube-tag-generator" class="hover:text-red-600 hover:underline">YouTube Tag Generator</a></li>
-            <li><a href="/zakat-calculator" class="hover:text-emerald-700 hover:underline">Zakat Calculator</a></li>
-            <li><a href="/hijri-date-converter" class="hover:text-emerald-700 hover:underline">Hijri Date Converter</a></li>
-            <li><a href="/ramadan-timetable" class="hover:text-emerald-700 hover:underline">Ramadan Timetable</a></li>
-            <li><a href="/islamic-baby-names" class="hover:text-emerald-700 hover:underline">Islamic Baby Names</a></li>
-            <li><a href="/wirasat-calculator" class="hover:text-emerald-700 hover:underline">Wirasat Calculator</a></li>
             <li><a href="/blog" class="font-semibold text-slate-900 hover:text-red-600 hover:underline">Knowledge Hub &amp; Blog →</a></li>
           </ul>
         </div>
         <div class="space-y-2">
-          <h3 class="font-bold text-slate-900 uppercase tracking-wider text-[11px]">Trust & Legal</h3>
+          <h3 class="font-bold text-slate-900 uppercase tracking-wider text-[11px]">Trust &amp; Legal</h3>
           <ul class="space-y-1.5">
             <li><a href="/about" class="hover:text-slate-900 hover:underline">About YouTikTools</a></li>
-            <li><a href="/contact" class="hover:text-slate-900 hover:underline">Contact & Support</a></li>
+            <li><a href="/contact" class="hover:text-slate-900 hover:underline">Contact &amp; Support</a></li>
             <li><a href="/privacy-policy" class="hover:text-slate-900 hover:underline">Privacy Policy</a></li>
             <li><a href="/terms-of-service" class="hover:text-slate-900 hover:underline">Terms of Service</a></li>
-            <li><a href="/copyright-policy" class="hover:text-slate-900 hover:underline">Copyright & DMCA</a></li>
+            <li><a href="/copyright-policy" class="hover:text-slate-900 hover:underline">Copyright &amp; DMCA</a></li>
             <li><a href="/disclaimer" class="hover:text-slate-900 hover:underline">Legal Disclaimer</a></li>
           </ul>
         </div>
       </div>
       <div class="border-t border-slate-100 py-6 text-center text-[11px] text-slate-500 max-w-6xl mx-auto px-4">
-        © 2026 YouTikTools. All rights reserved. Free, fast, private online video downloading and editing suite.
+        © 2026 YouTikTools. All rights reserved. Calculators, QR tools &amp; browser media utilities.
       </div>
     </footer>
   `;
+
+  const robotsContent = isFound
+    ? 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
+    : 'noindex, nofollow';
+
+  const adsenseHeadTags = isFound
+    ? `<meta name="google-adsense-account" content="ca-pub-1691427205816245" />
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1691427205816245" crossorigin="anonymous"></script>`
+    : '';
 
   const fullHtml = `<!doctype html>
 <html lang="en">
@@ -895,9 +864,8 @@ export function renderPageHtml(pathname: string, canonicalDomain: string): {
     <title>${escapeHtml(meta.title)}</title>
     <meta name="description" content="${escapeHtml(meta.description)}" />
     <link rel="canonical" href="${canonicalUrl}" />
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-    <meta name="google-adsense-account" content="ca-pub-1691427205816245" />
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1691427205816245" crossorigin="anonymous"></script>
+    <meta name="robots" content="${robotsContent}" />
+    ${adsenseHeadTags}
 
     <!-- Open Graph Social Metadata -->
     <meta property="og:title" content="${escapeHtml(meta.title)}" />

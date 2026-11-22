@@ -112,12 +112,9 @@ export const Navbar: React.FC<NavbarProps> = ({
               <span className="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 font-sans">
                 YouTik<span className="text-red-600 font-bold">Tools</span>
               </span>
-              <span className="hidden sm:inline-block text-[10px] uppercase font-mono tracking-wider text-emerald-700 font-semibold bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200">
-                100% Free
-              </span>
             </div>
             <p className="text-[11px] text-slate-500 font-normal leading-none hidden sm:block">
-              YouTube & TikTok · Mobile & Laptop MP4
+              Free Calculators, QR &amp; Media Tools
             </p>
           </div>
         </a>
@@ -125,109 +122,86 @@ export const Navbar: React.FC<NavbarProps> = ({
         {/* Center Desktop Navigation - Primary Links */}
         <nav className="hidden lg:flex items-center gap-1 p-1 bg-slate-100/90 rounded-xl border border-slate-200/80 text-xs font-semibold text-slate-600">
           <a
-            href="/youtube-video-downloader"
-            onClick={(e) => {
-              e.preventDefault();
-              handleNavClick('/youtube-video-downloader');
-            }}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
-              currentPath === '/youtube-video-downloader'
-                ? 'bg-white text-slate-900 shadow-xs border border-slate-200/80 font-bold'
-                : 'hover:text-slate-900 hover:bg-slate-200/60'
-            }`}
-          >
-            <Film className="h-3.5 w-3.5 text-red-600" />
-            <span>YouTube</span>
-          </a>
-
-          <a
-            href="/tiktok-video-downloader"
-            onClick={(e) => {
-              e.preventDefault();
-              handleNavClick('/tiktok-video-downloader');
-            }}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
-              currentPath === '/tiktok-video-downloader'
-                ? 'bg-cyan-50 text-cyan-800 border border-cyan-200 shadow-xs font-bold'
-                : 'hover:text-cyan-700 hover:bg-slate-200/60'
-            }`}
-          >
-            <Sparkles className="h-3.5 w-3.5 text-cyan-600" />
-            <span>TikTok</span>
-            <span className="text-[9px] uppercase font-mono px-1 py-0.2 rounded bg-cyan-100 text-cyan-800">
-              No WM
-            </span>
-          </a>
-
-          <a
-            href="/facebook-video-downloader"
-            onClick={(e) => {
-              e.preventDefault();
-              handleNavClick('/facebook-video-downloader');
-            }}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
-              currentPath === '/facebook-video-downloader'
-                ? 'bg-blue-50 text-blue-800 border border-blue-200 shadow-xs font-bold'
-                : 'hover:text-blue-700 hover:bg-slate-200/60'
-            }`}
-          >
-            <Share2 className="h-3.5 w-3.5 text-blue-600" />
-            <span>Facebook</span>
-          </a>
-
-          <a
-            href="/instagram-video-downloader"
-            onClick={(e) => {
-              e.preventDefault();
-              handleNavClick('/instagram-video-downloader');
-            }}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
-              currentPath === '/instagram-video-downloader'
-                ? 'bg-pink-50 text-pink-800 border border-pink-200 shadow-xs font-bold'
-                : 'hover:text-pink-700 hover:bg-slate-200/60'
-            }`}
-          >
-            <Instagram className="h-3.5 w-3.5 text-pink-600" />
-            <span>Instagram</span>
-          </a>
-
-          <a
-            href="/youtube-to-mp3"
-            onClick={(e) => {
-              e.preventDefault();
-              handleNavClick('/youtube-to-mp3');
-            }}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
-              currentPath === '/youtube-to-mp3'
-                ? 'bg-white text-slate-900 shadow-xs border border-slate-200/80 font-bold'
-                : 'hover:text-slate-900 hover:bg-slate-200/60'
-            }`}
-          >
-            <Music className="h-3.5 w-3.5 text-amber-600" />
-            <span>MP3</span>
-          </a>
-
-          {/* Direct link to All Tools Directory */}
-          <a
             href="/tools"
             onClick={(e) => {
               e.preventDefault();
               handleNavClick('/tools');
             }}
             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
-              currentPath === '/tools' || currentPath.startsWith('/video-') || currentPath.startsWith('/aspect-ratio') || currentPath.startsWith('/bitrate') || currentPath.startsWith('/fps') || currentPath === '/age-calculator' || currentPath === '/prayer-times' || currentPath === '/land-area-converter' || currentPath === '/gold-calculator' || currentPath === '/qr-code-generator' || currentPath === '/youtube-thumbnail-downloader' || currentPath === '/youtube-tag-generator' || currentPath === '/gpa-calculator' || currentPath === '/zakat-calculator' || currentPath === '/hijri-date-converter' || currentPath === '/ramadan-timetable' || currentPath === '/islamic-baby-names' || currentPath === '/wirasat-calculator'
+              currentPath === '/tools'
                 ? 'bg-white text-slate-900 shadow-xs border border-slate-200/80 font-bold'
                 : 'hover:text-slate-900 hover:bg-slate-200/60'
             }`}
           >
             <Wrench className="h-3.5 w-3.5 text-red-600" />
-            <span>All Tools</span>
-            <span className="text-[9px] font-mono px-1.5 py-0.2 rounded bg-red-100 text-red-700 font-bold">
-              18+
-            </span>
+            <span>All Tools (40+)</span>
           </a>
 
-          {/* Blog link */}
+          <a
+            href="/zakat-calculator"
+            onClick={(e) => {
+              e.preventDefault();
+              handleNavClick('/zakat-calculator');
+            }}
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
+              currentPath === '/zakat-calculator' || currentPath === '/wirasat-calculator' || currentPath === '/ramadan-timetable' || currentPath === '/prayer-times' || currentPath === '/hijri-date-converter' || currentPath === '/islamic-baby-names'
+                ? 'bg-emerald-50 text-emerald-800 border border-emerald-200 shadow-xs font-bold'
+                : 'hover:text-emerald-700 hover:bg-slate-200/60'
+            }`}
+          >
+            <Calculator className="h-3.5 w-3.5 text-emerald-600" />
+            <span>Islamic &amp; Daily</span>
+          </a>
+
+          <a
+            href="/gpa-calculator"
+            onClick={(e) => {
+              e.preventDefault();
+              handleNavClick('/gpa-calculator');
+            }}
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
+              currentPath === '/gpa-calculator' || currentPath === '/land-area-converter' || currentPath === '/gold-calculator' || currentPath === '/age-calculator'
+                ? 'bg-white text-slate-900 shadow-xs border border-slate-200/80 font-bold'
+                : 'hover:text-slate-900 hover:bg-slate-200/60'
+            }`}
+          >
+            <Gauge className="h-3.5 w-3.5 text-red-600" />
+            <span>GPA &amp; Property</span>
+          </a>
+
+          <a
+            href="/image-converter"
+            onClick={(e) => {
+              e.preventDefault();
+              handleNavClick('/image-converter');
+            }}
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
+              currentPath === '/image-converter' || currentPath === '/qr-code-generator' || currentPath.startsWith('/video-')
+                ? 'bg-white text-slate-900 shadow-xs border border-slate-200/80 font-bold'
+                : 'hover:text-slate-900 hover:bg-slate-200/60'
+            }`}
+          >
+            <Image className="h-3.5 w-3.5 text-indigo-600" />
+            <span>Media &amp; QR</span>
+          </a>
+
+          <a
+            href="/youtube-player"
+            onClick={(e) => {
+              e.preventDefault();
+              handleNavClick('/youtube-player');
+            }}
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
+              currentPath === '/youtube-player' || currentPath === '/youtube-video-downloader' || currentPath === '/youtube-tag-generator' || currentPath === '/youtube-thumbnail-downloader'
+                ? 'bg-white text-slate-900 shadow-xs border border-slate-200/80 font-bold'
+                : 'hover:text-slate-900 hover:bg-slate-200/60'
+            }`}
+          >
+            <Film className="h-3.5 w-3.5 text-red-600" />
+            <span>Creator Tools</span>
+          </a>
+
+          {/* Knowledge Hub / Blog link */}
           <a
             href="/blog"
             onClick={(e) => {
@@ -241,7 +215,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             }`}
           >
             <BookOpen className="h-3.5 w-3.5 text-slate-600" />
-            <span>Blog</span>
+            <span>Knowledge Hub</span>
           </a>
         </nav>
 
@@ -252,13 +226,10 @@ export const Navbar: React.FC<NavbarProps> = ({
             type="button"
             onClick={onOpenMobileApk}
             className="flex items-center gap-1.5 px-2 sm:px-2.5 py-1.5 text-xs text-emerald-800 bg-emerald-50 hover:bg-emerald-100 rounded-lg border border-emerald-200 shadow-2xs transition-colors cursor-pointer font-bold"
-            title="Download Android APK & Mobile App"
+            title="Install Web App & Android Guide"
           >
             <Smartphone className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
-            <span className="hidden sm:inline">Android APK</span>
-            <span className="text-[9px] uppercase font-mono px-1 py-0.2 rounded bg-emerald-600 text-white font-bold sm:hidden">
-              APK
-            </span>
+            <span className="hidden sm:inline">Web App</span>
           </button>
 
           {/* History Button */}
@@ -266,8 +237,8 @@ export const Navbar: React.FC<NavbarProps> = ({
             type="button"
             onClick={onOpenHistory}
             className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs text-slate-700 hover:text-slate-900 rounded-lg hover:bg-slate-100 border border-slate-200 transition-colors cursor-pointer"
-            title="Download History"
-            aria-label="Open download history"
+            title="Recent Activity History"
+            aria-label="Open recent activity history"
           >
             <History className="h-4 w-4 text-slate-600" />
             <span className="hidden sm:inline font-medium">History</span>
@@ -306,7 +277,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         </div>
       </div>
 
-      {/* Secondary Menubar: Shows ALL links directly rather than as submenu in more tools */}
+      {/* Secondary Menubar: Shows ALL links directly */}
       <ToolsMenuBar currentPath={currentPath} onNavigate={onNavigate} />
 
       {/* Mobile Drawer / Responsive Menu Overlay */}
@@ -321,7 +292,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   type="text"
                   value={mobileSearchQuery}
                   onChange={(e) => setMobileSearchQuery(e.target.value)}
-                  placeholder="Search 20+ video tools..."
+                  placeholder="Search 40+ calculators & media tools..."
                   className="w-full pl-9 pr-4 py-2 bg-white text-xs text-slate-900 border border-slate-200 rounded-xl focus:outline-hidden focus:ring-2 focus:ring-red-500 placeholder:text-slate-400"
                 />
                 {mobileSearchQuery && (
@@ -338,34 +309,6 @@ export const Navbar: React.FC<NavbarProps> = ({
 
             {/* Scrollable Tool Links Content */}
             <div className="overflow-y-auto p-4 space-y-5 flex-1">
-              {/* Android APK & Mobile App Featured Card */}
-              <div className="p-3 rounded-2xl bg-gradient-to-r from-slate-900 via-zinc-900 to-slate-950 text-white flex items-center justify-between shadow-md border border-slate-800">
-                <div className="flex items-center gap-2.5">
-                  <div className="p-2 rounded-xl bg-slate-800 border border-slate-700 shrink-0">
-                    <Smartphone className="h-5 w-5 text-emerald-400" />
-                  </div>
-                  <div>
-                    <div className="flex items-center gap-1.5">
-                      <h5 className="font-bold text-xs">Android APK & App</h5>
-                      <span className="text-[9px] bg-emerald-500 text-slate-950 font-mono font-bold px-1 rounded">
-                        FREE
-                      </span>
-                    </div>
-                    <p className="text-[11px] text-slate-400">Install native APK on phone</p>
-                  </div>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setIsMobileMenuOpen(false);
-                    onOpenMobileApk();
-                  }}
-                  className="px-3 py-1.5 bg-red-600 hover:bg-red-500 text-white text-xs font-bold rounded-xl shadow-xs cursor-pointer shrink-0 transition-transform active:scale-95"
-                >
-                  Get APK
-                </button>
-              </div>
-
               {/* Quick Primary Links */}
               <div>
                 <h4 className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">
@@ -402,43 +345,40 @@ export const Navbar: React.FC<NavbarProps> = ({
                   >
                     <div className="flex items-center gap-2">
                       <Wrench className="h-4 w-4 text-red-600" />
-                      <span>All 20+ Tools</span>
+                      <span>All 40+ Tools</span>
                     </div>
-                    <span className="text-[9px] font-mono bg-red-600 text-white px-1.5 py-0.2 rounded">
-                      NEW
-                    </span>
                   </a>
 
                   <a
-                    href="/facebook-video-downloader"
+                    href="/zakat-calculator"
                     onClick={(e) => {
                       e.preventDefault();
-                      handleNavClick('/facebook-video-downloader');
+                      handleNavClick('/zakat-calculator');
                     }}
                     className={`flex items-center gap-2 p-2.5 rounded-xl border text-left font-semibold cursor-pointer ${
-                      currentPath === '/facebook-video-downloader' 
-                        ? 'bg-blue-50 text-blue-800 border-blue-200' 
+                      currentPath === '/zakat-calculator' 
+                        ? 'bg-emerald-50 text-emerald-800 border-emerald-200' 
                         : 'bg-slate-50 text-slate-800 border-slate-200 hover:bg-slate-100'
                     }`}
                   >
-                    <Share2 className="h-4 w-4 text-blue-600" />
-                    <span>Facebook HD</span>
+                    <Calculator className="h-4 w-4 text-emerald-600" />
+                    <span>Zakat Calculator</span>
                   </a>
 
                   <a
-                    href="/instagram-video-downloader"
+                    href="/gpa-calculator"
                     onClick={(e) => {
                       e.preventDefault();
-                      handleNavClick('/instagram-video-downloader');
+                      handleNavClick('/gpa-calculator');
                     }}
                     className={`flex items-center gap-2 p-2.5 rounded-xl border text-left font-semibold cursor-pointer ${
-                      currentPath === '/instagram-video-downloader' 
-                        ? 'bg-pink-50 text-pink-800 border-pink-200' 
+                      currentPath === '/gpa-calculator' 
+                        ? 'bg-red-50 text-red-800 border-red-200' 
                         : 'bg-slate-50 text-slate-800 border-slate-200 hover:bg-slate-100'
                     }`}
                   >
-                    <Instagram className="h-4 w-4 text-pink-600" />
-                    <span>Instagram Reels</span>
+                    <Gauge className="h-4 w-4 text-red-600" />
+                    <span>GPA Calculator</span>
                   </a>
 
                   <a
@@ -454,7 +394,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     }`}
                   >
                     <BookOpen className="h-4 w-4 text-slate-600" />
-                    <span>Tech Guides & Blog</span>
+                    <span>Knowledge Hub</span>
                   </a>
 
                   <button
@@ -466,7 +406,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   >
                     <div className="flex items-center gap-2">
                       <History className="h-4 w-4 text-slate-600" />
-                      <span>Download History</span>
+                      <span>Recent History</span>
                     </div>
                     {historyCount > 0 && (
                       <span className="text-[10px] font-mono bg-slate-800 text-white px-1.5 py-0.2 rounded-full">
@@ -483,7 +423,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   <h4 className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
                     Direct Tools ({filteredMobileTools.length})
                   </h4>
-                  <span className="text-[10px] text-slate-500 font-medium">1-Click Direct Access</span>
+                  <span className="text-[10px] text-slate-500 font-medium">Instant Browser Access</span>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">

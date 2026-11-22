@@ -1,4 +1,5 @@
 import { BlogPost } from '../data/blogPosts';
+import { toIsoDateString, toUpdatedIsoDateString } from './blogInterlinking';
 
 export interface PageSeoConfig {
   title: string;
@@ -69,22 +70,22 @@ export function getHomePageSchema(): Record<string, any> {
     "@graph": [
       {
         "@type": "WebApplication",
-        "@id": "https://youtik.tools/#app",
-        "name": "YouTik Downloader",
-        "url": "https://youtik.tools",
-        "applicationCategory": "MultimediaApplication",
+        "@id": "https://youtiktools.com/#app",
+        "name": "YouTikTools",
+        "url": "https://youtiktools.com",
+        "applicationCategory": "UtilitiesApplication",
         "operatingSystem": "Windows, macOS, Android, iOS, Linux",
-        "description": "Free high-speed online video downloader for YouTube and TikTok. Download 1080p and 4K MP4 videos, remove TikTok watermarks, and convert to 320kbps MP3 audio.",
+        "description": "40+ free browser tools: Zakat, Wirasat, Ramadan, GPA, Marla converter, QR generator, image converter, video compressor, and authorized creator utilities.",
         "offers": {
           "@type": "Offer",
           "price": "0",
           "priceCurrency": "USD"
         },
         "featureList": [
-          "YouTube 1080p and 4K MP4 download",
-          "TikTok download without watermark",
-          "YouTube to MP3 320 kbps converter",
-          "Mobile and Laptop compatible H.264 playback",
+          "Zakat, Wirasat, Ramadan timetable, and Hijri calendar calculators",
+          "GPA, Gold rate, Marla land area, and Age calculators",
+          "Client-side image converter, video compressor, trimmer, and merger",
+          "QR code generator, YouTube SEO tag helper, and thumbnail inspector",
           "Zero software installation required"
         ]
       },
@@ -93,34 +94,34 @@ export function getHomePageSchema(): Record<string, any> {
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "How to download YouTube videos in 1080p Full HD?",
+            "name": "Are YouTikTools calculators and media tools private?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Paste your YouTube link into YouTik Downloader, select '1080p MP4' from the format menu, and click Download. YouTik automatically merges high-definition video and sound into a single playable MP4 file."
+              "text": "Yes. Image conversions, video trimming, QR generation, and financial or academic calculations run locally inside your browser using HTML5 Canvas, WebAssembly, and client-side JavaScript without uploading personal files."
             }
           },
           {
             "@type": "Question",
-            "name": "Can I download TikTok videos without any watermark?",
+            "name": "Does YouTikTools work on mobile phones as well as laptops?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes! YouTik Downloader extracts the raw original stream directly from TikTok CDNs, completely stripping the bouncing logo watermark in crisp HD quality."
+              "text": "Yes. All 40+ tools are responsive and run smoothly in Safari on iOS, Chrome on Android, and desktop browsers on Windows and macOS."
             }
           },
           {
             "@type": "Question",
-            "name": "Will the downloaded MP4 files play on both mobile and laptop?",
+            "name": "How should I verify Zakat, Wirasat, or university GPA calculations?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Every video is encoded using the standard H.264 video codec and AAC audio codec in an MP4 container, which is natively supported on Windows Media Player, Mac QuickTime, iPhone, and Android."
+              "text": "YouTikTools displays transparent formulas and scales directly on each calculator page. Because local policies, Nisab market rates, and madhhab rulings can vary, always confirm edge cases with a qualified scholar or your institution's handbook."
             }
           },
           {
             "@type": "Question",
-            "name": "Is YouTik Downloader 100% free?",
+            "name": "Is YouTikTools free to use?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes, YouTik is completely free with no limits, no registration, and no hidden subscriptions."
+              "text": "Yes. Every calculator, converter, and creator utility on YouTikTools is free to use in your browser without mandatory account registration."
             }
           }
         ]
@@ -130,30 +131,36 @@ export function getHomePageSchema(): Record<string, any> {
 }
 
 export function getBlogPostSchema(post: BlogPost): Record<string, any> {
+  const isoPublished = `${toIsoDateString(post)}T08:00:00Z`;
+  const isoModified = `${toUpdatedIsoDateString(post)}T12:00:00Z`;
+  const imageUrl = post.coverImage.startsWith('http')
+    ? post.coverImage
+    : `https://youtiktools.com${post.coverImage}`;
+
   return {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     "headline": post.title,
     "description": post.metaDescription,
-    "image": post.coverImage,
-    "datePublished": "2026-10-07T00:00:00Z",
-    "dateModified": "2026-10-07T12:00:00Z",
+    "image": imageUrl,
+    "datePublished": isoPublished,
+    "dateModified": isoModified,
     "author": {
-      "@type": "Person",
+      "@type": "Organization",
       "name": post.author.name,
-      "jobTitle": post.author.role
+      "url": "https://youtiktools.com"
     },
     "publisher": {
       "@type": "Organization",
-      "name": "YouTik Downloader",
+      "name": "YouTikTools",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://youtik.tools/favicon.svg"
+        "url": "https://youtiktools.com/favicon.svg"
       }
     },
     "mainEntityOfPage": {
       "@type": "WebPage",
-      "@id": `https://youtik.tools/blog/${post.slug}`
+      "@id": `https://youtiktools.com/blog/${post.slug}`
     }
   };
 }

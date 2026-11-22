@@ -48,16 +48,16 @@ export interface ToolMenuItem {
 export const DIRECT_TOOL_LINKS: ToolMenuItem[] = [
   {
     id: 'tools-all',
-    name: 'All 20+ Tools Directory',
+    name: 'All 40+ Tools Directory',
     shortName: 'All Tools',
     path: '/tools',
     category: 'download',
     icon: <Wrench className="h-3.5 w-3.5 text-red-600" />,
-    badge: '20+'
+    badge: '40+'
   },
   {
     id: 'yt-down',
-    name: 'YouTube 1080p / 4K',
+    name: 'YouTube Archive Tool (1080p / 4K)',
     shortName: 'YouTube HD',
     path: '/youtube-video-downloader',
     category: 'download',
@@ -66,8 +66,8 @@ export const DIRECT_TOOL_LINKS: ToolMenuItem[] = [
   },
   {
     id: 'tt-down',
-    name: 'TikTok (No Watermark)',
-    shortName: 'TikTok No WM',
+    name: 'TikTok Creator Saver',
+    shortName: 'TikTok HD',
     path: '/tiktok-video-downloader',
     category: 'download',
     icon: <Sparkles className="h-3.5 w-3.5 text-cyan-600" />,

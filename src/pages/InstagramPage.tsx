@@ -87,7 +87,7 @@ export const InstagramPage: React.FC<InstagramPageProps> = ({
             </h2>
           </div>
           <p className="text-xs text-slate-500 mb-6">
-            The simplest and fastest online Instagram Reel saver. Get pristine MP4 videos without watermarks or login popups.
+            A fast browser utility to archive your own published Instagram Reels and authorized public video posts as standard MP4 files with no account login required.
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">

@@ -28,36 +28,35 @@ export const AudioPage: React.FC<AudioPageProps> = ({
         <ResponsibleUseNotice variant="compact" />
       </div>
 
-      {/* SEO Strategy Section for YouTube to MP3 */}
       <section className="max-w-4xl mx-auto space-y-8 px-4 text-slate-700 text-xs sm:text-sm leading-relaxed">
         <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-4">
           <h2 className="text-lg sm:text-xl font-bold text-slate-900">
-            Why YouTikTools is the Best YouTube to MP3 Converter
+            Understanding Audio Bitrates for Podcasts, Lectures &amp; Creator Archives
           </h2>
           <p>
-            Most free online MP3 converters encode audio at low bitrates (96 or 128 kbps), cutting off high-frequency overtones and resulting in muffled, muddy music.
+            Choosing the right audio bitrate balances file size against acoustic clarity. Low bitrates (64–96 kbps) can introduce audible compression artifacts in music, while speech-only lectures compress cleanly at 128 kbps.
           </p>
           <p>
-            YouTikTools extracts the original uncompressed audio track and transcodes it at genuine <strong>320 kbps constant bitrate (CBR)</strong>. This guarantees that your offline music files, podcasts, DJ sets, and speeches sound crisp, punchy, and studio-accurate on headphones, car audio systems, and studio monitors.
+            YouTikTools lets creators and educators export authorized audio streams at <strong>320 kbps constant bitrate (CBR)</strong>, <strong>256 kbps AAC</strong>, or compact <strong>128 kbps MP3</strong> depending on storage and playback needs.
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
             <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
               <span className="font-bold text-slate-900 text-xs">320 kbps MP3</span>
               <p className="text-[11px] text-slate-500 mt-1">
-                Studio master fidelity. Preserves crystal-clear cymbals and deep basslines.
+                High-fidelity stereo preservation for authorized music stems and sound design.
               </p>
             </div>
             <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
               <span className="font-bold text-slate-900 text-xs">256 kbps M4A / AAC</span>
               <p className="text-[11px] text-slate-500 mt-1">
-                Apple standard audio format. Perfect for iPhone music libraries and iTunes.
+                Modern Apple and mobile audio container offering smaller sizes at comparable fidelity.
               </p>
             </div>
             <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
               <span className="font-bold text-slate-900 text-xs">128 kbps Compact</span>
               <p className="text-[11px] text-slate-500 mt-1">
-                Lightweight audio file size. Ideal for speech, lectures, and quick audio memos.
+                Lightweight audio files suited for spoken lectures, interviews, and study notes.
               </p>
             </div>
           </div>
