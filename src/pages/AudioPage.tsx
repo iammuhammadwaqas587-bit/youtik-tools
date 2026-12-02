@@ -44,7 +44,7 @@ export const AudioPage: React.FC<AudioPageProps> = ({
             <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
               <span className="font-bold text-slate-900 text-xs">320 kbps MP3</span>
               <p className="text-[11px] text-slate-500 mt-1">
-                High-fidelity stereo preservation for authorized music stems and sound design.
+                High-fidelity stereo preservation for authorized creator stems, music beds, and editing archives.
               </p>
             </div>
             <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
@@ -56,9 +56,34 @@ export const AudioPage: React.FC<AudioPageProps> = ({
             <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
               <span className="font-bold text-slate-900 text-xs">128 kbps Compact</span>
               <p className="text-[11px] text-slate-500 mt-1">
-                Lightweight audio files suited for spoken lectures, interviews, and study notes.
+                Lightweight audio files suited for spoken lectures, interviews, and study notes (~0.96 MB per minute).
               </p>
             </div>
+          </div>
+        </div>
+
+        <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-4">
+          <h2 className="text-lg sm:text-xl font-bold text-slate-900">
+            Local Audio Editing &amp; Conversion Companion Tools
+          </h2>
+          <p className="text-xs sm:text-sm text-slate-600">
+            If you already have local MP3, WAV, M4A, or OGG files on your device and want to convert formats offline or cut exact timestamps without uploading audio anywhere, use our browser-local Web Audio utilities:
+          </p>
+          <div className="flex flex-wrap gap-2.5 text-xs font-bold">
+            <button
+              type="button"
+              onClick={() => onNavigate('/audio-converter')}
+              className="px-4 py-2 rounded-xl bg-slate-900 text-white hover:bg-slate-800 transition-colors cursor-pointer"
+            >
+              Offline Audio Converter (MP3/WAV/OGG)
+            </button>
+            <button
+              type="button"
+              onClick={() => onNavigate('/mp3-cutter')}
+              className="px-4 py-2 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 hover:bg-amber-100 transition-colors cursor-pointer"
+            >
+              Visual Waveform MP3 Cutter
+            </button>
           </div>
         </div>
       </section>

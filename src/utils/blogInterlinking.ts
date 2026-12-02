@@ -1,4 +1,9 @@
 import type { BlogPost } from '../data/blogPosts';
+import { TOTAL_TOOLS_COUNT } from '../data/toolsCatalog';
+import {
+  HIDE_SOCIAL_TOOLS_FOR_ADSENSE_REVIEW,
+  isToolHiddenFromCrawlers,
+} from '../config/crawlerVisibility';
 
 export interface InlineToken {
   type: 'text' | 'link';
@@ -206,6 +211,12 @@ export const TOOL_LINK_CATALOG: Record<string, ToolLinkItem> = {
     description: 'Convert Tola, Masha, Gram & compute 24K–18K gold and jewellery bills.',
     category: 'Calculator',
   },
+  '/lesco-bill-check': {
+    label: 'LESCO Bill Check Online',
+    path: '/lesco-bill-check',
+    description: 'Check & download your duplicate LESCO electricity bill via the official PITC portal.',
+    category: 'Utility',
+  },
   '/qr-code-generator': {
     label: 'QR Code Generator & Scanner',
     path: '/qr-code-generator',
@@ -260,10 +271,70 @@ export const TOOL_LINK_CATALOG: Record<string, ToolLinkItem> = {
     description: 'Calculate Sunni Hanafi Islamic inheritance fractions & PKR shares.',
     category: 'Calculator',
   },
+  '/income-tax-calculator': {
+    label: 'Income Tax Calculator (Pakistan)',
+    path: '/income-tax-calculator',
+    description: 'Calculate FY 2025-26 Pakistan salaried income tax, monthly take-home pay & surcharge.',
+    category: 'Calculator',
+  },
+  '/electricity-bill-calculator': {
+    label: 'Electricity Bill & Unit Calculator',
+    path: '/electricity-bill-calculator',
+    description: 'Estimate electricity bills from kWh units or home appliances with editable slabs.',
+    category: 'Calculator',
+  },
+  '/currency-converter': {
+    label: 'Currency Converter (PKR Focus)',
+    path: '/currency-converter',
+    description: 'Convert PKR to USD, SAR, AED, GBP, EUR & 150+ currencies with remittance helper.',
+    category: 'Calculator',
+  },
+  '/cnic-decoder': {
+    label: 'CNIC Number Decoder',
+    path: '/cnic-decoder',
+    description: 'Inspect Pakistan 13-digit CNIC area code, likely province & gender digit offline.',
+    category: 'Utility',
+  },
+  '/fancy-text-generator': {
+    label: 'Fancy Text Generator',
+    path: '/fancy-text-generator',
+    description: 'Convert text into 40+ stylish Unicode fonts, symbols & bio templates.',
+    category: 'Creator Tool',
+  },
+  '/passport-photo-maker': {
+    label: 'Passport / CNIC Photo Maker',
+    path: '/passport-photo-maker',
+    description: 'Crop passport/CNIC photos with background swap & 300 DPI printable sheets.',
+    category: 'Editor',
+  },
+  '/audio-converter': {
+    label: 'Audio Converter (MP3/WAV/OGG)',
+    path: '/audio-converter',
+    description: 'Convert audio and video tracks to MP3/WAV/OGG privately with batch ZIP.',
+    category: 'Converter',
+  },
+  '/mp3-cutter': {
+    label: 'MP3 Cutter & Ringtone Maker',
+    path: '/mp3-cutter',
+    description: 'Trim MP3 & WAV clips visually on a waveform with fade-in/out & 30s ringtones.',
+    category: 'Editor',
+  },
+  '/image-to-text': {
+    label: 'Image to Text (OCR)',
+    path: '/image-to-text',
+    description: 'Extract English, Urdu, Arabic & Hindi text from images, camera & PDFs locally.',
+    category: 'Converter',
+  },
+  '/youtube-earnings-calculator': {
+    label: 'YouTube Earnings Calculator',
+    path: '/youtube-earnings-calculator',
+    description: 'Estimate Long & Shorts YouTube ad income in USD and PKR with RPM controls.',
+    category: 'Creator Tool',
+  },
   '/tools': {
-    label: 'All 20+ Free Video Tools',
+    label: `All ${TOTAL_TOOLS_COUNT} Free Tools`,
     path: '/tools',
-    description: 'Browse the full YouTikTools suite of downloaders and editors.',
+    description: 'Browse the full YouTikTools suite of calculators, converters, and editors.',
     category: 'Directory',
   },
 };
@@ -279,7 +350,11 @@ export const POPULAR_TOOL_HUB_LINKS: ToolLinkItem[] = [
   TOOL_LINK_CATALOG['/batch-downloader'],
   TOOL_LINK_CATALOG['/video-compressor'],
   TOOL_LINK_CATALOG['/video-converter'],
-];
+  TOOL_LINK_CATALOG['/image-converter'],
+  TOOL_LINK_CATALOG['/audio-converter'],
+  TOOL_LINK_CATALOG['/image-to-text'],
+  TOOL_LINK_CATALOG['/qr-code-generator'],
+].filter((item) => !isToolHiddenFromCrawlers(item.path));
 
 /**
  * Parses markdown-style internal links `[label](/route)` AND bare `(/route)` citations
@@ -301,21 +376,29 @@ export function tokenizeInlineLinks(text: string): InlineToken[] {
     }
 
     if (match[1] && match[2]) {
-      tokens.push({
-        type: 'link',
-        content: match[1],
-        href: match[2],
-      });
+      if (isToolHiddenFromCrawlers(match[2])) {
+        tokens.push({ type: 'text', content: match[1] });
+      } else {
+        tokens.push({
+          type: 'link',
+          content: match[1],
+          href: match[2],
+        });
+      }
     } else if (match[3]) {
       const route = match[3];
       const known = TOOL_LINK_CATALOG[route];
-      tokens.push({ type: 'text', content: '(' });
-      tokens.push({
-        type: 'link',
-        content: known ? known.label : route,
-        href: route,
-      });
-      tokens.push({ type: 'text', content: ')' });
+      if (isToolHiddenFromCrawlers(route)) {
+        tokens.push({ type: 'text', content: known ? `(${known.label})` : `(${route})` });
+      } else {
+        tokens.push({ type: 'text', content: '(' });
+        tokens.push({
+          type: 'link',
+          content: known ? known.label : route,
+          href: route,
+        });
+        tokens.push({ type: 'text', content: ')' });
+      }
     }
 
     lastIndex = matchIndex + match[0].length;
@@ -381,7 +464,7 @@ export function getRelatedToolsForPost(post: BlogPost): ToolLinkItem[] {
   const seen = new Set<string>();
 
   const pushPath = (path: string, customLabel?: string, customDesc?: string) => {
-    if (seen.has(path)) return;
+    if (seen.has(path) || isToolHiddenFromCrawlers(path)) return;
     const base = TOOL_LINK_CATALOG[path];
     if (!base && (!customLabel || !customDesc)) return;
     seen.add(path);
@@ -423,6 +506,15 @@ export function getRelatedToolsForPost(post: BlogPost): ToolLinkItem[] {
     [/gold|tola|masha|karat|jewellery/, ['/gold-calculator', '/zakat-calculator']],
     [/\bage\b|birthday/, ['/age-calculator', '/hijri-date-converter']],
     [/gpa|cgpa|grade point|semester/, ['/gpa-calculator', '/age-calculator']],
+    [/income tax|salary tax|fbr|tax slab/, ['/income-tax-calculator', '/currency-converter']],
+    [/electricity|lesco|kwh|appliance|meter/, ['/electricity-bill-calculator', '/lesco-bill-check']],
+    [/currency|usd to pkr|sar to pkr|aed to pkr|remittance/, ['/currency-converter', '/gold-calculator']],
+    [/cnic|nadra|identity card/, ['/cnic-decoder', '/passport-photo-maker']],
+    [/passport photo|cnic photo|visa photo|300 dpi/, ['/passport-photo-maker', '/image-converter']],
+    [/ocr|image to text|extract text|pdf text/, ['/image-to-text', '/image-converter']],
+    [/fancy text|unicode font|stylish font|instagram bio/, ['/fancy-text-generator', '/youtube-tag-generator']],
+    [/audio convert|mp3 cutter|ringtone|waveform/, ['/audio-converter', '/mp3-cutter']],
+    [/youtube earnings|youtube rpm|youtube cpm|youtube income/, ['/youtube-earnings-calculator', '/youtube-tag-generator']],
     [/qr code|qr scanner|wifi qr|vcard/, ['/qr-code-generator']],
     [/thumbnail|maxresdefault/, ['/youtube-thumbnail-downloader', '/youtube-tag-generator']],
     [/tag generator|youtube tags|hashtags/, ['/youtube-tag-generator', '/youtube-thumbnail-downloader']],
@@ -431,7 +523,7 @@ export function getRelatedToolsForPost(post: BlogPost): ToolLinkItem[] {
           [/tiktok|watermark/, ['/tiktok-video-downloader', '/video-trimmer', '/aspect-ratio-calculator']],
           [/instagram|reels/, ['/instagram-video-downloader', '/aspect-ratio-calculator', '/video-compressor']],
           [/facebook/, ['/facebook-video-downloader', '/youtube-to-mp3', '/video-compressor']],
-          [/mp3|audio|podcast|320kbps/, ['/youtube-to-mp3', '/youtube-video-downloader', '/video-script-transcript-downloader']],
+          [/mp3|audio|podcast|320kbps/, ['/youtube-to-mp3', '/audio-converter', '/mp3-cutter']],
           [/caption|subtitle|\bsrt\b|\bvtt\b|transcript|video script/, ['/video-captions-downloader', '/video-script-transcript-downloader', '/youtube-tags-extractor']],
           [/youtube tag|seo keyword|metadata/, ['/youtube-tags-extractor', '/youtube-tag-generator', '/video-thumbnail']],
           [/batch|playlist/, ['/batch-downloader', '/youtube-video-downloader', '/youtube-to-mp3']],
@@ -464,7 +556,9 @@ export function getRelatedToolsForPost(post: BlogPost): ToolLinkItem[] {
     const isIslamicOrPakistani = /zakat|wirasat|ramadan|hijri|prayer|baby name|marla|gold|age|gpa|islamic|pakistan/.test(haystack);
     const defaults = isIslamicOrPakistani
       ? ['/hijri-date-converter', '/age-calculator', '/zakat-calculator']
-      : ['/youtube-video-downloader', '/tiktok-video-downloader', '/youtube-to-mp3', '/tools'];
+      : HIDE_SOCIAL_TOOLS_FOR_ADSENSE_REVIEW
+        ? ['/video-compressor', '/video-converter', '/image-converter', '/tools']
+        : ['/youtube-video-downloader', '/tiktok-video-downloader', '/youtube-to-mp3', '/tools'];
     for (const p of defaults) {
       if (result.length >= 2) break;
       pushPath(p);
@@ -553,6 +647,17 @@ const TOOL_KEYWORD_MAP: Record<string, RegExp> = {
   '/ramadan-timetable': /ramadan|sehri|iftar|fasting|roza|suhoor/i,
   '/islamic-baby-names': /baby name|islamic name|muslim name|urdu name|arabic name/i,
   '/wirasat-calculator': /wirasat|miras|inheritance|hanafi|awl|radd|estate/i,
+  '/lesco-bill-check': /lesco|electricity|bill|pitc|wapda|lahore|pakistan/i,
+  '/income-tax-calculator': /income tax|salary|fbr|tax slab|surcharge|payroll/i,
+  '/electricity-bill-calculator': /electricity|kwh|tariff|slab|appliance|lesco|wapda/i,
+  '/currency-converter': /currency|pkr|usd|sar|aed|gbp|remittance|exchange rate/i,
+  '/cnic-decoder': /cnic|nadra|13-digit|identity card/i,
+  '/fancy-text-generator': /fancy text|unicode|stylish font|bio|instagram font/i,
+  '/passport-photo-maker': /passport photo|cnic photo|visa photo|300 dpi|4x6/i,
+  '/audio-converter': /audio convert|mp3|wav|ogg|m4a|flac/i,
+  '/mp3-cutter': /mp3 cutter|ringtone|waveform|trim audio/i,
+  '/image-to-text': /ocr|image to text|urdu text|pdf text|scan text/i,
+  '/youtube-earnings-calculator': /youtube earnings|rpm|cpm|adsense|monetization/i,
 };
 
 const ISLAMIC_TOOL_PATHS = new Set([
@@ -569,6 +674,11 @@ const PAKISTAN_UTILITY_PATHS = new Set([
   '/gold-calculator',
   '/age-calculator',
   '/gpa-calculator',
+  '/lesco-bill-check',
+  '/income-tax-calculator',
+  '/electricity-bill-calculator',
+  '/currency-converter',
+  '/cnic-decoder',
 ]);
 
 /**

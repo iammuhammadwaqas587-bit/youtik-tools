@@ -1,23 +1,23 @@
 import React, { useState } from 'react';
-import { 
-  Wrench, 
-  Search, 
-  ArrowRight, 
-  Film, 
-  Sparkles, 
-  Music, 
-  FileVideo, 
-  Minimize2, 
-  Scissors, 
-  Layers, 
-  Image, 
-  FileText, 
-  Info, 
-  Calculator, 
-  Gauge, 
-  Maximize2, 
-  Languages, 
-  Tag, 
+import {
+  Wrench,
+  Search,
+  ArrowRight,
+  Film,
+  Sparkles,
+  Music,
+  FileVideo,
+  Minimize2,
+  Scissors,
+  Layers,
+  Image,
+  FileText,
+  Info,
+  Calculator,
+  Gauge,
+  Maximize2,
+  Languages,
+  Tag,
   ScrollText,
   ShieldCheck,
   Share2,
@@ -32,358 +32,82 @@ import {
   GraduationCap,
   Moon,
   Baby,
-  Scale
+  Scale,
+  Zap,
+  Banknote,
+  Receipt,
+  ArrowLeftRight,
+  CreditCard,
+  Camera,
+  TrendingUp,
 } from 'lucide-react';
 import { AdSlot } from '../components/AdSlot';
 import { ResponsibleUseNotice } from '../components/ResponsibleUseNotice';
+import { TOOLS_CATALOG, TOTAL_TOOLS_COUNT, type CatalogToolItem } from '../data/toolsCatalog';
 
 interface ToolsDirectoryPageProps {
   onNavigate: (path: string) => void;
 }
 
-interface ToolDefinition {
-  id: string;
-  name: string;
-  path: string;
-  description: string;
-  category: 'download' | 'conversion' | 'compression' | 'editing' | 'analysis' | 'calculators' | 'creator';
+const TOOL_ICON_MAP: Record<string, React.ReactNode> = {
+  'yt-down': <Film className="h-5 w-5 text-red-600" />,
+  'tt-down': <Sparkles className="h-5 w-5 text-cyan-600" />,
+  'fb-down': <Share2 className="h-5 w-5 text-blue-600" />,
+  'ig-down': <Instagram className="h-5 w-5 text-pink-600" />,
+  'mp3-rip': <Music className="h-5 w-5 text-amber-600" />,
+  'yt-player': <Tv className="h-5 w-5 text-red-600" />,
+  'batch-down': <Layers className="h-5 w-5 text-slate-700" />,
+  'video-conv': <FileVideo className="h-5 w-5 text-indigo-600" />,
+  'audio-conv': <Music className="h-5 w-5 text-indigo-600" />,
+  'img-conv': <FileImage className="h-5 w-5 text-red-600" />,
+  'img-to-text': <FileText className="h-5 w-5 text-indigo-600" />,
+  'vid-gif': <Image className="h-5 w-5 text-pink-600" />,
+  'vid-comp': <Minimize2 className="h-5 w-5 text-emerald-600" />,
+  'mp3-cutter': <Scissors className="h-5 w-5 text-indigo-600" />,
+  'passport-photo': <Camera className="h-5 w-5 text-indigo-600" />,
+  'vid-trim': <Scissors className="h-5 w-5 text-orange-600" />,
+  'vid-merge': <Layers className="h-5 w-5 text-purple-600" />,
+  'vid-meta': <Info className="h-5 w-5 text-blue-600" />,
+  'res-check': <Maximize2 className="h-5 w-5 text-teal-600" />,
+  'frame-ext': <FileText className="h-5 w-5 text-amber-700" />,
+  'thumb-gen': <Image className="h-5 w-5 text-red-500" />,
+  'income-tax': <Banknote className="h-5 w-5 text-emerald-600" />,
+  'elec-bill': <Receipt className="h-5 w-5 text-amber-600" />,
+  'currency-conv': <ArrowLeftRight className="h-5 w-5 text-indigo-600" />,
+  'cnic-decoder': <CreditCard className="h-5 w-5 text-emerald-600" />,
+  'size-calc': <Calculator className="h-5 w-5 text-emerald-700" />,
+  'aspect-calc': <Maximize2 className="h-5 w-5 text-blue-700" />,
+  'bitrate-calc': <Gauge className="h-5 w-5 text-violet-600" />,
+  'fps-calc': <Gauge className="h-5 w-5 text-indigo-700" />,
+  'age-calc': <Calendar className="h-5 w-5 text-red-600" />,
+  'prayer-times': <Compass className="h-5 w-5 text-emerald-600" />,
+  'land-area': <Map className="h-5 w-5 text-emerald-600" />,
+  'gold-calc': <Coins className="h-5 w-5 text-amber-600" />,
+  'lesco-bill': <Zap className="h-5 w-5 text-amber-600" />,
+  'gpa-calc': <GraduationCap className="h-5 w-5 text-red-600" />,
+  'zakat-calc': <Coins className="h-5 w-5 text-emerald-600" />,
+  'hijri-conv': <Calendar className="h-5 w-5 text-emerald-600" />,
+  'ramadan-table': <Moon className="h-5 w-5 text-emerald-600" />,
+  'baby-names': <Baby className="h-5 w-5 text-emerald-600" />,
+  'wirasat-calc': <Scale className="h-5 w-5 text-emerald-600" />,
+  'qr-gen': <QrCode className="h-5 w-5 text-slate-900" />,
+  'yt-thumb': <Image className="h-5 w-5 text-red-600" />,
+  'yt-tag-gen': <Tag className="h-5 w-5 text-red-600" />,
+  'fancy-text': <Sparkles className="h-5 w-5 text-purple-600" />,
+  'yt-earnings': <TrendingUp className="h-5 w-5 text-indigo-600" />,
+  'captions-tool': <Languages className="h-5 w-5 text-emerald-600" />,
+  'tags-tool': <Tag className="h-5 w-5 text-blue-600" />,
+  'transcript-tool': <ScrollText className="h-5 w-5 text-violet-600" />,
+};
+
+interface ToolDefinition extends CatalogToolItem {
   icon: React.ReactNode;
-  badge?: string;
 }
 
-const ALL_TOOLS: ToolDefinition[] = [
-  // Download Tools
-  {
-    id: 'yt-down',
-    name: 'YouTube Video Downloader',
-    path: '/youtube-video-downloader',
-    description: 'Save authorized YouTube videos in full 1080p and 4K MP4 with synchronized H.264 audio.',
-    category: 'download',
-    icon: <Film className="h-5 w-5 text-red-600" />,
-    badge: '1080p & 4K'
-  },
-  {
-    id: 'tt-down',
-    name: 'TikTok Creator Saver',
-    path: '/tiktok-video-downloader',
-    description: 'Archive your own published or authorized TikTok clips cleanly in standard HD MP4 for offline editing.',
-    category: 'download',
-    icon: <Sparkles className="h-5 w-5 text-cyan-600" />,
-    badge: 'HD MP4'
-  },
-  {
-    id: 'fb-down',
-    name: 'Facebook Video & Reels Downloader',
-    path: '/facebook-video-downloader',
-    description: 'Download public Facebook Watch, Reels, and shared videos in 1080p Full HD MP4 and MP3.',
-    category: 'download',
-    icon: <Share2 className="h-5 w-5 text-blue-600" />,
-    badge: '1080p HD'
-  },
-  {
-    id: 'ig-down',
-    name: 'Instagram Reels & Video Downloader',
-    path: '/instagram-video-downloader',
-    description: 'Save Instagram Reels, posts, and IGTV clips in original HD 1080p with isolated soundtrack MP3.',
-    category: 'download',
-    icon: <Instagram className="h-5 w-5 text-pink-600" />,
-    badge: 'Reels HD'
-  },
-  {
-    id: 'mp3-rip',
-    name: 'YouTube to MP3 Converter',
-    path: '/youtube-to-mp3',
-    description: 'Extract studio-quality 320 kbps constant bitrate audio from videos for offline listening.',
-    category: 'download',
-    icon: <Music className="h-5 w-5 text-amber-600" />,
-    badge: '320 kbps CBR'
-  },
-  {
-    id: 'yt-player',
-    name: 'YouTube Player',
-    path: '/youtube-player',
-    description: 'Watch any YouTube link, Short, or live stream in a clean, full-screen, privacy-enhanced player.',
-    category: 'download',
-    icon: <Tv className="h-5 w-5 text-red-600" />,
-    badge: 'Distraction-Free'
-  },
-  {
-    id: 'batch-down',
-    name: 'Batch Multi-Link Downloader',
-    path: '/batch-downloader',
-    description: 'Queue and process multiple video links in a single organized batch session.',
-    category: 'download',
-    icon: <Layers className="h-5 w-5 text-slate-700" />,
-  },
-
-  // Conversion Tools
-  {
-    id: 'video-conv',
-    name: 'Video Converter',
-    path: '/video-converter',
-    description: 'Convert authorized video files between MP4, WebM, MOV, MKV, and AVI containers.',
-    category: 'conversion',
-    icon: <FileVideo className="h-5 w-5 text-indigo-600" />,
-    badge: 'Multi-Format'
-  },
-  {
-    id: 'img-conv',
-    name: 'Image Format Converter',
-    path: '/image-converter',
-    description: 'Convert images between JPG, PNG, WebP, AVIF, BMP, ICO, SVG, and HEIC privately in your browser.',
-    category: 'conversion',
-    icon: <FileImage className="h-5 w-5 text-red-600" />,
-    badge: 'Batch ZIP'
-  },
-  {
-    id: 'vid-gif',
-    name: 'Video to GIF Creator',
-    path: '/video-to-gif',
-    description: 'Transform short video clips into lightweight, animated GIFs with custom FPS and width.',
-    category: 'conversion',
-    icon: <Image className="h-5 w-5 text-pink-600" />,
-  },
-
-  // Compression Tools
-  {
-    id: 'vid-comp',
-    name: 'Video Compressor',
-    path: '/video-compressor',
-    description: 'Reduce heavy video file sizes for email and web sharing while preserving visual clarity.',
-    category: 'compression',
-    icon: <Minimize2 className="h-5 w-5 text-emerald-600" />,
-    badge: 'Lossless Mode'
-  },
-
-  // Editing Tools
-  {
-    id: 'vid-trim',
-    name: 'Video Trimmer & Cutter',
-    path: '/video-trimmer',
-    description: 'Cut unnecessary beginnings or endings from your video files with millisecond precision.',
-    category: 'editing',
-    icon: <Scissors className="h-5 w-5 text-orange-600" />,
-  },
-  {
-    id: 'vid-merge',
-    name: 'Video Merger & Joiner',
-    path: '/video-merger',
-    description: 'Combine multiple video clips into a single continuous stream in your chosen order.',
-    category: 'editing',
-    icon: <Layers className="h-5 w-5 text-purple-600" />,
-  },
-
-  // Video Analysis & Inspection
-  {
-    id: 'vid-meta',
-    name: 'Video Metadata Inspector',
-    path: '/video-metadata',
-    description: 'Inspect exact codec profiles, duration, bitrate, resolution, and audio stream data.',
-    category: 'analysis',
-    icon: <Info className="h-5 w-5 text-blue-600" />,
-  },
-  {
-    id: 'res-check',
-    name: 'Video Resolution Checker',
-    path: '/video-resolution-checker',
-    description: 'Detect whether a clip is standard definition, 720p HD, 1080p Full HD, or 4K UHD.',
-    category: 'analysis',
-    icon: <Maximize2 className="h-5 w-5 text-teal-600" />,
-  },
-  {
-    id: 'frame-ext',
-    name: 'Video Frame Extractor',
-    path: '/video-frame-extractor',
-    description: 'Capture any individual frame at full native resolution in JPG, PNG, or WebP.',
-    category: 'analysis',
-    icon: <FileText className="h-5 w-5 text-amber-700" />,
-  },
-  {
-    id: 'thumb-gen',
-    name: 'Video Thumbnail Extractor',
-    path: '/video-thumbnail',
-    description: 'Extract cover artwork and preview keyframes at 0%, 25%, 50%, 75%, and 100%.',
-    category: 'analysis',
-    icon: <Image className="h-5 w-5 text-red-500" />,
-  },
-
-  // Video Calculators
-  {
-    id: 'size-calc',
-    name: 'Video File Size Calculator',
-    path: '/video-size-calculator',
-    description: 'Calculate expected video file sizes based on duration, resolution, and bitrate.',
-    category: 'calculators',
-    icon: <Calculator className="h-5 w-5 text-emerald-700" />,
-  },
-  {
-    id: 'aspect-calc',
-    name: 'Aspect Ratio Calculator',
-    path: '/aspect-ratio-calculator',
-    description: 'Calculate proportional dimensions for 16:9, 9:16, 4:3, 1:1, and 21:9 displays.',
-    category: 'calculators',
-    icon: <Maximize2 className="h-5 w-5 text-blue-700" />,
-  },
-  {
-    id: 'bitrate-calc',
-    name: 'Bitrate Calculator',
-    path: '/bitrate-calculator',
-    description: 'Determine ideal video and audio bitrate allocations for target file sizes.',
-    category: 'calculators',
-    icon: <Gauge className="h-5 w-5 text-violet-600" />,
-  },
-  {
-    id: 'fps-calc',
-    name: 'FPS Calculator & Guide',
-    path: '/fps-calculator',
-    description: 'Calculate frame rates from duration and total frame counts with broadcast standards.',
-    category: 'calculators',
-    icon: <Gauge className="h-5 w-5 text-indigo-700" />,
-  },
-  {
-    id: 'age-calc',
-    name: 'Age Calculator',
-    path: '/age-calculator',
-    description: 'Calculate exact age in years, months, days, birthday countdown, Hijri, and Desi/Bikrami dates.',
-    category: 'calculators',
-    icon: <Calendar className="h-5 w-5 text-red-600" />,
-    badge: 'Hijri & Desi'
-  },
-  {
-    id: 'prayer-times',
-    name: 'Prayer Times & Qibla',
-    path: '/prayer-times',
-    description: 'Daily Fajr to Isha timings (Karachi Hanafi), live next-prayer countdown, Hijri date, and Qibla degrees.',
-    category: 'calculators',
-    icon: <Compass className="h-5 w-5 text-emerald-600" />,
-    badge: 'Live Qibla'
-  },
-  {
-    id: 'land-area',
-    name: 'Land Area Converter (Marla, Kanal, Acre)',
-    path: '/land-area-converter',
-    description: 'Convert Marla, Kanal, Acre, Sq Ft, Sarsai, Bigha & Hectare with 272.25/225 toggle and PKR plot cost.',
-    category: 'calculators',
-    icon: <Map className="h-5 w-5 text-emerald-600" />,
-    badge: 'PKR Plot'
-  },
-  {
-    id: 'gold-calc',
-    name: 'Gold Rate Calculator',
-    path: '/gold-calculator',
-    description: 'Convert Tola, Masha, Ratti, Gram & Troy Ounce and compute 24K/22K/21K/18K gold and jewellery bills.',
-    category: 'calculators',
-    icon: <Coins className="h-5 w-5 text-amber-600" />,
-    badge: 'Tola/Gram'
-  },
-  {
-    id: 'gpa-calc',
-    name: 'GPA & CGPA Calculator',
-    path: '/gpa-calculator',
-    description: 'Calculate semester GPA, cumulative CGPA, marks-to-grade point & target CGPA with 4.0/5.0/Custom scales.',
-    category: 'calculators',
-    icon: <GraduationCap className="h-5 w-5 text-red-600" />,
-    badge: '4.0 / 5.0'
-  },
-  {
-    id: 'zakat-calc',
-    name: 'Zakat Calculator (Pakistan & Nisab)',
-    path: '/zakat-calculator',
-    description: 'Calculate 2.5% annual Zakat in PKR using Silver (52.5 tola) or Gold (7.5 tola) Nisab, gold jewellery & Fitrana.',
-    category: 'calculators',
-    icon: <Coins className="h-5 w-5 text-emerald-600" />,
-    badge: '2.5% Nisab'
-  },
-  {
-    id: 'hijri-conv',
-    name: 'Hijri to Gregorian Date Converter',
-    path: '/hijri-date-converter',
-    description: 'Convert Hijri, Gregorian & Desi (Bikrami) dates two ways with Pakistan (-1) / Saudi (0) moon sighting offset.',
-    category: 'calculators',
-    icon: <Calendar className="h-5 w-5 text-emerald-600" />,
-    badge: 'Hijri & Desi'
-  },
-  {
-    id: 'ramadan-table',
-    name: 'Ramadan Timetable (Sehri & Iftar)',
-    path: '/ramadan-timetable',
-    description: '30-day Sehri & Iftar times for Pakistani & global cities with Karachi Hanafi method, countdown, .ics & PDF print.',
-    category: 'calculators',
-    icon: <Moon className="h-5 w-5 text-emerald-600" />,
-    badge: 'Sehri/Iftar'
-  },
-  {
-    id: 'baby-names',
-    name: 'Islamic Baby Names Finder',
-    path: '/islamic-baby-names',
-    description: 'Search 500+ authentic Muslim baby names with Urdu & Arabic script, meanings, Favorites, Combiner & AI ideas.',
-    category: 'calculators',
-    icon: <Baby className="h-5 w-5 text-emerald-600" />,
-    badge: '500+ Names'
-  },
-  {
-    id: 'wirasat-calc',
-    name: 'Wirasat Calculator (Islamic Inheritance)',
-    path: '/wirasat-calculator',
-    description: 'Calculate Sunni (Hanafi) inheritance fractions & PKR shares with deductions, hijab, Umariyyatayn, Awl & Radd.',
-    category: 'calculators',
-    icon: <Scale className="h-5 w-5 text-emerald-600" />,
-    badge: 'Hanafi Fiqh'
-  },
-  {
-    id: 'qr-gen',
-    name: 'QR Code Generator & Scanner',
-    path: '/qr-code-generator',
-    description: 'Create custom QR codes with logo upload (PNG/SVG) for URLs, Wi-Fi, WhatsApp & vCard, or scan offline.',
-    category: 'conversion',
-    icon: <QrCode className="h-5 w-5 text-slate-900" />,
-    badge: 'PNG / SVG'
-  },
-  {
-    id: 'yt-thumb',
-    name: 'YouTube Thumbnail Downloader',
-    path: '/youtube-thumbnail-downloader',
-    description: 'Preview and save Maxres (1280x720), SD, HQ, and MQ thumbnails from YouTube watch, Shorts & embed links.',
-    category: 'download',
-    icon: <Image className="h-5 w-5 text-red-600" />,
-    badge: 'Maxres HD'
-  },
-  {
-    id: 'yt-tag-gen',
-    name: 'YouTube Tag Generator',
-    path: '/youtube-tag-generator',
-    description: 'Generate 25-30 SEO tags under 500 chars, 10 hashtags, and 5 title alternatives in English, Urdu & Hindi.',
-    category: 'creator',
-    icon: <Tag className="h-5 w-5 text-red-600" />,
-    badge: 'AI SEO'
-  },
-
-  // Creator & Text Tools
-  {
-    id: 'captions-tool',
-    name: 'Subtitles & Captions Downloader',
-    path: '/video-captions-downloader',
-    description: 'Extract multi-language closed captions into standard SRT, VTT, or plain TXT files.',
-    category: 'creator',
-    icon: <Languages className="h-5 w-5 text-emerald-600" />,
-  },
-  {
-    id: 'tags-tool',
-    name: 'YouTube Tags & Keywords Extractor',
-    path: '/youtube-tags-extractor',
-    description: 'Extract video metadata tags and SEO search terms to optimize your video reach.',
-    category: 'creator',
-    icon: <Tag className="h-5 w-5 text-blue-600" />,
-  },
-  {
-    id: 'transcript-tool',
-    name: 'Video Script & Transcript Downloader',
-    path: '/video-script-transcript-downloader',
-    description: 'Download timestamped speech transcripts for research, note-taking, or translations.',
-    category: 'creator',
-    icon: <ScrollText className="h-5 w-5 text-violet-600" />,
-  },
-];
+const ALL_TOOLS: ToolDefinition[] = TOOLS_CATALOG.map((item) => ({
+  ...item,
+  icon: TOOL_ICON_MAP[item.id] || <span className="text-lg">{item.emoji}</span>,
+}));
 
 export const ToolsDirectoryPage: React.FC<ToolsDirectoryPageProps> = ({ onNavigate }) => {
   const [search, setSearch] = useState('');
@@ -391,14 +115,14 @@ export const ToolsDirectoryPage: React.FC<ToolsDirectoryPageProps> = ({ onNaviga
 
   const categories = [
     { id: 'all', label: 'All Tools', count: ALL_TOOLS.length },
-    { id: 'download', label: 'Downloaders', count: ALL_TOOLS.filter(t => t.category === 'download').length },
+    { id: 'download', label: 'Media Archive', count: ALL_TOOLS.filter(t => t.category === 'download').length },
     { id: 'conversion', label: 'Conversion', count: ALL_TOOLS.filter(t => t.category === 'conversion').length },
     { id: 'compression', label: 'Compression', count: ALL_TOOLS.filter(t => t.category === 'compression').length },
     { id: 'editing', label: 'Editing', count: ALL_TOOLS.filter(t => t.category === 'editing').length },
     { id: 'analysis', label: 'Video Analysis', count: ALL_TOOLS.filter(t => t.category === 'analysis').length },
     { id: 'calculators', label: 'Calculators', count: ALL_TOOLS.filter(t => t.category === 'calculators').length },
     { id: 'creator', label: 'Creator Metadata', count: ALL_TOOLS.filter(t => t.category === 'creator').length },
-  ];
+  ].filter((cat) => cat.id === 'all' || cat.count > 0);
 
   const filteredTools = ALL_TOOLS.filter(tool => {
     const matchesCategory = activeCategory === 'all' || tool.category === activeCategory;
@@ -413,7 +137,7 @@ export const ToolsDirectoryPage: React.FC<ToolsDirectoryPageProps> = ({ onNaviga
       {/* Header */}
       <header className="text-center max-w-2xl mx-auto space-y-3">
         <p className="text-[11px] font-bold uppercase tracking-wider text-red-600">
-          40+ Free Browser Utilities
+          {TOTAL_TOOLS_COUNT} Free Browser Utilities
         </p>
         <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight">
           Complete Online Calculators, QR &amp; Media Tools Directory

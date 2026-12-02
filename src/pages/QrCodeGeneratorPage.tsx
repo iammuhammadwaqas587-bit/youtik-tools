@@ -663,6 +663,18 @@ export const QrCodeGeneratorPage: React.FC<QrCodeGeneratorPageProps> = ({
       description: 'Convert Marla, Kanal, Acre & calculate PKR plot price.',
       icon: '🗺️',
     },
+    {
+      name: 'Passport / CNIC Photo Maker',
+      path: '/passport-photo-maker',
+      description: 'Create 300 DPI printable ID photo sheets locally in browser.',
+      icon: '📷',
+    },
+    {
+      name: 'Image to Text (OCR)',
+      path: '/image-to-text',
+      description: 'Extract editable English and Urdu text from screenshots and PDFs.',
+      icon: '📝',
+    },
   ];
 
   const workspaceShell = isDarkTheme

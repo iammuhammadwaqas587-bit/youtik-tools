@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { ChevronDown, HelpCircle } from 'lucide-react';
+import { HIDE_SOCIAL_TOOLS_FOR_ADSENSE_REVIEW } from '../config/crawlerVisibility';
 
 interface FaqItem {
   question: string;
@@ -23,10 +24,14 @@ const FAQ_LIST: FaqItem[] = [
     question: "Can I convert iPhone HEIC or WebP images without uploading them?",
     answer: "Yes. Open the Image Format Converter (/image-converter) to batch-convert HEIC, WebP, AVIF, PNG, JPG, BMP, and ICO files offline inside your browser using HTML5 Canvas, automatically stripping sensitive camera EXIF location metadata."
   },
-  {
-    question: "What are the usage rules for URL-based video and caption tools?",
-    answer: "URL utilities such as the YouTube Player, Subtitles & Captions Downloader, Thumbnail Downloader, and Media Extractor are intended strictly for content you own, Creative Commons / public-domain material, accessibility transcripts, and authorized educational workflows."
-  },
+  ...(!HIDE_SOCIAL_TOOLS_FOR_ADSENSE_REVIEW
+    ? [
+        {
+          question: "What are the usage rules for URL-based video and caption tools?",
+          answer: "URL utilities such as the YouTube Player, Subtitles & Captions Downloader, Thumbnail Downloader, and Media Extractor are intended strictly for content you own, Creative Commons / public-domain material, accessibility transcripts, and authorized educational workflows."
+        }
+      ]
+    : []),
   {
     question: "Does YouTikTools work on mobile phones as well as laptops?",
     answer: "Yes. Every tool and Knowledge Hub guide adapts smoothly to iOS Safari, Android Chrome, and desktop browsers, with printable A4 schedules and local file exports."

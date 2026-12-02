@@ -1,4 +1,5 @@
 import React, { useEffect, useRef } from 'react';
+import { isToolHiddenFromCrawlers } from '../config/crawlerVisibility';
 
 export type AdSlotPosition = 'top' | 'middle' | 'bottom' | 'sidebar';
 
@@ -55,7 +56,10 @@ export const AdSlot: React.FC<AdSlotProps> = ({
     }
   };
 
-  if (!effectiveClient) {
+  const isHiddenToolPage =
+    typeof window !== 'undefined' && isToolHiddenFromCrawlers(window.location.pathname);
+
+  if (!effectiveClient || isHiddenToolPage) {
     return null;
   }
 

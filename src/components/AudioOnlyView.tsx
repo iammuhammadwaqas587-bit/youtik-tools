@@ -62,8 +62,8 @@ export const AudioOnlyView: React.FC<AudioOnlyViewProps> = ({
           <Music className="h-5 w-5" />
         </div>
         <div>
-          <h2 className="text-base font-bold text-slate-900">Audio & MP3 Downloader</h2>
-          <p className="text-xs text-slate-500">Extract pure audio in MP3, M4A, or Opus formats directly.</p>
+          <h2 className="text-base font-bold text-slate-900">Creator Audio &amp; Lecture Extractor</h2>
+          <p className="text-xs text-slate-500">Export MP3, M4A, or Opus audio from your own uploads, podcasts, and authorized Creative Commons talks.</p>
         </div>
       </div>
 

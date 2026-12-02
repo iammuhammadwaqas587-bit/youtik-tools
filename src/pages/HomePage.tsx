@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useMemo } from 'react';
 import { UrlInputBar } from '../components/UrlInputBar';
 import { VideoCard } from '../components/VideoCard';
 import { SeoContentSection } from '../components/SeoContentSection';
@@ -7,6 +7,8 @@ import { FeaturesSection } from '../components/FeaturesSection';
 import { ResponsibleUseNotice } from '../components/ResponsibleUseNotice';
 import { VideoInfo, FormattedDownloadOption } from '../types';
 import { BLOG_POSTS } from '../data/blogPosts';
+import { TOOLS_CATALOG, TOTAL_TOOLS_COUNT } from '../data/toolsCatalog';
+import { HIDE_SOCIAL_TOOLS_FOR_ADSENSE_REVIEW } from '../config/crawlerVisibility';
 import {
   Film,
   ArrowRight,
@@ -27,6 +29,9 @@ import {
   Tv,
   Tag,
   Image,
+  Search,
+  Banknote,
+  Zap,
 } from 'lucide-react';
 
 interface HomePageProps {
@@ -50,12 +55,26 @@ export const HomePage: React.FC<HomePageProps> = ({
   onShowToast,
   onNavigate,
 }) => {
+  const [heroSearch, setHeroSearch] = useState('');
+
+  const matchingTools = useMemo(() => {
+    const q = heroSearch.trim().toLowerCase();
+    if (!q) return [];
+    return TOOLS_CATALOG.filter(
+      (tool) =>
+        tool.name.toLowerCase().includes(q) ||
+        tool.shortName.toLowerCase().includes(q) ||
+        tool.description.toLowerCase().includes(q) ||
+        tool.category.toLowerCase().includes(q)
+    ).slice(0, 6);
+  }, [heroSearch]);
+
   return (
     <div className="space-y-12">
       {/* Hero Section */}
       <div className="text-center max-w-3xl mx-auto pt-2">
         <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-red-600 mb-3">
-          40+ Free Browser Tools · Privacy-First Utilities
+          {TOTAL_TOOLS_COUNT} Free Browser Tools · Privacy-First Utilities
         </p>
 
         <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-slate-900 leading-tight">
@@ -63,8 +82,73 @@ export const HomePage: React.FC<HomePageProps> = ({
         </h1>
 
         <p className="mt-3.5 text-sm sm:text-base text-slate-600 leading-relaxed font-normal max-w-2xl mx-auto">
-          Calculate Zakat, Wirasat inheritance, Ramadan timings, university GPA, and Marla land areas alongside private browser image converters, QR generators, and authorized media tools.
+          Calculate Pakistan income tax, Zakat, Wirasat inheritance, Ramadan timings, university GPA, and Marla land areas alongside private browser image converters, OCR, QR generators, and documented tutorials.
         </p>
+
+        {/* Interactive Tool Finder */}
+        <div className="mt-7 max-w-2xl mx-auto text-left">
+          <div className="relative flex items-center bg-white border-2 border-slate-200 hover:border-slate-300 focus-within:border-red-500 focus-within:ring-4 focus-within:ring-red-50 rounded-2xl overflow-hidden shadow-lg shadow-slate-200/50 transition-all">
+            <div className="pl-4 pr-2 flex items-center justify-center">
+              <Search className="h-5 w-5 text-slate-400" />
+            </div>
+            <input
+              type="text"
+              value={heroSearch}
+              onChange={(e) => setHeroSearch(e.target.value)}
+              placeholder={`Search ${TOTAL_TOOLS_COUNT} free tools (e.g. Zakat, Income Tax, LESCO, Marla, GPA, OCR, QR)...`}
+              aria-label="Search free browser tools"
+              className="w-full py-4 px-2 text-sm md:text-base bg-transparent text-slate-900 placeholder-slate-400 outline-none font-sans"
+            />
+            {heroSearch ? (
+              <button
+                type="button"
+                onClick={() => setHeroSearch('')}
+                className="mr-3 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-700 cursor-pointer"
+              >
+                Clear
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={() => onNavigate('/tools')}
+                className="mr-2 flex items-center gap-1.5 px-4 py-2.5 bg-slate-900 hover:bg-slate-800 text-white text-xs md:text-sm font-bold rounded-xl transition-all shrink-0 cursor-pointer"
+              >
+                <span>All {TOTAL_TOOLS_COUNT} Tools</span>
+                <ArrowRight className="h-4 w-4" />
+              </button>
+            )}
+          </div>
+
+          {heroSearch.trim() !== '' && (
+            <div className="mt-3 p-3 rounded-2xl bg-white border border-slate-200 shadow-md space-y-2">
+              {matchingTools.length > 0 ? (
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  {matchingTools.map((tool) => (
+                    <button
+                      key={tool.id}
+                      type="button"
+                      onClick={() => onNavigate(tool.path)}
+                      className="flex items-start gap-3 p-3 rounded-xl bg-slate-50 hover:bg-red-50/60 border border-slate-200 hover:border-red-200 text-left transition-all cursor-pointer"
+                    >
+                      <span className="text-lg shrink-0" aria-hidden="true">{tool.emoji}</span>
+                      <div className="min-w-0">
+                        <p className="text-xs font-bold text-slate-900 truncate">{tool.name}</p>
+                        <p className="text-[11px] text-slate-600 line-clamp-1 mt-0.5">{tool.description}</p>
+                      </div>
+                    </button>
+                  ))}
+                </div>
+              ) : (
+                <p className="text-xs text-slate-500 text-center py-2">
+                  No direct tool matches &quot;{heroSearch}&quot;. Try searching &quot;Zakat&quot;, &quot;Tax&quot;, &quot;Image&quot;, or{' '}
+                  <button type="button" onClick={() => onNavigate('/blog')} className="text-red-600 font-bold hover:underline cursor-pointer">
+                    search the Knowledge Hub
+                  </button>.
+                </p>
+              )}
+            </div>
+          )}
+        </div>
 
         {/* Quick Category Action Links */}
         <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5">
@@ -78,19 +162,27 @@ export const HomePage: React.FC<HomePageProps> = ({
           </button>
           <button
             type="button"
-            onClick={() => onNavigate('/gpa-calculator')}
+            onClick={() => onNavigate('/income-tax-calculator')}
             className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold shadow-xs transition-colors cursor-pointer"
           >
-            <GraduationCap className="h-3.5 w-3.5" />
-            <span>GPA &amp; CGPA</span>
+            <Banknote className="h-3.5 w-3.5" />
+            <span>Income Tax FY 25-26</span>
           </button>
           <button
             type="button"
-            onClick={() => onNavigate('/qr-code-generator')}
+            onClick={() => onNavigate('/lesco-bill-check')}
             className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 text-xs font-bold shadow-xs transition-colors cursor-pointer"
           >
-            <QrCode className="h-3.5 w-3.5 text-slate-700" />
-            <span>QR Generator</span>
+            <Zap className="h-3.5 w-3.5 text-amber-600" />
+            <span>LESCO Bill Check</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => onNavigate('/gpa-calculator')}
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 text-xs font-bold shadow-xs transition-colors cursor-pointer"
+          >
+            <GraduationCap className="h-3.5 w-3.5 text-red-600" />
+            <span>GPA &amp; CGPA</span>
           </button>
           <button
             type="button"
@@ -102,40 +194,14 @@ export const HomePage: React.FC<HomePageProps> = ({
           </button>
           <button
             type="button"
-            onClick={() => onNavigate('/tools')}
+            onClick={() => onNavigate('/blog')}
             className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-xs font-bold transition-colors cursor-pointer"
           >
-            <span>Browse All 40+ Tools</span>
-            <ArrowRight className="h-3.5 w-3.5" />
+            <BookOpen className="h-3.5 w-3.5" />
+            <span>Knowledge Hub ({BLOG_POSTS.length})</span>
           </button>
         </div>
-
-        {/* Authorized Media URL Lookup Bar */}
-        <div className="mt-8">
-          <UrlInputBar
-            onFetch={onFetchUrl}
-            isLoading={isLoading}
-            error={error}
-            onClearError={onClearError}
-          />
-        </div>
-
-        {/* Responsible Use Notice */}
-        <div className="mt-6 max-w-2xl mx-auto text-left">
-          <ResponsibleUseNotice variant="compact" />
-        </div>
       </div>
-
-      {/* Video Result Card if video loaded */}
-      {currentVideo && (
-        <div className="animate-in fade-in">
-          <VideoCard
-            video={currentVideo}
-            onStartDownload={onStartDownload}
-            onShowToast={onShowToast}
-          />
-        </div>
-      )}
 
       {/* Section 1: Featured Islamic & Daily Pakistan Calculators */}
       <section className="max-w-5xl mx-auto px-4 space-y-5">
@@ -323,55 +389,95 @@ export const HomePage: React.FC<HomePageProps> = ({
             </p>
           </button>
 
-          <button
-            type="button"
-            onClick={() => onNavigate('/youtube-player')}
-            className="p-5 rounded-2xl bg-white border border-slate-200 hover:border-red-300 hover:shadow-sm text-left transition-all cursor-pointer group space-y-2"
-          >
-            <Tv className="h-5 w-5 text-red-600" />
-            <h3 className="text-sm font-bold text-slate-900 group-hover:text-red-600">Distraction-Free Video Player</h3>
-            <p className="text-xs text-slate-600 leading-relaxed">
-              Watch educational tutorials and lectures via YouTube&apos;s official privacy-enhanced embed without sidebar recommendations.
-            </p>
-          </button>
+          {HIDE_SOCIAL_TOOLS_FOR_ADSENSE_REVIEW ? (
+            <button
+              type="button"
+              onClick={() => onNavigate('/video-compressor')}
+              className="p-5 rounded-2xl bg-white border border-slate-200 hover:border-red-300 hover:shadow-sm text-left transition-all cursor-pointer group space-y-2"
+            >
+              <Film className="h-5 w-5 text-red-600" />
+              <h3 className="text-sm font-bold text-slate-900 group-hover:text-red-600">Client-Side Video Compressor</h3>
+              <p className="text-xs text-slate-600 leading-relaxed">
+                Shrink large MP4, MOV, and WebM video clips locally inside your browser for WhatsApp, Discord, and email.
+              </p>
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={() => onNavigate('/youtube-player')}
+              className="p-5 rounded-2xl bg-white border border-slate-200 hover:border-red-300 hover:shadow-sm text-left transition-all cursor-pointer group space-y-2"
+            >
+              <Tv className="h-5 w-5 text-red-600" />
+              <h3 className="text-sm font-bold text-slate-900 group-hover:text-red-600">Distraction-Free Video Player</h3>
+              <p className="text-xs text-slate-600 leading-relaxed">
+                Watch educational tutorials and lectures via YouTube&apos;s official privacy-enhanced embed without sidebar recommendations.
+              </p>
+            </button>
+          )}
         </div>
       </section>
 
       {/* Section 3: Authorized Media & Creator Workflow */}
-      <div className="max-w-5xl mx-auto px-4">
-        <div className="rounded-2xl bg-white border border-slate-200 p-6 sm:p-8 shadow-xs flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-          <div className="space-y-2 max-w-xl">
-            <p className="text-[11px] font-bold uppercase tracking-wider text-red-600">
-              Creator Archival &amp; Optimization
-            </p>
-            <h2 className="text-xl font-extrabold text-slate-900">
-              Browser Video Editing, Captions, Thumbnails &amp; SEO Tags
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-              Optimize your own footage with our client-side Video Compressor, Trimmer, Merger, and Metadata Inspector, extract SRT captions, generate multilingual YouTube SEO tags, or archive Creative Commons and authorized links in standard H.264/AAC MP4.
-            </p>
+      {!HIDE_SOCIAL_TOOLS_FOR_ADSENSE_REVIEW && (
+      <section className="max-w-5xl mx-auto px-4 space-y-6">
+        <div className="rounded-2xl bg-white border border-slate-200 p-6 sm:p-8 shadow-xs space-y-6">
+          <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+            <div className="space-y-2 max-w-xl">
+              <p className="text-[11px] font-bold uppercase tracking-wider text-red-600">
+                Creator Archival &amp; Optimization
+              </p>
+              <h2 className="text-xl font-extrabold text-slate-900">
+                Browser Video Editing, Captions, Thumbnails &amp; Authorized Media Archive
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Optimize your own footage with our client-side Video Compressor, Trimmer, Merger, and Metadata Inspector, extract SRT captions, generate multilingual YouTube SEO tags, or inspect Creative Commons and creator-owned links in standard H.264/AAC MP4.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap gap-2.5 shrink-0">
+              <button
+                type="button"
+                onClick={() => onNavigate('/youtube-tag-generator')}
+                className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs transition-colors cursor-pointer"
+              >
+                <Tag className="h-3.5 w-3.5" />
+                <span>SEO Tag Generator</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => onNavigate('/video-compressor')}
+                className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-xs transition-colors cursor-pointer"
+              >
+                <Film className="h-3.5 w-3.5" />
+                <span>Compress Video</span>
+              </button>
+            </div>
           </div>
 
-          <div className="flex flex-wrap gap-2.5 shrink-0">
-            <button
-              type="button"
-              onClick={() => onNavigate('/youtube-tag-generator')}
-              className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs transition-colors cursor-pointer"
-            >
-              <Tag className="h-3.5 w-3.5" />
-              <span>SEO Tag Generator</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => onNavigate('/video-compressor')}
-              className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-xs transition-colors cursor-pointer"
-            >
-              <Film className="h-3.5 w-3.5" />
-              <span>Compress Video</span>
-            </button>
+          <div className="pt-4 border-t border-slate-100 space-y-4">
+            <UrlInputBar
+              onFetch={onFetchUrl}
+              isLoading={isLoading}
+              error={error}
+              onClearError={onClearError}
+            />
+            <div className="max-w-3xl mx-auto">
+              <ResponsibleUseNotice variant="compact" />
+            </div>
           </div>
         </div>
-      </div>
+
+        {currentVideo && (
+          <div className="animate-in fade-in">
+            <VideoCard
+              video={currentVideo}
+              onStartDownload={onStartDownload}
+              onShowToast={onShowToast}
+            />
+          </div>
+        )}
+      </section>
+      )}
 
       {/* Section 4: Features breakdown */}
       <FeaturesSection />
@@ -464,7 +570,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       <section className="max-w-5xl mx-auto px-4 py-8 border-t border-slate-200">
         <div className="text-center mb-8">
           <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
-            Explore All 40+ Free Browser Tools
+            Explore All {TOTAL_TOOLS_COUNT} Free Browser Tools
           </h2>
           <p className="text-xs text-slate-500 mt-1">
             Direct access to calculators, converters, creator utilities, and technical media inspectors.
@@ -564,6 +670,116 @@ export const HomePage: React.FC<HomePageProps> = ({
 
           <button
             type="button"
+            onClick={() => onNavigate('/lesco-bill-check')}
+            className="p-4 rounded-xl bg-white border border-slate-200 hover:border-amber-300 hover:shadow-sm text-left transition-all cursor-pointer group"
+          >
+            <span className="text-lg" aria-hidden="true">⚡</span>
+            <h3 className="text-xs font-bold text-slate-900 mt-2 group-hover:text-amber-700">LESCO Bill Check</h3>
+            <p className="text-[11px] text-slate-500 mt-0.5">Check &amp; download your bill</p>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => onNavigate('/income-tax-calculator')}
+            className="p-4 rounded-xl bg-white border border-slate-200 hover:border-emerald-300 hover:shadow-sm text-left transition-all cursor-pointer group"
+          >
+            <span className="text-lg" aria-hidden="true">💵</span>
+            <h3 className="text-xs font-bold text-slate-900 mt-2 group-hover:text-emerald-700">Income Tax Calculator</h3>
+            <p className="text-[11px] text-slate-500 mt-0.5">Pakistan FY 2025-26 salaried tax</p>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => onNavigate('/electricity-bill-calculator')}
+            className="p-4 rounded-xl bg-white border border-slate-200 hover:border-amber-300 hover:shadow-sm text-left transition-all cursor-pointer group"
+          >
+            <span className="text-lg" aria-hidden="true">🧾</span>
+            <h3 className="text-xs font-bold text-slate-900 mt-2 group-hover:text-amber-700">Electricity Bill Calc</h3>
+            <p className="text-[11px] text-slate-500 mt-0.5">Units, appliances &amp; slabs</p>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => onNavigate('/currency-converter')}
+            className="p-4 rounded-xl bg-white border border-slate-200 hover:border-indigo-300 hover:shadow-sm text-left transition-all cursor-pointer group"
+          >
+            <span className="text-lg" aria-hidden="true">💱</span>
+            <h3 className="text-xs font-bold text-slate-900 mt-2 group-hover:text-indigo-700">Currency Converter</h3>
+            <p className="text-[11px] text-slate-500 mt-0.5">PKR to USD, SAR, AED &amp; more</p>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => onNavigate('/cnic-decoder')}
+            className="p-4 rounded-xl bg-white border border-slate-200 hover:border-emerald-300 hover:shadow-sm text-left transition-all cursor-pointer group"
+          >
+            <span className="text-lg" aria-hidden="true">🪪</span>
+            <h3 className="text-xs font-bold text-slate-900 mt-2 group-hover:text-emerald-700">CNIC Number Decoder</h3>
+            <p className="text-[11px] text-slate-500 mt-0.5">Check format, prefix &amp; gender</p>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => onNavigate('/fancy-text-generator')}
+            className="p-4 rounded-xl bg-white border border-slate-200 hover:border-purple-300 hover:shadow-sm text-left transition-all cursor-pointer group"
+          >
+            <span className="text-lg" aria-hidden="true">✨</span>
+            <h3 className="text-xs font-bold text-slate-900 mt-2 group-hover:text-purple-700">Fancy Text Generator</h3>
+            <p className="text-[11px] text-slate-500 mt-0.5">40+ Unicode fonts &amp; symbols</p>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => onNavigate('/passport-photo-maker')}
+            className="p-4 rounded-xl bg-white border border-slate-200 hover:border-indigo-300 hover:shadow-sm text-left transition-all cursor-pointer group"
+          >
+            <span className="text-lg" aria-hidden="true">📷</span>
+            <h3 className="text-xs font-bold text-slate-900 mt-2 group-hover:text-indigo-700">Passport Photo Maker</h3>
+            <p className="text-[11px] text-slate-500 mt-0.5">Crop, background &amp; 300 DPI</p>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => onNavigate('/audio-converter')}
+            className="p-4 rounded-xl bg-white border border-slate-200 hover:border-indigo-300 hover:shadow-sm text-left transition-all cursor-pointer group"
+          >
+            <span className="text-lg" aria-hidden="true">🎵</span>
+            <h3 className="text-xs font-bold text-slate-900 mt-2 group-hover:text-indigo-700">Audio Converter</h3>
+            <p className="text-[11px] text-slate-500 mt-0.5">MP3, WAV, OGG &amp; batch ZIP</p>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => onNavigate('/mp3-cutter')}
+            className="p-4 rounded-xl bg-white border border-slate-200 hover:border-indigo-300 hover:shadow-sm text-left transition-all cursor-pointer group"
+          >
+            <span className="text-lg" aria-hidden="true">🎵</span>
+            <h3 className="text-xs font-bold text-slate-900 mt-2 group-hover:text-indigo-700">MP3 Cutter &amp; Ringtone</h3>
+            <p className="text-[11px] text-slate-500 mt-0.5">Waveform trim &amp; 30s clips</p>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => onNavigate('/image-to-text')}
+            className="p-4 rounded-xl bg-white border border-slate-200 hover:border-indigo-300 hover:shadow-sm text-left transition-all cursor-pointer group"
+          >
+            <span className="text-lg" aria-hidden="true">📝</span>
+            <h3 className="text-xs font-bold text-slate-900 mt-2 group-hover:text-indigo-700">Image to Text (OCR)</h3>
+            <p className="text-[11px] text-slate-500 mt-0.5">Extract text from photos &amp; PDF</p>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => onNavigate('/youtube-earnings-calculator')}
+            className="p-4 rounded-xl bg-white border border-slate-200 hover:border-indigo-300 hover:shadow-sm text-left transition-all cursor-pointer group"
+          >
+            <span className="text-lg" aria-hidden="true">📈</span>
+            <h3 className="text-xs font-bold text-slate-900 mt-2 group-hover:text-indigo-700">YouTube Earnings Calc</h3>
+            <p className="text-[11px] text-slate-500 mt-0.5">Estimate views in USD &amp; PKR</p>
+          </button>
+
+          <button
+            type="button"
             onClick={() => onNavigate('/age-calculator')}
             className="p-4 rounded-xl bg-white border border-slate-200 hover:border-red-300 hover:shadow-sm text-left transition-all cursor-pointer group"
           >
@@ -632,65 +848,69 @@ export const HomePage: React.FC<HomePageProps> = ({
             <p className="text-[11px] text-slate-500 mt-0.5">Animated GIF maker</p>
           </button>
 
-          <button
-            type="button"
-            onClick={() => onNavigate('/youtube-thumbnail-downloader')}
-            className="p-4 rounded-xl bg-white border border-slate-200 hover:border-red-300 hover:shadow-sm text-left transition-all cursor-pointer group"
-          >
-            <span className="text-lg" aria-hidden="true">📸</span>
-            <h3 className="text-xs font-bold text-slate-900 mt-2 group-hover:text-red-600">YouTube Thumbnails</h3>
-            <p className="text-[11px] text-slate-500 mt-0.5">Maxres 1280×720 HD JPG</p>
-          </button>
+          {!HIDE_SOCIAL_TOOLS_FOR_ADSENSE_REVIEW && (
+            <>
+              <button
+                type="button"
+                onClick={() => onNavigate('/youtube-thumbnail-downloader')}
+                className="p-4 rounded-xl bg-white border border-slate-200 hover:border-red-300 hover:shadow-sm text-left transition-all cursor-pointer group"
+              >
+                <span className="text-lg" aria-hidden="true">📸</span>
+                <h3 className="text-xs font-bold text-slate-900 mt-2 group-hover:text-red-600">YouTube Thumbnails</h3>
+                <p className="text-[11px] text-slate-500 mt-0.5">Maxres 1280×720 HD JPG</p>
+              </button>
 
-          <button
-            type="button"
-            onClick={() => onNavigate('/youtube-tag-generator')}
-            className="p-4 rounded-xl bg-white border border-slate-200 hover:border-red-300 hover:shadow-sm text-left transition-all cursor-pointer group"
-          >
-            <span className="text-lg" aria-hidden="true">🏷️</span>
-            <h3 className="text-xs font-bold text-slate-900 mt-2 group-hover:text-red-600">YouTube Tag Generator</h3>
-            <p className="text-[11px] text-slate-500 mt-0.5">SEO Tags, Hashtags &amp; Titles</p>
-          </button>
+              <button
+                type="button"
+                onClick={() => onNavigate('/youtube-tag-generator')}
+                className="p-4 rounded-xl bg-white border border-slate-200 hover:border-red-300 hover:shadow-sm text-left transition-all cursor-pointer group"
+              >
+                <span className="text-lg" aria-hidden="true">🏷️</span>
+                <h3 className="text-xs font-bold text-slate-900 mt-2 group-hover:text-red-600">YouTube Tag Generator</h3>
+                <p className="text-[11px] text-slate-500 mt-0.5">SEO Tags, Hashtags &amp; Titles</p>
+              </button>
 
-          <button
-            type="button"
-            onClick={() => onNavigate('/video-captions-downloader')}
-            className="p-4 rounded-xl bg-white border border-slate-200 hover:border-emerald-300 hover:shadow-sm text-left transition-all cursor-pointer group"
-          >
-            <span className="text-lg" aria-hidden="true">🌐</span>
-            <h3 className="text-xs font-bold text-slate-900 mt-2 group-hover:text-emerald-600">Captions &amp; Subtitles</h3>
-            <p className="text-[11px] text-slate-500 mt-0.5">SRT, VTT, TXT export</p>
-          </button>
+              <button
+                type="button"
+                onClick={() => onNavigate('/video-captions-downloader')}
+                className="p-4 rounded-xl bg-white border border-slate-200 hover:border-emerald-300 hover:shadow-sm text-left transition-all cursor-pointer group"
+              >
+                <span className="text-lg" aria-hidden="true">🌐</span>
+                <h3 className="text-xs font-bold text-slate-900 mt-2 group-hover:text-emerald-600">Captions &amp; Subtitles</h3>
+                <p className="text-[11px] text-slate-500 mt-0.5">SRT, VTT, TXT export</p>
+              </button>
 
-          <button
-            type="button"
-            onClick={() => onNavigate('/video-script-transcript-downloader')}
-            className="p-4 rounded-xl bg-white border border-slate-200 hover:border-violet-300 hover:shadow-sm text-left transition-all cursor-pointer group"
-          >
-            <span className="text-lg" aria-hidden="true">📝</span>
-            <h3 className="text-xs font-bold text-slate-900 mt-2 group-hover:text-violet-600">Script &amp; Transcript</h3>
-            <p className="text-[11px] text-slate-500 mt-0.5">Spoken video text</p>
-          </button>
+              <button
+                type="button"
+                onClick={() => onNavigate('/video-script-transcript-downloader')}
+                className="p-4 rounded-xl bg-white border border-slate-200 hover:border-violet-300 hover:shadow-sm text-left transition-all cursor-pointer group"
+              >
+                <span className="text-lg" aria-hidden="true">📝</span>
+                <h3 className="text-xs font-bold text-slate-900 mt-2 group-hover:text-violet-600">Script &amp; Transcript</h3>
+                <p className="text-[11px] text-slate-500 mt-0.5">Spoken video text</p>
+              </button>
 
-          <button
-            type="button"
-            onClick={() => onNavigate('/youtube-video-downloader')}
-            className="p-4 rounded-xl bg-white border border-slate-200 hover:border-red-300 hover:shadow-sm text-left transition-all cursor-pointer group"
-          >
-            <span className="text-lg" aria-hidden="true">🎬</span>
-            <h3 className="text-xs font-bold text-slate-900 mt-2 group-hover:text-red-600">YouTube Archive Tool</h3>
-            <p className="text-[11px] text-slate-500 mt-0.5">Authorized HD MP4 &amp; MP3</p>
-          </button>
+              <button
+                type="button"
+                onClick={() => onNavigate('/youtube-video-downloader')}
+                className="p-4 rounded-xl bg-white border border-slate-200 hover:border-red-300 hover:shadow-sm text-left transition-all cursor-pointer group"
+              >
+                <span className="text-lg" aria-hidden="true">🎬</span>
+                <h3 className="text-xs font-bold text-slate-900 mt-2 group-hover:text-red-600">YouTube Archive Tool</h3>
+                <p className="text-[11px] text-slate-500 mt-0.5">Authorized HD MP4 &amp; MP3</p>
+              </button>
 
-          <button
-            type="button"
-            onClick={() => onNavigate('/tiktok-video-downloader')}
-            className="p-4 rounded-xl bg-white border border-slate-200 hover:border-cyan-300 hover:shadow-sm text-left transition-all cursor-pointer group"
-          >
-            <span className="text-lg" aria-hidden="true">✨</span>
-            <h3 className="text-xs font-bold text-slate-900 mt-2 group-hover:text-cyan-700">TikTok Creator Saver</h3>
-            <p className="text-[11px] text-slate-500 mt-0.5">Authorized HD MP4 Backup</p>
-          </button>
+              <button
+                type="button"
+                onClick={() => onNavigate('/tiktok-video-downloader')}
+                className="p-4 rounded-xl bg-white border border-slate-200 hover:border-cyan-300 hover:shadow-sm text-left transition-all cursor-pointer group"
+              >
+                <span className="text-lg" aria-hidden="true">✨</span>
+                <h3 className="text-xs font-bold text-slate-900 mt-2 group-hover:text-cyan-700">TikTok Creator Saver</h3>
+                <p className="text-[11px] text-slate-500 mt-0.5">Authorized HD MP4 Backup</p>
+              </button>
+            </>
+          )}
 
           <button
             type="button"
@@ -708,7 +928,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             className="p-4 rounded-xl bg-red-50/70 border border-red-200 hover:border-red-300 hover:shadow-sm text-left transition-all cursor-pointer group"
           >
             <span className="text-lg" aria-hidden="true">🛠️</span>
-            <h3 className="text-xs font-bold text-slate-900 mt-2 group-hover:text-red-600">All 40+ Tools</h3>
+            <h3 className="text-xs font-bold text-slate-900 mt-2 group-hover:text-red-600">All {TOTAL_TOOLS_COUNT} Tools</h3>
             <p className="text-[11px] text-slate-500 mt-0.5">Complete Directory</p>
           </button>
         </div>

@@ -99,7 +99,7 @@ export const UrlInputBar: React.FC<UrlInputBarProps> = ({
               setInputVal(e.target.value);
               if (error) onClearError();
             }}
-            placeholder="Paste YouTube, TikTok, Facebook, or Instagram video link..."
+            placeholder="Paste an authorized YouTube, TikTok, Facebook, or Instagram URL..."
             className="w-full py-4 px-2 text-sm md:text-base bg-transparent text-slate-900 placeholder-slate-400 outline-none font-sans"
             autoComplete="off"
             spellCheck="false"
@@ -138,11 +138,11 @@ export const UrlInputBar: React.FC<UrlInputBarProps> = ({
               {isLoading ? (
                 <>
                   <Loader2 className="h-4 w-4 animate-spin" />
-                  <span>Fetching...</span>
+                  <span>Loading...</span>
                 </>
               ) : (
                 <>
-                  <span>Download</span>
+                  <span>Inspect URL</span>
                   <ArrowRight className="h-4 w-4" />
                 </>
               )}

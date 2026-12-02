@@ -1,8 +1,15 @@
 import { SEO_ROUTES, SeoRouteInfo } from './routesData';
 import { BLOG_POSTS, BlogPost } from '../data/blogPosts';
 import { YOUTUBE_PLAYER_FAQ, YOUTUBE_PLAYER_SEO } from '../data/youtubePlayerFaq';
+import { LESCO_BILL_FAQ } from '../data/lescoBillSeo';
+import { TOOLS_SEO_9 } from '../data/toolsSeo9';
+import { TOTAL_TOOLS_COUNT } from '../data/toolsCatalog';
 import {
-  IMAGE_CONVERTER_FAQ,
+  HIDE_SOCIAL_TOOLS_FOR_ADSENSE_REVIEW,
+  HIDDEN_SOCIAL_TOOL_PATHS,
+  isToolHiddenFromCrawlers,
+} from '../config/crawlerVisibility';
+import {
   IMAGE_CONVERTER_ROUTES,
   FORMAT_COMPARISON_ROWS,
   POPULAR_CONVERSIONS,
@@ -84,7 +91,7 @@ export function getRouteMetadata(pathname: string): {
     meta: {
       path: pathname,
       title: '404 - Page Not Found | YouTikTools',
-      description: 'The requested page could not be found on YouTikTools. Explore our free YouTube and TikTok video downloaders and media converters.',
+      description: 'The requested page could not be found on YouTikTools. Browse our free calculators, image converters, QR tools, and Knowledge Hub guides.',
       h1: '404 - Page Not Found',
       category: 'info',
       changefreq: 'monthly',
@@ -241,7 +248,7 @@ export function renderPageHtml(pathname: string, canonicalDomain: string): {
     schemas.push({
       '@context': 'https://schema.org',
       '@type': 'FAQPage',
-      mainEntity: IMAGE_CONVERTER_FAQ.map((item) => ({
+      mainEntity: imgRoute.routeFaqs.map((item) => ({
         '@type': 'Question',
         name: item.question,
         acceptedAnswer: {
@@ -266,7 +273,13 @@ export function renderPageHtml(pathname: string, canonicalDomain: string): {
         pathname === '/hijri-date-converter' ||
         pathname === '/ramadan-timetable' ||
         pathname === '/islamic-baby-names' ||
-        pathname === '/wirasat-calculator'
+        pathname === '/wirasat-calculator' ||
+        pathname === '/lesco-bill-check' ||
+        pathname === '/income-tax-calculator' ||
+        pathname === '/electricity-bill-calculator' ||
+        pathname === '/currency-converter' ||
+        pathname === '/cnic-decoder' ||
+        pathname === '/youtube-earnings-calculator'
           ? 'UtilitiesApplication'
           : 'MultimediaApplication',
       operatingSystem: 'All',
@@ -512,6 +525,32 @@ export function renderPageHtml(pathname: string, canonicalDomain: string): {
           },
         ],
       });
+    } else if (pathname === '/lesco-bill-check') {
+      schemas.push({
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: LESCO_BILL_FAQ.map((item) => ({
+          '@type': 'Question',
+          name: item.question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: item.answer,
+          },
+        })),
+      });
+    } else if (pathname in TOOLS_SEO_9) {
+      schemas.push({
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: TOOLS_SEO_9[pathname].faqs.map((item) => ({
+          '@type': 'Question',
+          name: item.question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: item.answer,
+          },
+        })),
+      });
     }
   }
 
@@ -531,7 +570,7 @@ export function renderPageHtml(pathname: string, canonicalDomain: string): {
             Go to Home Hub
           </a>
           <a href="/tools" class="px-5 py-3 rounded-xl bg-slate-100 text-slate-800 font-bold text-sm hover:bg-slate-200 transition-colors">
-            Browse All 40+ Tools
+            Browse All ${TOTAL_TOOLS_COUNT} Tools
           </a>
           <a href="/blog" class="px-5 py-3 rounded-xl bg-slate-100 text-slate-800 font-bold text-sm hover:bg-slate-200 transition-colors">
             Knowledge Hub
@@ -645,7 +684,7 @@ export function renderPageHtml(pathname: string, canonicalDomain: string): {
         </section>
         <footer class="pt-6 border-t border-slate-200 flex justify-between items-center text-xs">
           <a href="/blog" class="font-bold text-red-600 hover:underline">← Back to All ${BLOG_POSTS.length} Guides</a>
-          <a href="/tools" class="font-bold text-slate-800 hover:underline">Try All 25+ Free Tools →</a>
+          <a href="/tools" class="font-bold text-slate-800 hover:underline">Try All ${TOTAL_TOOLS_COUNT} Free Tools →</a>
         </footer>
       </article>
     `;
@@ -710,6 +749,8 @@ export function renderPageHtml(pathname: string, canonicalDomain: string): {
     `;
   } else if (pathname in IMAGE_CONVERTER_ROUTES) {
     const imgRoute = IMAGE_CONVERTER_ROUTES[pathname as ImageConverterRoutePath];
+    const isHub = pathname === '/image-converter';
+    const siblingRoutes = Object.values(IMAGE_CONVERTER_ROUTES).filter((r) => r.path !== pathname);
     bodyContent = `
       <main class="max-w-5xl mx-auto px-4 py-8 space-y-8">
         <header class="text-center max-w-2xl mx-auto space-y-2.5">
@@ -721,6 +762,12 @@ export function renderPageHtml(pathname: string, canonicalDomain: string): {
           <h2 class="text-xl font-extrabold text-slate-900">${escapeHtml(imgRoute.introHeading)}</h2>
           ${imgRoute.introParagraphs.map((p) => `<p class="text-sm text-slate-700 leading-relaxed">${escapeHtml(p)}</p>`).join('')}
         </section>
+        <section class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-3">
+          <h2 class="text-xl font-extrabold text-slate-900">${escapeHtml(imgRoute.deepGuideHeading)}</h2>
+          ${imgRoute.deepGuideParagraphs.map((p) => `<p class="text-sm text-slate-700 leading-relaxed">${escapeHtml(p)}</p>`).join('')}
+          <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-xs sm:text-sm text-emerald-950 font-medium">${escapeHtml(imgRoute.benchmarkSummary)}</div>
+        </section>
+        ${isHub ? `
         <section class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-3">
           <h2 class="text-xl font-extrabold text-slate-900">Which format should I choose?</h2>
           <div class="overflow-x-auto">
@@ -737,11 +784,17 @@ export function renderPageHtml(pathname: string, canonicalDomain: string): {
           <ul class="space-y-2 text-xs sm:text-sm text-slate-700">
             ${POPULAR_CONVERSIONS.map((item) => `<li><strong>${escapeHtml(item.title)}:</strong> ${escapeHtml(item.explanation)}</li>`).join('')}
           </ul>
-        </section>
+        </section>` : `
+        <section class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-3">
+          <h2 class="text-lg font-extrabold text-slate-900">More Browser Image Converters</h2>
+          <div class="flex flex-wrap gap-2 text-xs font-bold">
+            ${siblingRoutes.map((r) => `<a href="${escapeHtml(r.path)}" class="px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 hover:border-red-300 text-slate-800">${escapeHtml(r.h1)}</a>`).join('')}
+          </div>
+        </section>`}
         <section class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-3">
           <h2 class="text-xl font-extrabold text-slate-900">Frequently asked questions</h2>
           <dl class="space-y-3 text-sm">
-            ${IMAGE_CONVERTER_FAQ.map(
+            ${imgRoute.routeFaqs.map(
               (item) => `
               <div>
                 <dt class="font-bold text-slate-900">${escapeHtml(item.question)}</dt>
@@ -762,6 +815,10 @@ export function renderPageHtml(pathname: string, canonicalDomain: string): {
   }
 
   // Crawlable Navigation Bar
+  const creatorNavLink = HIDE_SOCIAL_TOOLS_FOR_ADSENSE_REVIEW
+    ? ''
+    : '<a href="/youtube-player" class="hover:text-red-600 transition-colors">Creator Tools</a>';
+
   const navHtml = `
     <header class="sticky top-0 z-40 w-full border-b border-slate-200 bg-white/95 backdrop-blur-md">
       <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4">
@@ -769,11 +826,11 @@ export function renderPageHtml(pathname: string, canonicalDomain: string): {
           <span>YouTik<span class="text-red-600">Tools</span></span>
         </a>
         <nav class="hidden md:flex items-center gap-5 text-xs font-semibold text-slate-700">
-          <a href="/tools" class="hover:text-red-600 transition-colors">All Tools (40+)</a>
+          <a href="/tools" class="hover:text-red-600 transition-colors">All Tools (${TOTAL_TOOLS_COUNT})</a>
           <a href="/zakat-calculator" class="hover:text-emerald-700 transition-colors">Islamic &amp; Daily</a>
           <a href="/gpa-calculator" class="hover:text-red-600 transition-colors">GPA &amp; Property</a>
           <a href="/image-converter" class="hover:text-indigo-600 transition-colors">Media &amp; QR</a>
-          <a href="/youtube-player" class="hover:text-red-600 transition-colors">Creator Tools</a>
+          ${creatorNavLink}
           <a href="/blog" class="hover:text-red-600 transition-colors">Knowledge Hub</a>
         </nav>
       </div>
@@ -781,28 +838,46 @@ export function renderPageHtml(pathname: string, canonicalDomain: string): {
   `;
 
   // Crawlable Footer
-  const footerHtml = `
-    <footer class="mt-20 border-t border-slate-200 bg-white text-xs text-slate-600">
-      <div class="max-w-6xl mx-auto px-4 py-12 grid grid-cols-2 md:grid-cols-4 gap-8">
+  const mediaCreatorCol = HIDE_SOCIAL_TOOLS_FOR_ADSENSE_REVIEW
+    ? ''
+    : `
         <div class="space-y-2">
           <h3 class="font-bold text-slate-900 uppercase tracking-wider text-[11px]">Media &amp; Creator</h3>
           <ul class="space-y-1.5">
-            <li><a href="/youtube-video-downloader" class="hover:text-red-600 hover:underline">YouTube Archive (1080p/4K)</a></li>
+            <li><a href="/youtube-video-downloader" class="hover:text-red-600 hover:underline">YouTube Video Archive (1080p/4K)</a></li>
             <li><a href="/tiktok-video-downloader" class="hover:text-cyan-700 hover:underline">TikTok Creator Saver</a></li>
-            <li><a href="/facebook-video-downloader" class="hover:text-blue-600 hover:underline">Facebook Video &amp; Reels</a></li>
-            <li><a href="/instagram-video-downloader" class="hover:text-pink-600 hover:underline">Instagram Reels &amp; Posts</a></li>
-            <li><a href="/youtube-to-mp3" class="hover:text-red-600 hover:underline">YouTube to MP3 (320kbps)</a></li>
+            <li><a href="/facebook-video-downloader" class="hover:text-blue-600 hover:underline">Facebook Media &amp; Reels Archive</a></li>
+            <li><a href="/instagram-video-downloader" class="hover:text-pink-600 hover:underline">Instagram Reels Archive</a></li>
+            <li><a href="/youtube-to-mp3" class="hover:text-red-600 hover:underline">Creator Audio Extractor (MP3)</a></li>
             <li><a href="/youtube-player" class="hover:text-red-600 hover:underline">YouTube Player (Clean View)</a></li>
             <li><a href="/video-captions-downloader" class="hover:text-red-600 hover:underline">Subtitles &amp; Captions (SRT)</a></li>
-            <li><a href="/batch-downloader" class="hover:text-slate-900 hover:underline">Batch Multi-Link Queue</a></li>
+            <li><a href="/batch-downloader" class="hover:text-slate-900 hover:underline">Batch Media Archive Queue</a></li>
           </ul>
-        </div>
+        </div>`;
+
+  const hiddenCalcHubLinks = HIDE_SOCIAL_TOOLS_FOR_ADSENSE_REVIEW
+    ? ''
+    : `
+            <li><a href="/youtube-thumbnail-downloader" class="hover:text-red-600 hover:underline">YouTube Thumbnail Downloader</a></li>
+            <li><a href="/youtube-tag-generator" class="hover:text-red-600 hover:underline">YouTube Tag Generator</a></li>`;
+
+  const footerGridCols = HIDE_SOCIAL_TOOLS_FOR_ADSENSE_REVIEW ? 'md:grid-cols-3' : 'md:grid-cols-4';
+
+  const footerHtml = `
+    <footer class="mt-20 border-t border-slate-200 bg-white text-xs text-slate-600">
+      <div class="max-w-6xl mx-auto px-4 py-12 grid grid-cols-2 ${footerGridCols} gap-8">
+        ${mediaCreatorCol}
         <div class="space-y-2">
           <h3 class="font-bold text-slate-900 uppercase tracking-wider text-[11px]">Video &amp; Image Tools</h3>
           <ul class="space-y-1.5">
-            <li><a href="/tools" class="font-semibold text-slate-900 hover:text-red-600 hover:underline">All 40+ Tools Directory →</a></li>
+            <li><a href="/tools" class="font-semibold text-slate-900 hover:text-red-600 hover:underline">All ${TOTAL_TOOLS_COUNT} Tools Directory →</a></li>
             <li><a href="/video-converter" class="hover:text-red-600 hover:underline">Video Converter (MP4/WebM)</a></li>
             <li><a href="/image-converter" class="hover:text-red-600 hover:underline">Image Format Converter</a></li>
+            <li><a href="/passport-photo-maker" class="hover:text-red-600 hover:underline">Passport / CNIC Photo Maker</a></li>
+            <li><a href="/audio-converter" class="hover:text-red-600 hover:underline">Audio Converter (MP3/WAV)</a></li>
+            <li><a href="/mp3-cutter" class="hover:text-red-600 hover:underline">MP3 Cutter &amp; Ringtone Maker</a></li>
+            <li><a href="/image-to-text" class="hover:text-red-600 hover:underline">Image to Text (OCR)</a></li>
+            <li><a href="/fancy-text-generator" class="hover:text-red-600 hover:underline">Fancy Text Generator</a></li>
             <li><a href="/qr-code-generator" class="hover:text-red-600 hover:underline">QR Code Generator</a></li>
             <li><a href="/video-compressor" class="hover:text-red-600 hover:underline">Video Compressor</a></li>
             <li><a href="/video-trimmer" class="hover:text-red-600 hover:underline">Video Trimmer &amp; Cutter</a></li>
@@ -823,9 +898,14 @@ export function renderPageHtml(pathname: string, canonicalDomain: string): {
             <li><a href="/gpa-calculator" class="hover:text-red-600 hover:underline">GPA &amp; CGPA Calculator</a></li>
             <li><a href="/land-area-converter" class="hover:text-emerald-700 hover:underline">Land Area Converter</a></li>
             <li><a href="/gold-calculator" class="hover:text-amber-600 hover:underline">Gold Rate Calculator</a></li>
+            <li><a href="/lesco-bill-check" class="hover:text-amber-600 hover:underline">LESCO Bill Check</a></li>
+            <li><a href="/income-tax-calculator" class="hover:text-emerald-700 hover:underline">Income Tax Calculator</a></li>
+            <li><a href="/electricity-bill-calculator" class="hover:text-amber-600 hover:underline">Electricity Bill Calculator</a></li>
+            <li><a href="/currency-converter" class="hover:text-emerald-700 hover:underline">Currency Converter (PKR)</a></li>
+            <li><a href="/cnic-decoder" class="hover:text-emerald-700 hover:underline">CNIC Number Decoder</a></li>
+            <li><a href="/youtube-earnings-calculator" class="hover:text-red-600 hover:underline">YouTube Earnings Calculator</a></li>
             <li><a href="/age-calculator" class="hover:text-red-600 hover:underline">Age Calculator (Hijri &amp; Desi)</a></li>
-            <li><a href="/youtube-thumbnail-downloader" class="hover:text-red-600 hover:underline">YouTube Thumbnail Downloader</a></li>
-            <li><a href="/youtube-tag-generator" class="hover:text-red-600 hover:underline">YouTube Tag Generator</a></li>
+            ${hiddenCalcHubLinks}
             <li><a href="/blog" class="font-semibold text-slate-900 hover:text-red-600 hover:underline">Knowledge Hub &amp; Blog →</a></li>
           </ul>
         </div>
@@ -847,11 +927,14 @@ export function renderPageHtml(pathname: string, canonicalDomain: string): {
     </footer>
   `;
 
-  const robotsContent = isFound
-    ? 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
-    : 'noindex, nofollow';
+  const isHiddenRoute = isToolHiddenFromCrawlers(pathname);
+  const allowIndexAndAds = isFound && !isHiddenRoute;
 
-  const adsenseHeadTags = isFound
+  const robotsContent = allowIndexAndAds
+    ? 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
+    : 'noindex, nofollow, noarchive';
+
+  const adsenseHeadTags = allowIndexAndAds
     ? `<meta name="google-adsense-account" content="ca-pub-1691427205816245" />
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1691427205816245" crossorigin="anonymous"></script>`
     : '';
@@ -978,6 +1061,9 @@ export function generateSitemapXml(baseUrl: string): string {
   const urls: string[] = [];
 
   for (const [path, info] of Object.entries(SEO_ROUTES)) {
+    if (isToolHiddenFromCrawlers(path)) {
+      continue;
+    }
     const loc = `${cleanBase}${path === '/' ? '' : path}`;
     urls.push(`  <url>
     <loc>${loc}</loc>
@@ -1006,14 +1092,20 @@ ${urls.join('\n')}
 export function generateRobotsTxt(baseUrl: string): string {
   const isLocal = baseUrl.includes('localhost') || baseUrl.includes('127.0.0.1');
   const cleanBase = isLocal ? baseUrl.replace(/\/+$/, '') : 'https://youtiktools.com';
+  const disallowLines = HIDE_SOCIAL_TOOLS_FOR_ADSENSE_REVIEW
+    ? Array.from(HIDDEN_SOCIAL_TOOL_PATHS)
+        .map((p) => `Disallow: ${p}`)
+        .join('\n') + '\n'
+    : '';
+
   return `User-agent: *
-Allow: /
+${disallowLines}Allow: /
 
 User-agent: Mediapartners-Google
-Allow: /
+${disallowLines}Allow: /
 
 User-agent: Google-Display-Ads-Bot
-Allow: /
+${disallowLines}Allow: /
 
 Sitemap: ${cleanBase}/sitemap.xml
 `;

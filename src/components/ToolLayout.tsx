@@ -2,6 +2,7 @@ import React, { ReactNode } from 'react';
 import { AdSlot } from './AdSlot';
 import { ResponsibleUseNotice } from './ResponsibleUseNotice';
 import { RelatedBlogGuides } from './RelatedBlogGuides';
+import { isToolHiddenFromCrawlers } from '../config/crawlerVisibility';
 import { 
   ChevronRight, 
   HelpCircle, 
@@ -48,6 +49,8 @@ interface ToolLayoutProps {
   onNavigate: (path: string) => void;
   showResponsibleUse?: boolean;
   toolPath?: string;
+  relatedHeading?: string;
+  relatedSubheading?: string;
 }
 
 export const ToolLayout: React.FC<ToolLayoutProps> = ({
@@ -64,10 +67,15 @@ export const ToolLayout: React.FC<ToolLayoutProps> = ({
   onNavigate,
   showResponsibleUse = true,
   toolPath,
+  relatedHeading = 'Related Video Utilities',
+  relatedSubheading = 'Explore companion tools to inspect, convert, and optimize your videos.',
 }) => {
   const [openFaqIndex, setOpenFaqIndex] = React.useState<number | null>(0);
   const resolvedToolPath =
     toolPath || (typeof window !== 'undefined' ? window.location.pathname : '/tools');
+  const visibleRelatedTools = relatedTools.filter(
+    (tool) => !isToolHiddenFromCrawlers(tool.path)
+  );
 
   return (
     <div className="space-y-10 max-w-4xl mx-auto px-4 py-4 sm:py-6">
@@ -223,10 +231,10 @@ export const ToolLayout: React.FC<ToolLayoutProps> = ({
         <div className="flex items-center justify-between">
           <div>
             <h2 className="text-base sm:text-lg font-bold text-slate-900">
-              Related Video Utilities
+              {relatedHeading}
             </h2>
             <p className="text-xs text-slate-500">
-              Explore companion tools to inspect, convert, and optimize your videos.
+              {relatedSubheading}
             </p>
           </div>
           <button
@@ -239,7 +247,7 @@ export const ToolLayout: React.FC<ToolLayoutProps> = ({
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3.5">
-          {relatedTools.map((tool) => (
+          {visibleRelatedTools.map((tool) => (
             <button
               key={tool.path}
               onClick={() => onNavigate(tool.path)}

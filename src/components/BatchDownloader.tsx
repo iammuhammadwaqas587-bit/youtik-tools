@@ -87,10 +87,10 @@ export const BatchDownloader: React.FC<BatchDownloaderProps> = ({
         <div>
           <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
             <Layers className="h-4 w-4 text-red-600" />
-            <span>Batch Multi-URL Downloader</span>
+            <span>Batch Authorized Media Queue</span>
           </h2>
           <p className="text-xs text-slate-500 mt-0.5">
-            Queue up multiple YouTube videos or Shorts and process them together.
+            Queue multiple authorized creator links, lectures, or your own uploads and prepare backups together.
           </p>
         </div>
 

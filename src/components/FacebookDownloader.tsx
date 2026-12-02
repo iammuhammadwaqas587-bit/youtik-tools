@@ -133,13 +133,13 @@ export const FacebookDownloader: React.FC<FacebookDownloaderProps> = ({
         <div className="text-center space-y-2 mb-6">
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-200 text-blue-700 text-xs font-semibold shadow-2xs">
             <Share2 className="h-4 w-4 text-blue-600 animate-pulse" />
-            <span>Full HD Video, Watch & Reel Extraction</span>
+            <span>Authorized H.264 MP4 Archival &amp; Stream Inspection</span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-            Facebook Video & Reel Downloader
+            Facebook Media &amp; Reels Archive Tool
           </h1>
           <p className="text-xs sm:text-sm text-slate-600 max-w-xl mx-auto">
-            Paste any Facebook public video, Reel, or Watch link. Automatically detects <span className="font-semibold text-slate-800">original Full HD video streams</span> with direct download.
+            Paste a link to your own published Facebook post, Reel, or authorized Watch stream to prepare a standard <span className="font-semibold text-slate-800">1080p H.264 MP4 backup</span> directly in browser.
           </p>
         </div>
 
@@ -155,7 +155,7 @@ export const FacebookDownloader: React.FC<FacebookDownloaderProps> = ({
                 if (error) setError(null);
               }}
               onKeyDown={(e) => e.key === 'Enter' && handleFetch()}
-              placeholder="Paste Facebook video, reel, or watch link here..."
+              placeholder="Paste an authorized Facebook post, reel, or Watch URL..."
               className="w-full pl-4 pr-32 sm:pr-40 py-3.5 sm:py-4 bg-slate-50 hover:bg-white focus:bg-white border-2 border-slate-200 focus:border-blue-500 rounded-2xl text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:outline-hidden transition-all shadow-inner"
             />
 
@@ -193,7 +193,7 @@ export const FacebookDownloader: React.FC<FacebookDownloaderProps> = ({
                   </>
                 ) : (
                   <>
-                    <span>Download</span>
+                    <span>Inspect Link</span>
                     <ArrowRight className="h-4 w-4" />
                   </>
                 )}

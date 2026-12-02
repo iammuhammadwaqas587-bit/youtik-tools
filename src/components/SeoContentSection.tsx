@@ -1,5 +1,6 @@
 import React from 'react';
 import { CheckCircle2, Globe, Smartphone, Laptop, Calculator, FileVideo } from 'lucide-react';
+import { HIDE_SOCIAL_TOOLS_FOR_ADSENSE_REVIEW } from '../config/crawlerVisibility';
 
 export const SeoContentSection: React.FC = () => {
   return (
@@ -39,7 +40,7 @@ export const SeoContentSection: React.FC = () => {
             </li>
             <li className="flex items-center gap-2">
               <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
-              <span>Paired with 95+ step-by-step educational guides in our Knowledge Hub</span>
+              <span>Paired with 105 original step-by-step educational guides in our Knowledge Hub</span>
             </li>
           </ul>
         </div>
@@ -47,25 +48,31 @@ export const SeoContentSection: React.FC = () => {
         <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-xs space-y-4">
           <div className="flex items-center gap-2 text-red-600 font-bold text-base">
             <FileVideo className="h-5 w-5" />
-            <h3>Browser Media, QR &amp; Creator SEO Suite</h3>
+            <h3>Browser Media, QR, OCR &amp; Creator SEO Suite</h3>
           </div>
 
           <p>
-            Convert HEIC, WebP, AVIF, PNG, JPG, and ICO images locally without sending private documents to external servers. Shrink large MP4 clips for WhatsApp or email, trim timestamps, inspect codecs, or compute exact target bitrates before exporting.
+            Convert HEIC, WebP, AVIF, PNG, JPG, and ICO images locally without sending private documents to external servers. Create 300 DPI passport and CNIC photo sheets, extract Urdu and English text from screenshots via browser OCR, convert audio tracks cleanly, or shrink large MP4 clips for WhatsApp and email.
           </p>
 
           <p>
-            Creators and small businesses can also generate Wi-Fi, WhatsApp, and vCard QR codes with contrast checks, watch educational lectures in a distraction-free YouTube player, download captions for study notes, and optimize video tags under 500 characters.
+            {HIDE_SOCIAL_TOOLS_FOR_ADSENSE_REVIEW
+              ? 'Businesses, students, and designers can also generate Wi-Fi, WhatsApp, and vCard QR codes with contrast checks, trim audio tracks on a visual waveform, convert MP4/WebM clips, and check video resolution or bitrate specs.'
+              : 'Creators and small businesses can also generate Wi-Fi, WhatsApp, and vCard QR codes with contrast checks, watch educational lectures in a distraction-free YouTube player, export captions for study notes, and plan video tags under 500 characters.'}
           </p>
 
           <ul className="space-y-2 pt-2 border-t border-slate-100 font-medium text-slate-800 text-xs">
             <li className="flex items-center gap-2">
               <CheckCircle2 className="h-4 w-4 text-red-600 shrink-0" />
-              <span>Client-side HTML5 Canvas &amp; Web APIs keep local files on your device</span>
+              <span>Client-side HTML5 Canvas, Web Audio &amp; OCR APIs keep local files on your device</span>
             </li>
             <li className="flex items-center gap-2">
               <CheckCircle2 className="h-4 w-4 text-red-600 shrink-0" />
-              <span>Strict responsible-use &amp; DMCA compliance for authorized URL workflows</span>
+              <span>
+                {HIDE_SOCIAL_TOOLS_FOR_ADSENSE_REVIEW
+                  ? 'Zero uploads or hidden accounts for browser document, audio & video tools'
+                  : 'Strict responsible-use & DMCA compliance for authorized URL workflows'}
+              </span>
             </li>
             <li className="flex items-center gap-2">
               <CheckCircle2 className="h-4 w-4 text-red-600 shrink-0" />
@@ -80,10 +87,10 @@ export const SeoContentSection: React.FC = () => {
           <div>
             <h4 className="text-base font-bold text-slate-900 flex items-center gap-2">
               <Globe className="h-4 w-4 text-slate-700" />
-              <span>Cross-Platform Web Standards</span>
+              <span>Editorial Curation &amp; Cross-Platform Standards</span>
             </h4>
             <p className="mt-1 text-xs text-slate-600 max-w-2xl leading-relaxed">
-              Every calculator, QR exporter, and media utility runs on standard web APIs with clean responsive layouts and accessible controls across Windows, macOS, iOS Safari, and Android Chrome.
+              Every calculator, bill estimator, and Knowledge Hub guide is maintained by the YouTikTools editorial and engineering team with transparent config formulas, update dates, and zero account walls across Windows, macOS, iOS Safari, and Android Chrome.
             </p>
           </div>
 

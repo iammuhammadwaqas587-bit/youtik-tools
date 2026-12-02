@@ -1,3 +1,6 @@
+import { TOOLS_SEO_9 } from '../data/toolsSeo9';
+import { TOTAL_TOOLS_COUNT } from '../data/toolsCatalog';
+
 export interface SeoRouteInfo {
   path: string;
   title: string;
@@ -14,7 +17,7 @@ export const SEO_ROUTES: Record<string, SeoRouteInfo> = {
   '/': {
     path: '/',
     title: 'YouTikTools - Free Calculators, QR & Media Tools', // 49 chars
-    description: '40+ free browser tools: Zakat, Wirasat, Ramadan, GPA, Marla converter, QR generator, image converter, video compressor & authorized creator utilities.', // 152 chars
+    description: `${TOTAL_TOOLS_COUNT} free browser tools: Zakat, Wirasat, Ramadan, GPA, Marla converter, QR generator, image converter, video compressor & authorized creator utilities.`,
     h1: 'Free Online Calculators, Creator & Media Tools',
     category: 'core',
     changefreq: 'daily',
@@ -40,27 +43,27 @@ export const SEO_ROUTES: Record<string, SeoRouteInfo> = {
   },
   '/facebook-video-downloader': {
     path: '/facebook-video-downloader',
-    title: 'Facebook Video Downloader - 1080p & Reels', // 42 chars
-    description: 'Download Facebook videos, Reels, and Watch clips in 1080p Full HD and MP3. Free online Facebook video downloader with original quality.', // 137 chars
-    h1: 'Facebook Video & Reels Downloader',
+    title: 'Facebook Media Archive Tool - 1080p HD MP4', // 43 chars
+    description: 'Archive your own published Facebook Watch clips, Reels, and authorized public videos in standard 1080p H.264 MP4 and audio in browser.', // 138 chars
+    h1: 'Facebook Media & Reels Archive Tool',
     category: 'download',
     changefreq: 'daily',
     priority: '0.9'
   },
   '/instagram-video-downloader': {
     path: '/instagram-video-downloader',
-    title: 'Instagram Downloader - Reels, Posts & Video', // 44 chars
-    description: 'Download Instagram Reels, carousel posts, photos, and videos in original quality. Save multi-file Instagram media directly to your device.', // 140 chars
-    h1: 'Instagram Reels & Post Downloader',
+    title: 'Instagram Creator Saver - Archive Reels & Media', // 47 chars
+    description: 'Save your own published Instagram Reels, carousel photos, and authorized public posts in original HD resolution for creator backups.', // 134 chars
+    h1: 'Instagram Reels & Carousel Archive Tool',
     category: 'download',
     changefreq: 'daily',
     priority: '0.9'
   },
   '/youtube-to-mp3': {
     path: '/youtube-to-mp3',
-    title: 'YouTube to MP3 - 320kbps Audio Converter', // 41 chars
-    description: 'Convert YouTube videos to high-bitrate 320kbps MP3 audio files. Extract crystal-clear music, speeches, and podcasts online for free.', // 133 chars
-    h1: 'YouTube to MP3 Converter (320kbps)',
+    title: 'Creator Audio Extractor - 320kbps MP3 & M4A', // 43 chars
+    description: 'Extract clean 320 kbps MP3, M4A, or Opus audio from your own uploaded videos, Creative Commons talks, and authorized web streams.', // 133 chars
+    h1: 'Creator Audio Extractor (320kbps MP3)',
     category: 'download',
     changefreq: 'weekly',
     priority: '0.8'
@@ -76,44 +79,44 @@ export const SEO_ROUTES: Record<string, SeoRouteInfo> = {
   },
   '/video-captions-downloader': {
     path: '/video-captions-downloader',
-    title: 'Video Subtitles Downloader - SRT & VTT', // 39 chars
-    description: 'Download subtitles and closed captions from YouTube videos in SRT, VTT, and plain text. Supports multilingual tracks and auto-captions.', // 138 chars
-    h1: 'Video Subtitles & Captions Downloader',
+    title: 'Video Subtitles Extractor - SRT & VTT Captions', // 46 chars
+    description: 'Export closed captions and subtitles from authorized YouTube videos in SRT, VTT, and plain text for accessibility review and study notes.', // 138 chars
+    h1: 'Video Subtitles & Captions Extractor',
     category: 'download',
     changefreq: 'weekly',
     priority: '0.8'
   },
   '/youtube-tags-extractor': {
     path: '/youtube-tags-extractor',
-    title: 'YouTube Tags Extractor - SEO Keywords Tool', // 43 chars
-    description: 'Extract hidden tags, SEO keywords, and metadata from any YouTube video. Boost your channel ranking with competitor keyword research.', // 134 chars
-    h1: 'YouTube Tags & Keywords Extractor',
+    title: 'YouTube Tags & Metadata Inspector - SEO Tool', // 45 chars
+    description: 'Inspect video tags, SEO metadata keywords, and category context from public YouTube videos to plan original channel optimization.', // 133 chars
+    h1: 'YouTube Tags & Metadata Inspector',
     category: 'download',
     changefreq: 'weekly',
     priority: '0.8'
   },
   '/video-script-transcript-downloader': {
     path: '/video-script-transcript-downloader',
-    title: 'Video Transcript Downloader - Full Script', // 42 chars
-    description: 'Download full video scripts, timecoded transcripts, and dialogue from YouTube videos. Export clean text files for content repurposing.', // 135 chars
-    h1: 'Video Script & Transcript Downloader',
+    title: 'Video Transcript Extractor - Timecoded Script', // 45 chars
+    description: 'Extract timecoded spoken transcripts and dialogue from public YouTube lectures and tutorials into clean text for study notes and accessibility.', // 142 chars
+    h1: 'Video Script & Transcript Extractor',
     category: 'download',
     changefreq: 'weekly',
     priority: '0.8'
   },
   '/batch-downloader': {
     path: '/batch-downloader',
-    title: 'Batch Video Downloader - Multi-Link Queue', // 42 chars
-    description: 'Queue and download multiple video links simultaneously. Paste YouTube URLs to batch extract MP4 videos and MP3 audio in one click.', // 132 chars
-    h1: 'Batch YouTube Video Downloader',
+    title: 'Batch Media Archive Queue - Multi-Link Tool', // 44 chars
+    description: 'Queue multiple authorized video URLs or your own channel uploads to prepare standard MP4 backups or MP3 tracks in one organized session.', // 139 chars
+    h1: 'Batch Authorized Media Archive Queue',
     category: 'download',
     changefreq: 'weekly',
     priority: '0.8'
   },
   '/tools': {
     path: '/tools',
-    title: 'All 40+ Free Browser Tools & Calculators Directory', // 50 chars
-    description: 'Explore 40+ free online tools: Zakat, Wirasat, Ramadan, GPA, Marla land converter, QR generator, image converter, video compressor & creator tools.', // 150 chars
+    title: `All ${TOTAL_TOOLS_COUNT} Free Browser Tools & Calculators Directory`,
+    description: `Explore ${TOTAL_TOOLS_COUNT} free online tools: Zakat, Wirasat, Ramadan, GPA, Marla land converter, QR generator, image converter, video compressor & creator tools.`,
     h1: 'Online Calculators, QR & Media Tools Directory',
     category: 'editing',
     changefreq: 'weekly',
@@ -398,6 +401,105 @@ export const SEO_ROUTES: Record<string, SeoRouteInfo> = {
     changefreq: 'weekly',
     priority: '0.9'
   },
+  '/lesco-bill-check': {
+    path: '/lesco-bill-check',
+    title: 'LESCO Bill Check Online – View & Download Duplicate Bill', // 56 chars
+    description: 'Check your LESCO bill online via the official PITC portal, format and save 14-digit reference numbers locally, and print or download your duplicate bill.', // 151 chars
+    h1: 'LESCO Bill Check Online',
+    category: 'calculator',
+    changefreq: 'daily',
+    priority: '0.9'
+  },
+  '/income-tax-calculator': {
+    path: '/income-tax-calculator',
+    title: TOOLS_SEO_9['/income-tax-calculator'].title,
+    description: TOOLS_SEO_9['/income-tax-calculator'].description,
+    h1: TOOLS_SEO_9['/income-tax-calculator'].h1,
+    category: 'calculator',
+    changefreq: 'weekly',
+    priority: '0.9'
+  },
+  '/electricity-bill-calculator': {
+    path: '/electricity-bill-calculator',
+    title: TOOLS_SEO_9['/electricity-bill-calculator'].title,
+    description: TOOLS_SEO_9['/electricity-bill-calculator'].description,
+    h1: TOOLS_SEO_9['/electricity-bill-calculator'].h1,
+    category: 'calculator',
+    changefreq: 'weekly',
+    priority: '0.9'
+  },
+  '/currency-converter': {
+    path: '/currency-converter',
+    title: TOOLS_SEO_9['/currency-converter'].title,
+    description: TOOLS_SEO_9['/currency-converter'].description,
+    h1: TOOLS_SEO_9['/currency-converter'].h1,
+    category: 'calculator',
+    changefreq: 'daily',
+    priority: '0.9'
+  },
+  '/cnic-decoder': {
+    path: '/cnic-decoder',
+    title: TOOLS_SEO_9['/cnic-decoder'].title,
+    description: TOOLS_SEO_9['/cnic-decoder'].description,
+    h1: TOOLS_SEO_9['/cnic-decoder'].h1,
+    category: 'calculator',
+    changefreq: 'weekly',
+    priority: '0.8'
+  },
+  '/fancy-text-generator': {
+    path: '/fancy-text-generator',
+    title: TOOLS_SEO_9['/fancy-text-generator'].title,
+    description: TOOLS_SEO_9['/fancy-text-generator'].description,
+    h1: TOOLS_SEO_9['/fancy-text-generator'].h1,
+    category: 'editing',
+    changefreq: 'weekly',
+    priority: '0.9'
+  },
+  '/passport-photo-maker': {
+    path: '/passport-photo-maker',
+    title: TOOLS_SEO_9['/passport-photo-maker'].title,
+    description: TOOLS_SEO_9['/passport-photo-maker'].description,
+    h1: TOOLS_SEO_9['/passport-photo-maker'].h1,
+    category: 'editing',
+    changefreq: 'weekly',
+    priority: '0.9'
+  },
+  '/audio-converter': {
+    path: '/audio-converter',
+    title: TOOLS_SEO_9['/audio-converter'].title,
+    description: TOOLS_SEO_9['/audio-converter'].description,
+    h1: TOOLS_SEO_9['/audio-converter'].h1,
+    category: 'editing',
+    changefreq: 'weekly',
+    priority: '0.9'
+  },
+  '/mp3-cutter': {
+    path: '/mp3-cutter',
+    title: TOOLS_SEO_9['/mp3-cutter'].title,
+    description: TOOLS_SEO_9['/mp3-cutter'].description,
+    h1: TOOLS_SEO_9['/mp3-cutter'].h1,
+    category: 'editing',
+    changefreq: 'weekly',
+    priority: '0.9'
+  },
+  '/image-to-text': {
+    path: '/image-to-text',
+    title: TOOLS_SEO_9['/image-to-text'].title,
+    description: TOOLS_SEO_9['/image-to-text'].description,
+    h1: TOOLS_SEO_9['/image-to-text'].h1,
+    category: 'editing',
+    changefreq: 'weekly',
+    priority: '0.9'
+  },
+  '/youtube-earnings-calculator': {
+    path: '/youtube-earnings-calculator',
+    title: TOOLS_SEO_9['/youtube-earnings-calculator'].title,
+    description: TOOLS_SEO_9['/youtube-earnings-calculator'].description,
+    h1: TOOLS_SEO_9['/youtube-earnings-calculator'].h1,
+    category: 'calculator',
+    changefreq: 'weekly',
+    priority: '0.9'
+  },
   '/blog': {
     path: '/blog',
     title: 'Knowledge Hub & Free Guides - YouTikTools', // 43 chars
@@ -410,7 +512,7 @@ export const SEO_ROUTES: Record<string, SeoRouteInfo> = {
   '/about': {
     path: '/about',
     title: 'About YouTikTools - Editorial & Tool Standards', // 46 chars
-    description: 'Learn about YouTikTools: our transparent calculator formulas, browser-first privacy architecture, and 40+ free daily utility & media tools.', // 140 chars
+    description: `Learn about YouTikTools: our transparent calculator formulas, browser-first privacy architecture, and ${TOTAL_TOOLS_COUNT} free daily utility & media tools.`,
     h1: 'About YouTikTools & Our Standards',
     category: 'info',
     changefreq: 'monthly',

@@ -14,9 +14,9 @@ export default defineConfig(() => {
         includeAssets: ['favicon.svg', 'apple-touch-icon.png', 'pwa-192x192.png', 'pwa-512x512.png', 'pwa-maskable-512x512.png'],
         manifest: {
           id: '/',
-          name: 'YouTikTools - Video Downloader & Tools',
+          name: 'YouTikTools - Calculators & Browser Tools',
           short_name: 'YouTikTools',
-          description: 'Free YouTube and TikTok video downloader, converter, compressor, trimmer, and creator tools suite.',
+          description: 'Free Pakistan & Islamic calculators, LESCO bill check, GPA & Marla converters, QR generator, image converter & creator browser utilities.',
           theme_color: '#09090b',
           background_color: '#09090b',
           display: 'standalone',
@@ -44,7 +44,7 @@ export default defineConfig(() => {
           ],
         },
         workbox: {
-          maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
+          maximumFileSizeToCacheInBytes: 8 * 1024 * 1024,
           globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2}'],
           navigateFallbackDenylist: [/^\/api\//, /^\/sitemap/, /^\/robots\.txt/, /^\/ads\.txt/],
           runtimeCaching: [
@@ -60,6 +60,30 @@ export default defineConfig(() => {
         },
       }),
     ],
+    build: {
+      chunkSizeWarningLimit: 2500,
+      rollupOptions: {
+        output: {
+          manualChunks(id) {
+            if (id.includes('node_modules')) {
+              if (id.includes('tesseract') || id.includes('pdfjs-dist') || id.includes('docx')) {
+                return 'vendor-ocr-pdf';
+              }
+              if (id.includes('jszip') || id.includes('lamejs') || id.includes('jspdf')) {
+                return 'vendor-media-export';
+              }
+              if (id.includes('@imgly/background-removal') || id.includes('onnxruntime')) {
+                return 'vendor-bg-removal';
+              }
+              return 'vendor';
+            }
+            if (id.includes('src/data/seoBlogPosts') || id.includes('src/data/blogPosts')) {
+              return 'blog-content';
+            }
+          },
+        },
+      },
+    },
     resolve: {
       alias: {
         '@': path.resolve(__dirname, '.'),

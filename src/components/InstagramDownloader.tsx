@@ -134,13 +134,13 @@ export const InstagramDownloader: React.FC<InstagramDownloaderProps> = ({
         <div className="text-center space-y-2 mb-6">
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-gradient-to-r from-pink-50 to-rose-50 border border-pink-200 text-pink-700 text-xs font-semibold shadow-2xs">
             <Instagram className="h-4 w-4 text-pink-600 animate-pulse" />
-            <span>Full Post, Carousel & Reel Detection</span>
+            <span>Creator Carousel, Reels &amp; Media Archival</span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-            Instagram Post & Reel Downloader
+            Instagram Reels &amp; Carousel Archive Tool
           </h1>
           <p className="text-xs sm:text-sm text-slate-600 max-w-xl mx-auto">
-            Paste any Instagram post or reel link. Automatically detects <span className="font-semibold text-slate-800">all photos and videos</span> with direct original-size downloads.
+            Paste a link to your own published Instagram Reel, photo carousel, or authorized public post to inspect and back up <span className="font-semibold text-slate-800">original-resolution assets</span>.
           </p>
         </div>
 
@@ -156,7 +156,7 @@ export const InstagramDownloader: React.FC<InstagramDownloaderProps> = ({
                 if (error) setError(null);
               }}
               onKeyDown={(e) => e.key === 'Enter' && handleFetch()}
-              placeholder="Paste Instagram post, reel, or carousel link here..."
+              placeholder="Paste an authorized Instagram post, reel, or carousel link..."
               className="w-full pl-4 pr-32 sm:pr-40 py-3.5 sm:py-4 bg-slate-50 hover:bg-white focus:bg-white border-2 border-slate-200 focus:border-pink-500 rounded-2xl text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:outline-hidden transition-all shadow-inner"
             />
 
@@ -194,7 +194,7 @@ export const InstagramDownloader: React.FC<InstagramDownloaderProps> = ({
                   </>
                 ) : (
                   <>
-                    <span>Download</span>
+                    <span>Inspect Link</span>
                     <ArrowRight className="h-4 w-4" />
                   </>
                 )}

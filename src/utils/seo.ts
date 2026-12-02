@@ -1,5 +1,6 @@
 import { BlogPost } from '../data/blogPosts';
 import { toIsoDateString, toUpdatedIsoDateString } from './blogInterlinking';
+import { TOTAL_TOOLS_COUNT } from '../data/toolsCatalog';
 
 export interface PageSeoConfig {
   title: string;
@@ -75,7 +76,7 @@ export function getHomePageSchema(): Record<string, any> {
         "url": "https://youtiktools.com",
         "applicationCategory": "UtilitiesApplication",
         "operatingSystem": "Windows, macOS, Android, iOS, Linux",
-        "description": "40+ free browser tools: Zakat, Wirasat, Ramadan, GPA, Marla converter, QR generator, image converter, video compressor, and authorized creator utilities.",
+        "description": `${TOTAL_TOOLS_COUNT} free browser tools: Income Tax, Electricity Bill, Currency, CNIC, Zakat, Wirasat, OCR, Audio & creator utilities.`,
         "offers": {
           "@type": "Offer",
           "price": "0",
@@ -105,7 +106,7 @@ export function getHomePageSchema(): Record<string, any> {
             "name": "Does YouTikTools work on mobile phones as well as laptops?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. All 40+ tools are responsive and run smoothly in Safari on iOS, Chrome on Android, and desktop browsers on Windows and macOS."
+              "text": `Yes. All ${TOTAL_TOOLS_COUNT} tools are responsive and run smoothly in Safari on iOS, Chrome on Android, and desktop browsers on Windows and macOS.`
             }
           },
           {

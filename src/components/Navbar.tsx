@@ -30,6 +30,8 @@ import {
 } from 'lucide-react';
 import { CombinedLogo } from './CombinedLogo';
 import { ToolsMenuBar, DIRECT_TOOL_LINKS } from './ToolsMenuBar';
+import { TOTAL_TOOLS_COUNT } from '../data/toolsCatalog';
+import { HIDE_SOCIAL_TOOLS_FOR_ADSENSE_REVIEW } from '../config/crawlerVisibility';
 
 interface NavbarProps {
   currentPath: string;
@@ -134,7 +136,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             }`}
           >
             <Wrench className="h-3.5 w-3.5 text-red-600" />
-            <span>All Tools (40+)</span>
+            <span>All Tools ({TOTAL_TOOLS_COUNT})</span>
           </a>
 
           <a
@@ -160,7 +162,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               handleNavClick('/gpa-calculator');
             }}
             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
-              currentPath === '/gpa-calculator' || currentPath === '/land-area-converter' || currentPath === '/gold-calculator' || currentPath === '/age-calculator'
+              currentPath === '/gpa-calculator' || currentPath === '/land-area-converter' || currentPath === '/gold-calculator' || currentPath === '/age-calculator' || currentPath === '/income-tax-calculator' || currentPath === '/electricity-bill-calculator' || currentPath === '/currency-converter' || currentPath === '/cnic-decoder' || currentPath === '/lesco-bill-check'
                 ? 'bg-white text-slate-900 shadow-xs border border-slate-200/80 font-bold'
                 : 'hover:text-slate-900 hover:bg-slate-200/60'
             }`}
@@ -176,7 +178,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               handleNavClick('/image-converter');
             }}
             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
-              currentPath === '/image-converter' || currentPath === '/qr-code-generator' || currentPath.startsWith('/video-')
+              currentPath === '/image-converter' || currentPath === '/qr-code-generator' || currentPath === '/passport-photo-maker' || currentPath === '/audio-converter' || currentPath === '/mp3-cutter' || currentPath === '/image-to-text' || currentPath.startsWith('/video-')
                 ? 'bg-white text-slate-900 shadow-xs border border-slate-200/80 font-bold'
                 : 'hover:text-slate-900 hover:bg-slate-200/60'
             }`}
@@ -185,21 +187,23 @@ export const Navbar: React.FC<NavbarProps> = ({
             <span>Media &amp; QR</span>
           </a>
 
-          <a
-            href="/youtube-player"
-            onClick={(e) => {
-              e.preventDefault();
-              handleNavClick('/youtube-player');
-            }}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
-              currentPath === '/youtube-player' || currentPath === '/youtube-video-downloader' || currentPath === '/youtube-tag-generator' || currentPath === '/youtube-thumbnail-downloader'
-                ? 'bg-white text-slate-900 shadow-xs border border-slate-200/80 font-bold'
-                : 'hover:text-slate-900 hover:bg-slate-200/60'
-            }`}
-          >
-            <Film className="h-3.5 w-3.5 text-red-600" />
-            <span>Creator Tools</span>
-          </a>
+          {!HIDE_SOCIAL_TOOLS_FOR_ADSENSE_REVIEW && (
+            <a
+              href="/youtube-player"
+              onClick={(e) => {
+                e.preventDefault();
+                handleNavClick('/youtube-player');
+              }}
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
+                currentPath === '/youtube-player' || currentPath === '/youtube-video-downloader' || currentPath === '/youtube-tag-generator' || currentPath === '/youtube-thumbnail-downloader' || currentPath === '/fancy-text-generator' || currentPath === '/youtube-earnings-calculator'
+                  ? 'bg-white text-slate-900 shadow-xs border border-slate-200/80 font-bold'
+                  : 'hover:text-slate-900 hover:bg-slate-200/60'
+              }`}
+            >
+              <Film className="h-3.5 w-3.5 text-red-600" />
+              <span>Creator Tools</span>
+            </a>
+          )}
 
           {/* Knowledge Hub / Blog link */}
           <a
@@ -292,7 +296,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   type="text"
                   value={mobileSearchQuery}
                   onChange={(e) => setMobileSearchQuery(e.target.value)}
-                  placeholder="Search 40+ calculators & media tools..."
+                  placeholder={`Search ${TOTAL_TOOLS_COUNT} calculators & media tools...`}
                   className="w-full pl-9 pr-4 py-2 bg-white text-xs text-slate-900 border border-slate-200 rounded-xl focus:outline-hidden focus:ring-2 focus:ring-red-500 placeholder:text-slate-400"
                 />
                 {mobileSearchQuery && (
@@ -345,7 +349,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   >
                     <div className="flex items-center gap-2">
                       <Wrench className="h-4 w-4 text-red-600" />
-                      <span>All 40+ Tools</span>
+                      <span>All {TOTAL_TOOLS_COUNT} Tools</span>
                     </div>
                   </a>
 

@@ -88,17 +88,53 @@ export const TikTokPage: React.FC<TikTokPageProps> = ({
         </div>
 
         {/* How to save to camera roll on iPhone and Android */}
-        <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-3">
+        <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-4">
           <h2 className="text-lg sm:text-xl font-bold text-slate-900">
             How to Save Archived Clips to Camera Roll (iPhone &amp; Android)
           </h2>
-          <div className="space-y-2 text-xs text-slate-600">
-            <p>
-              <strong>iPhone / iPad (iOS Safari):</strong> Open Safari, paste an authorized clip URL into YouTikTools, and start the MP4 export. Once finished, tap the Safari download arrow in the address bar, open the video, tap <em>&quot;Share&quot;</em>, and choose <strong>&quot;Save Video&quot;</strong> to store it in Photos.
-            </p>
-            <p>
-              <strong>Android (Google Chrome):</strong> Paste the authorized link and select MP4. The file saves directly into your device&apos;s <em>Downloads</em> folder and appears in Google Photos or Samsung Gallery.
-            </p>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-slate-600">
+            <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+              <div className="flex items-center gap-2 font-bold text-slate-900 text-sm">
+                <Smartphone className="h-4 w-4 text-cyan-700" />
+                <span>iPhone / iPad (iOS Safari)</span>
+              </div>
+              <p>
+                Open Safari, paste an authorized clip URL into YouTikTools, and export the H.264 MP4 archive. Once finished, tap the Safari download arrow in the address bar, open the video, tap <em>&quot;Share&quot;</em>, and choose <strong>&quot;Save Video&quot;</strong> to store it inside Photos.
+              </p>
+            </div>
+            <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+              <div className="flex items-center gap-2 font-bold text-slate-900 text-sm">
+                <Laptop className="h-4 w-4 text-emerald-700" />
+                <span>Android &amp; Desktop Browsers</span>
+              </div>
+              <p>
+                Paste the authorized link and select HD MP4. The file saves directly into your device&apos;s <em>Downloads</em> folder and opens cleanly in Google Photos, Samsung Gallery, Premiere Pro, CapCut, or QuickTime.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* Technical Vertical Specs */}
+        <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-4">
+          <h2 className="text-lg sm:text-xl font-bold text-slate-900">
+            Vertical 9:16 Mastering Notes for Creators
+          </h2>
+          <p className="text-xs sm:text-sm text-slate-600">
+            Keeping your own original 1080×1920 vertical master files backed up avoids generational compression loss when publishing tutorials across YouTube Shorts, Instagram Reels, and LinkedIn video. Standard H.264 MP4 with 48 kHz AAC audio ensures universal editor timeline compatibility without codec conversion delays.
+          </p>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+            <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+              <span className="font-bold text-slate-900 block">Frame Dimensions</span>
+              <span className="text-slate-600">1080 × 1920 px (9:16 portrait)</span>
+            </div>
+            <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+              <span className="font-bold text-slate-900 block">Audio Standard</span>
+              <span className="text-slate-600">AAC-LC stereo / clean MP3 export</span>
+            </div>
+            <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+              <span className="font-bold text-slate-900 block">Privacy Policy</span>
+              <span className="text-slate-600">Public creator links only; zero account logins</span>
+            </div>
           </div>
         </div>
       </section>

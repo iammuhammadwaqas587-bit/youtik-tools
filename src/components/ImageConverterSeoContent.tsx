@@ -13,7 +13,7 @@ import {
 } from 'lucide-react';
 import {
   FORMAT_COMPARISON_ROWS,
-  IMAGE_CONVERTER_FAQ,
+  IMAGE_CONVERTER_ROUTES,
   POPULAR_CONVERSIONS,
   type ImageConverterRouteConfig,
 } from '../data/imageConverterSeo';
@@ -73,8 +73,10 @@ const FEATURE_CARDS = [
 export const ImageConverterSeoContent: React.FC<
   ImageConverterSeoContentProps
 > = ({ routeConfig, onScrollToDropZone, onNavigate }) => {
+  const isHubRoute = routeConfig.path === '/image-converter';
+  const activeFaqs = routeConfig.routeFaqs;
   const [openFaqId, setOpenFaqId] = useState<string | null>(
-    IMAGE_CONVERTER_FAQ[0]?.id ?? null
+    activeFaqs[0]?.id ?? null
   );
 
   const toggleFaq = (id: string) => {
@@ -98,6 +100,27 @@ export const ImageConverterSeoContent: React.FC<
           {routeConfig.introParagraphs.map((paragraph, idx) => (
             <p key={idx}>{paragraph}</p>
           ))}
+        </div>
+      </section>
+
+      {/* 1b. Route-Specific Technical Deep Dive */}
+      <section
+        aria-labelledby="route-deep-guide"
+        className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-xs space-y-4"
+      >
+        <h2
+          id="route-deep-guide"
+          className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight"
+        >
+          {routeConfig.deepGuideHeading}
+        </h2>
+        <div className="space-y-3 text-sm sm:text-[15px] text-slate-700 leading-relaxed">
+          {routeConfig.deepGuideParagraphs.map((paragraph, idx) => (
+            <p key={idx}>{paragraph}</p>
+          ))}
+        </div>
+        <div className="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200 text-xs sm:text-sm text-emerald-950 font-medium">
+          {routeConfig.benchmarkSummary}
         </div>
       </section>
 
@@ -194,122 +217,171 @@ export const ImageConverterSeoContent: React.FC<
         </div>
       </section>
 
-      {/* 4. Which format should I choose? */}
-      <section
-        aria-labelledby="format-comparison-heading"
-        className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-xs space-y-4"
-      >
-        <div className="space-y-1.5">
-          <h2
-            id="format-comparison-heading"
-            className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight"
+      {/* 4 & 5. Full Format Table & Popular Conversions on Main Hub; Compact Links on Specialized Routes */}
+      {isHubRoute ? (
+        <>
+          <section
+            aria-labelledby="format-comparison-heading"
+            className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-xs space-y-4"
           >
-            Which format should I choose?
-          </h2>
-          <p className="text-sm text-slate-600 leading-relaxed">
-            Every image format trades off file size, visual detail, transparency support, and software compatibility differently. Use this side-by-side reference before you convert image format batches:
-          </p>
-        </div>
+            <div className="space-y-1.5">
+              <h2
+                id="format-comparison-heading"
+                className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight"
+              >
+                Which format should I choose?
+              </h2>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                Every image format trades off file size, visual detail, transparency support, and software compatibility differently. Use this side-by-side reference before you convert image format batches:
+              </p>
+            </div>
 
-        <div className="overflow-x-auto rounded-xl border border-slate-200">
-          <table className="w-full text-left border-collapse text-xs sm:text-sm">
-            <thead>
-              <tr className="bg-slate-50 border-b border-slate-200 text-slate-900">
-                <th scope="col" className="py-3 px-4 font-bold">
-                  Format
-                </th>
-                <th scope="col" className="py-3 px-4 font-bold">
-                  Best use
-                </th>
-                <th scope="col" className="py-3 px-4 font-bold">
-                  Transparency
-                </th>
-                <th scope="col" className="py-3 px-4 font-bold">
-                  Compression
-                </th>
-                <th scope="col" className="py-3 px-4 font-bold">
-                  Typical size
-                </th>
-                <th scope="col" className="py-3 px-4 font-bold">
-                  Browser support
-                </th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-200 text-slate-700">
-              {FORMAT_COMPARISON_ROWS.map((row) => (
-                <tr key={row.format}>
-                  <th
-                    scope="row"
-                    className="py-3 px-4 font-bold text-slate-900 whitespace-nowrap"
-                  >
-                    {row.format}
-                  </th>
-                  <td className="py-3 px-4">{row.bestUse}</td>
-                  <td className="py-3 px-4 whitespace-nowrap">
-                    {row.transparency}
-                  </td>
-                  <td className="py-3 px-4 whitespace-nowrap">
-                    {row.compression}
-                  </td>
-                  <td className="py-3 px-4">{row.typicalSize}</td>
-                  <td className="py-3 px-4">{row.browserSupport}</td>
-                </tr>
+            <div className="overflow-x-auto rounded-xl border border-slate-200">
+              <table className="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead>
+                  <tr className="bg-slate-50 border-b border-slate-200 text-slate-900">
+                    <th scope="col" className="py-3 px-4 font-bold">
+                      Format
+                    </th>
+                    <th scope="col" className="py-3 px-4 font-bold">
+                      Best use
+                    </th>
+                    <th scope="col" className="py-3 px-4 font-bold">
+                      Transparency
+                    </th>
+                    <th scope="col" className="py-3 px-4 font-bold">
+                      Compression
+                    </th>
+                    <th scope="col" className="py-3 px-4 font-bold">
+                      Typical size
+                    </th>
+                    <th scope="col" className="py-3 px-4 font-bold">
+                      Browser support
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-200 text-slate-700">
+                  {FORMAT_COMPARISON_ROWS.map((row) => (
+                    <tr key={row.format}>
+                      <th
+                        scope="row"
+                        className="py-3 px-4 font-bold text-slate-900 whitespace-nowrap"
+                      >
+                        {row.format}
+                      </th>
+                      <td className="py-3 px-4">{row.bestUse}</td>
+                      <td className="py-3 px-4 whitespace-nowrap">
+                        {row.transparency}
+                      </td>
+                      <td className="py-3 px-4 whitespace-nowrap">
+                        {row.compression}
+                      </td>
+                      <td className="py-3 px-4">{row.typicalSize}</td>
+                      <td className="py-3 px-4">{row.browserSupport}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section
+            aria-labelledby="popular-conversions-heading"
+            className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-xs space-y-5"
+          >
+            <div className="space-y-1.5">
+              <h2
+                id="popular-conversions-heading"
+                className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight"
+              >
+                Popular conversions
+              </h2>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                Whether you need a smaller web asset or a universally readable photo for an older application, here is why people rely on these nine common format switches:
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {POPULAR_CONVERSIONS.map((item) => (
+                <div
+                  key={item.title}
+                  className="p-4 rounded-xl bg-slate-50 border border-slate-200 flex flex-col justify-between space-y-2.5"
+                >
+                  <div className="space-y-1.5">
+                    <h3 className="text-sm font-bold text-slate-900">
+                      {item.title}
+                    </h3>
+                    <p className="text-xs text-slate-600 leading-relaxed">
+                      {item.explanation}
+                    </p>
+                  </div>
+                  {item.route && item.route !== routeConfig.path && (
+                    <a
+                      href={item.route}
+                      onClick={(e) => {
+                        if (onNavigate) {
+                          e.preventDefault();
+                          onNavigate(item.route!);
+                        }
+                      }}
+                      className="inline-flex items-center gap-1 text-xs font-bold text-red-600 hover:underline pt-1"
+                    >
+                      <span>Open {item.title} page</span>
+                      <ArrowRight className="h-3 w-3" aria-hidden="true" />
+                    </a>
+                  )}
+                </div>
               ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      {/* 5. Popular conversions */}
-      <section
-        aria-labelledby="popular-conversions-heading"
-        className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-xs space-y-5"
-      >
-        <div className="space-y-1.5">
-          <h2
-            id="popular-conversions-heading"
-            className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight"
-          >
-            Popular conversions
-          </h2>
-          <p className="text-sm text-slate-600 leading-relaxed">
-            Whether you need a smaller web asset or a universally readable photo for an older application, here is why people rely on these nine common format switches:
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          {POPULAR_CONVERSIONS.map((item) => (
-            <div
-              key={item.title}
-              className="p-4 rounded-xl bg-slate-50 border border-slate-200 flex flex-col justify-between space-y-2.5"
+            </div>
+          </section>
+        </>
+      ) : (
+        <section
+          aria-labelledby="other-image-converters-heading"
+          className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-xs space-y-4"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2
+              id="other-image-converters-heading"
+              className="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight"
             >
-              <div className="space-y-1.5">
-                <h3 className="text-sm font-bold text-slate-900">
-                  {item.title}
-                </h3>
-                <p className="text-xs text-slate-600 leading-relaxed">
-                  {item.explanation}
-                </p>
-              </div>
-              {item.route && item.route !== routeConfig.path && (
+              Other Image Converters &amp; Format Matrix
+            </h2>
+            <a
+              href="/image-converter"
+              onClick={(e) => {
+                if (onNavigate) {
+                  e.preventDefault();
+                  onNavigate('/image-converter');
+                }
+              }}
+              className="inline-flex items-center gap-1 text-xs font-bold text-red-600 hover:underline"
+            >
+              <span>Full Format Comparison Hub</span>
+              <ArrowRight className="h-3 w-3" aria-hidden="true" />
+            </a>
+          </div>
+          <div className="flex flex-wrap gap-2.5">
+            {Object.values(IMAGE_CONVERTER_ROUTES)
+              .filter((r) => r.path !== routeConfig.path)
+              .map((r) => (
                 <a
-                  href={item.route}
+                  key={r.path}
+                  href={r.path}
                   onClick={(e) => {
                     if (onNavigate) {
                       e.preventDefault();
-                      onNavigate(item.route!);
+                      onNavigate(r.path);
                     }
                   }}
-                  className="inline-flex items-center gap-1 text-xs font-bold text-red-600 hover:underline pt-1"
+                  className="px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-bold text-slate-800 hover:border-red-300 hover:text-red-600 transition-colors"
                 >
-                  <span>Open {item.title} page</span>
-                  <ArrowRight className="h-3 w-3" aria-hidden="true" />
+                  {r.h1}
                 </a>
-              )}
-            </div>
-          ))}
-        </div>
-      </section>
+              ))}
+          </div>
+        </section>
+      )}
 
       {/* 6. Tips for smaller files without visible quality loss */}
       <section
@@ -357,7 +429,7 @@ export const ImageConverterSeoContent: React.FC<
         </div>
 
         <div className="divide-y divide-slate-200 border border-slate-200 rounded-xl overflow-hidden">
-          {IMAGE_CONVERTER_FAQ.map((item) => {
+          {activeFaqs.map((item) => {
             const isOpen = openFaqId === item.id;
             const panelId = `img-faq-panel-${item.id}`;
             const buttonId = `img-faq-button-${item.id}`;

@@ -4,7 +4,9 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import dns from 'dns';
 import { renderPageHtml, generateSitemapXml, generateRobotsTxt } from './src/seo/ssrRenderer';
+import { isToolHiddenFromCrawlers } from './src/config/crawlerVisibility';
 import { registerMediaRoutes } from './serverMediaHandlers.mjs';
+import { registerOcrRoutes } from './serverOcrHandler';
 
 dns.setDefaultResultOrder('ipv4first');
 
@@ -31,8 +33,6 @@ function getCanonicalBaseUrl(req: express.Request): string {
   return `https://${cleanHost.includes('youtiktools.com') ? 'youtiktools.com' : cleanHost}`;
 }
 
-app.use(express.json());
-
 // Global CORS headers for seamless preview, iframe, and API connectivity
 app.use((req, res, next) => {
   res.setHeader('Access-Control-Allow-Origin', '*');
@@ -44,6 +44,11 @@ app.use((req, res, next) => {
   }
   next();
 });
+
+// Register OCR routes (includes route-scoped 12MB JSON body parser)
+registerOcrRoutes(app);
+
+app.use(express.json());
 
 // Register all unified multi-tier media extraction, conversion & proxy routes
 registerMediaRoutes(app);
@@ -174,6 +179,9 @@ async function startServer() {
         const baseUrl = getCanonicalBaseUrl(req);
         const { html, statusCode } = renderPageHtml(req.path, baseUrl);
         const transformedHtml = await vite.transformIndexHtml(req.originalUrl, html);
+        if (isToolHiddenFromCrawlers(req.path)) {
+          res.setHeader('X-Robots-Tag', 'noindex, nofollow, noarchive');
+        }
         return res
           .status(statusCode)
           .setHeader('Content-Type', 'text/html; charset=utf-8')
@@ -197,6 +205,9 @@ async function startServer() {
 
       const baseUrl = getCanonicalBaseUrl(req);
       const { html, statusCode } = renderPageHtml(req.path, baseUrl);
+      if (isToolHiddenFromCrawlers(req.path)) {
+        res.setHeader('X-Robots-Tag', 'noindex, nofollow, noarchive');
+      }
       return res
         .status(statusCode)
         .setHeader('Content-Type', 'text/html; charset=utf-8')

@@ -7,6 +7,7 @@ import {
   toIsoDateString,
   toUpdatedIsoDateString,
 } from '../utils/blogInterlinking';
+import { TOTAL_TOOLS_COUNT } from '../data/toolsCatalog';
 import {
   Clock,
   Calendar,
@@ -545,7 +546,7 @@ export const BlogPostPage: React.FC<BlogPostPageProps> = ({
               }}
               className="text-xs font-bold text-red-600 dark:text-red-400 hover:underline shrink-0"
             >
-              View All 25+ Tools →
+              View All {TOTAL_TOOLS_COUNT} Tools →
             </a>
           </div>
 

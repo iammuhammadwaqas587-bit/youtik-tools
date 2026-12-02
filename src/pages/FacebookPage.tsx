@@ -42,24 +42,24 @@ export const FacebookPage: React.FC<FacebookPageProps> = ({
 
   const faqs = [
     {
-      q: 'How do I download Facebook videos and Reels in 1080p Full HD?',
-      a: 'Copy the link of the public Facebook video or Reel, paste it into YouTikTools above, choose "1080p Full HD", and click Download. YouTikTools extracts the raw high-bitrate video stream from Facebook and packages it into a universal H.264 MP4 file.'
+      q: 'How do I archive my published Facebook Reels or Watch clips in 1080p MP4?',
+      a: 'Copy the link to your own published post or authorized public clip, paste it above, and inspect the available 1080p H.264/AAC MP4 stream for offline backup.'
     },
     {
-      q: 'Can I download Facebook Reels?',
-      a: 'Yes, 100%. YouTikTools natively supports all Facebook Reel formats (web and mobile links like fb.watch or facebook.com/reel/...).'
+      q: 'Does the tool support fb.watch and Reel short links?',
+      a: 'Yes. It parses standard desktop Watch URLs, Reel URLs, and short fb.watch links cleanly.'
     },
     {
-      q: 'Can I extract MP3 audio or background music from Facebook clips?',
-      a: 'Yes! Select the "320 kbps MP3" audio option to extract the isolated soundtrack, speech, or music with high fidelity.'
+      q: 'Can I extract spoken audio for accessibility or podcast archives?',
+      a: 'Yes. Select the 320 kbps MP3 audio option when archiving your own lectures, interviews, or authorized creator talks.'
     },
     {
-      q: 'How do I save Facebook videos to iPhone Camera Roll?',
-      a: 'In iOS Safari, tap Download. Once the download completes, tap the blue Safari download icon in the address bar, open the downloaded MP4, tap the Share icon, and select "Save Video" to place it directly into your Photos app.'
+      q: 'How do I save an archived MP4 file to iPhone Photos?',
+      a: 'In iOS Safari, open the Downloads button in the address bar, tap your saved MP4, choose Share, and select "Save Video" to store it in Photos.'
     },
     {
-      q: 'Can I download private Facebook videos or videos in closed groups?',
-      a: 'No. YouTikTools strictly adheres to privacy standards. Only public videos, creator reels, and public Facebook Watch episodes can be indexed and downloaded.'
+      q: 'Are private profiles or closed group videos supported?',
+      a: 'No. To respect privacy and access permissions, only publicly accessible creator posts and authorized links can be inspected.'
     }
   ];
 
@@ -85,7 +85,7 @@ export const FacebookPage: React.FC<FacebookPageProps> = ({
               <Share2 className="h-4 w-4" />
             </span>
             <h2 className="text-lg sm:text-xl font-bold text-slate-900">
-              Why Use YouTikTools for Facebook Video Downloads?
+              Creator Backup &amp; Facebook MP4 Compatibility Features
             </h2>
           </div>
           <p className="text-xs text-slate-500 mb-6">
@@ -97,9 +97,9 @@ export const FacebookPage: React.FC<FacebookPageProps> = ({
               <div className="w-8 h-8 rounded-lg bg-blue-100 text-blue-800 font-bold flex items-center justify-center">
                 <Film className="h-4 w-4" />
               </div>
-              <h3 className="font-bold text-slate-900 text-sm">Full HD 1080p & 720p</h3>
+              <h3 className="font-bold text-slate-900 text-sm">Full HD 1080p &amp; 720p</h3>
               <p className="text-xs text-slate-600">
-                Pull pristine high-definition videos with original audio tracks synchronized in standard H.264/AAC for seamless playback on any device.
+                Preserve crisp high-definition video with synchronized AAC audio in standard H.264 MP4 for reliable desktop and mobile editing.
               </p>
             </div>
 
@@ -107,7 +107,7 @@ export const FacebookPage: React.FC<FacebookPageProps> = ({
               <div className="w-8 h-8 rounded-lg bg-blue-100 text-blue-800 font-bold flex items-center justify-center">
                 <Zap className="h-4 w-4" />
               </div>
-              <h3 className="font-bold text-slate-900 text-sm">FB Reels & Watch Support</h3>
+              <h3 className="font-bold text-slate-900 text-sm">FB Reels &amp; Watch Support</h3>
               <p className="text-xs text-slate-600">
                 Universal link handling: supports <code>facebook.com/watch</code>, <code>facebook.com/reel</code>, and mobile <code>fb.watch</code> short links.
               </p>
@@ -117,9 +117,9 @@ export const FacebookPage: React.FC<FacebookPageProps> = ({
               <div className="w-8 h-8 rounded-lg bg-blue-100 text-blue-800 font-bold flex items-center justify-center">
                 <Music className="h-4 w-4" />
               </div>
-              <h3 className="font-bold text-slate-900 text-sm">Studio 320k MP3 Audio</h3>
+              <h3 className="font-bold text-slate-900 text-sm">Clean Speech &amp; Audio Export</h3>
               <p className="text-xs text-slate-600">
-                Need speech audio, a podcast segment, or background music? Transcode Facebook audio directly to uncompressed 320 kbps MP3.
+                Archive spoken commentary, podcast segments, or licensed original audio in portable 320 kbps MP3 for editing and transcription.
               </p>
             </div>
           </div>
@@ -128,7 +128,7 @@ export const FacebookPage: React.FC<FacebookPageProps> = ({
         {/* Step-by-Step Instructions */}
         <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-xs space-y-4">
           <h2 className="text-lg sm:text-xl font-bold text-slate-900">
-            How to Download Facebook Videos Online in 3 Easy Steps
+            How to Archive Authorized Facebook Clips in 3 Steps
           </h2>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
@@ -136,9 +136,9 @@ export const FacebookPage: React.FC<FacebookPageProps> = ({
               <div className="w-7 h-7 rounded-lg bg-slate-900 text-white font-bold text-xs flex items-center justify-center">
                 1
               </div>
-              <h3 className="font-bold text-slate-900 text-sm">Copy the Video Link</h3>
+              <h3 className="font-bold text-slate-900 text-sm">Copy Authorized URL</h3>
               <p className="text-xs text-slate-600 leading-relaxed">
-                Open Facebook on mobile app or web, tap the <strong>Share</strong> button under the video or reel, and choose <strong>Copy Link</strong>.
+                Open your published post or authorized clip on Facebook, tap <strong>Share</strong>, and select <strong>Copy Link</strong>.
               </p>
             </div>
 
@@ -146,9 +146,9 @@ export const FacebookPage: React.FC<FacebookPageProps> = ({
               <div className="w-7 h-7 rounded-lg bg-slate-900 text-white font-bold text-xs flex items-center justify-center">
                 2
               </div>
-              <h3 className="font-bold text-slate-900 text-sm">Paste into YouTikTools</h3>
+              <h3 className="font-bold text-slate-900 text-sm">Inspect Stream Options</h3>
               <p className="text-xs text-slate-600 leading-relaxed">
-                Paste the URL into the input box above and tap <strong>Download</strong>. Our tool instantly resolves video resolutions.
+                Paste the URL above and click <strong>Inspect Link</strong> to view available HD and standard resolution containers.
               </p>
             </div>
 
@@ -156,9 +156,9 @@ export const FacebookPage: React.FC<FacebookPageProps> = ({
               <div className="w-7 h-7 rounded-lg bg-slate-900 text-white font-bold text-xs flex items-center justify-center">
                 3
               </div>
-              <h3 className="font-bold text-slate-900 text-sm">Save HD MP4 File</h3>
+              <h3 className="font-bold text-slate-900 text-sm">Save Standard MP4</h3>
               <p className="text-xs text-slate-600 leading-relaxed">
-                Pick <strong>1080p Full HD</strong>, <strong>720p HD</strong>, or <strong>MP3</strong>. The file downloads directly to your device storage.
+                Choose <strong>1080p HD</strong> or <strong>720p</strong> to archive the universal MP4 directly onto your device.
               </p>
             </div>
           </div>

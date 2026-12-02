@@ -13,6 +13,10 @@ import { OfflineIndicator } from './components/OfflineIndicator';
 import { Toast } from './components/Toast';
 import { CombinedLogo } from './components/CombinedLogo';
 import { CookieConsent } from './components/CookieConsent';
+import {
+  HIDE_SOCIAL_TOOLS_FOR_ADSENSE_REVIEW,
+  isToolHiddenFromCrawlers,
+} from './config/crawlerVisibility';
 
 import { HomePage } from './pages/HomePage';
 import { YouTubePage } from './pages/YouTubePage';
@@ -65,6 +69,19 @@ import { HijriDateConverterPage } from './pages/HijriDateConverterPage';
 import { RamadanTimetablePage } from './pages/RamadanTimetablePage';
 import { IslamicBabyNamesPage } from './pages/IslamicBabyNamesPage';
 import { WirasatCalculatorPage } from './pages/WirasatCalculatorPage';
+import { LescoBillCheckPage } from './pages/LescoBillCheckPage';
+import { LESCO_BILL_FAQ, LESCO_BILL_SEO } from './data/lescoBillSeo';
+import { IncomeTaxCalculatorPage } from './pages/IncomeTaxCalculatorPage';
+import { ElectricityBillCalculatorPage } from './pages/ElectricityBillCalculatorPage';
+import { CurrencyConverterPage } from './pages/CurrencyConverterPage';
+import { CnicDecoderPage } from './pages/CnicDecoderPage';
+import { FancyTextGeneratorPage } from './pages/FancyTextGeneratorPage';
+import { PassportPhotoMakerPage } from './pages/PassportPhotoMakerPage';
+import { AudioStudioPage } from './pages/AudioStudioPage';
+import { ImageToTextPage } from './pages/ImageToTextPage';
+import { YouTubeEarningsCalculatorPage } from './pages/YouTubeEarningsCalculatorPage';
+import { TOOLS_SEO_9 } from './data/toolsSeo9';
+import { TOTAL_TOOLS_COUNT } from './data/toolsCatalog';
 import { AboutPage } from './pages/AboutPage';
 import { ContactPage } from './pages/ContactPage';
 import { PrivacyPolicyPage } from './pages/PrivacyPolicyPage';
@@ -155,7 +172,7 @@ export default function App() {
   // Advanced Dynamic SEO Head & Schema.org JSON-LD Manager
   useEffect(() => {
     let title = 'YouTikTools - Free Calculators, QR & Media Tools';
-    let desc = '40+ free browser tools: Zakat, Wirasat, Ramadan, GPA, Marla converter, QR generator, image converter, video compressor & authorized creator utilities.';
+    let desc = `${TOTAL_TOOLS_COUNT} free browser tools: Zakat, Wirasat, Ramadan, GPA, Marla converter, QR generator, image converter, video compressor & authorized creator utilities.`;
 
     if (currentPath === '/youtube-video-downloader') {
       title = 'YouTube Video Archive Tool - 1080p & 4K MP4 | YouTikTools';
@@ -201,8 +218,8 @@ export default function App() {
         desc = `Read our complete tutorial and technical breakdown on ${slug.replace(/-/g, ' ')} with expert recommendations.`;
       }
     } else if (currentPath === '/tools') {
-      title = 'All 40+ Free Browser Tools & Calculators Directory | YouTikTools';
-      desc = 'Explore 40+ free online tools: Zakat, Wirasat, Ramadan, GPA, Marla land converter, QR generator, image converter, video compressor & creator tools.';
+      title = `All ${TOTAL_TOOLS_COUNT} Free Browser Tools & Calculators Directory | YouTikTools`;
+      desc = `Explore ${TOTAL_TOOLS_COUNT} free online tools: Zakat, Wirasat, Ramadan, GPA, Marla land converter, QR generator, image converter, video compressor & creator tools.`;
     } else if (currentPath === '/video-converter') {
       title = 'Online Video Converter - MP4, WebM, MOV | YouTikTools';
       desc = 'Convert video files between MP4, WebM, MOV, MKV, and AVI in your browser. Fast, private client-side conversion with zero watermarks.';
@@ -285,6 +302,12 @@ export default function App() {
     } else if (currentPath === '/wirasat-calculator') {
       title = 'Wirasat Calculator - Hanafi Inheritance Shares | YouTikTools';
       desc = 'Calculate Sunni (Hanafi) Islamic inheritance shares and PKR estate amounts with funeral/debt/wasiyyat deductions, hijab blocking, Umariyyatayn, Awl & Radd.';
+    } else if (currentPath === '/lesco-bill-check') {
+      title = LESCO_BILL_SEO.title;
+      desc = LESCO_BILL_SEO.description;
+    } else if (currentPath in TOOLS_SEO_9) {
+      title = TOOLS_SEO_9[currentPath].title;
+      desc = TOOLS_SEO_9[currentPath].description;
     } else if (currentPath === '/about') {
       title = 'About YouTikTools - Free, Secure Video & Audio Extraction Hub';
       desc = 'Learn about YouTikTools\'s mission: providing fast, clean, and accessible video tools with universal mobile and laptop compatibility.';
@@ -338,6 +361,13 @@ export default function App() {
       el.setAttribute('content', value);
     };
 
+    setMetaTag(
+      'name',
+      'robots',
+      isToolHiddenFromCrawlers(currentPath)
+        ? 'noindex, nofollow, noarchive'
+        : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
+    );
     setMetaTag('property', 'og:title', title);
     setMetaTag('property', 'og:description', desc);
     setMetaTag('property', 'og:type', ogTypeValue);
@@ -370,6 +400,15 @@ export default function App() {
       currentPath in IMAGE_CONVERTER_ROUTES
         ? IMAGE_CONVERTER_ROUTES[currentPath as ImageConverterRoutePath]
         : null;
+    const tool9SeoConfig =
+      currentPath in TOOLS_SEO_9 ? TOOLS_SEO_9[currentPath] : null;
+    const utilitiesCategory9Paths = new Set([
+      '/income-tax-calculator',
+      '/electricity-bill-calculator',
+      '/currency-converter',
+      '/cnic-decoder',
+      '/youtube-earnings-calculator',
+    ]);
 
     const structuredData = blogPostMatch
       ? {
@@ -586,6 +625,110 @@ export default function App() {
             }
           ]
         }
+      : currentPath === '/lesco-bill-check'
+      ? {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebApplication",
+              "@id": `${window.location.origin}/lesco-bill-check#webapp`,
+              "name": LESCO_BILL_SEO.h1,
+              "url": `${window.location.origin}/lesco-bill-check`,
+              "description": LESCO_BILL_SEO.description,
+              "applicationCategory": "UtilitiesApplication",
+              "operatingSystem": "All",
+              "isAccessibleForFree": true,
+              "offers": {
+                "@type": "Offer",
+                "price": "0",
+                "priceCurrency": "USD"
+              }
+            },
+            {
+              "@type": "BreadcrumbList",
+              "@id": `${window.location.origin}/lesco-bill-check#breadcrumb`,
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "Home",
+                  "item": window.location.origin
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": "LESCO Bill Check Online",
+                  "item": `${window.location.origin}/lesco-bill-check`
+                }
+              ]
+            },
+            {
+              "@type": "FAQPage",
+              "@id": `${window.location.origin}/lesco-bill-check#faq`,
+              "mainEntity": LESCO_BILL_FAQ.map((item) => ({
+                "@type": "Question",
+                "name": item.question,
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": item.answer
+                }
+              }))
+            }
+          ]
+        }
+      : tool9SeoConfig
+      ? {
+          "@context": "https://schema.org",
+          "@graph": [
+            {
+              "@type": "WebApplication",
+              "@id": `${window.location.origin}${tool9SeoConfig.path}#webapp`,
+              "name": tool9SeoConfig.h1,
+              "url": `${window.location.origin}${tool9SeoConfig.path}`,
+              "description": tool9SeoConfig.description,
+              "applicationCategory": utilitiesCategory9Paths.has(tool9SeoConfig.path)
+                ? "UtilitiesApplication"
+                : "MultimediaApplication",
+              "operatingSystem": "All",
+              "isAccessibleForFree": true,
+              "offers": {
+                "@type": "Offer",
+                "price": "0",
+                "priceCurrency": "USD"
+              }
+            },
+            {
+              "@type": "BreadcrumbList",
+              "@id": `${window.location.origin}${tool9SeoConfig.path}#breadcrumb`,
+              "itemListElement": [
+                {
+                  "@type": "ListItem",
+                  "position": 1,
+                  "name": "Home",
+                  "item": window.location.origin
+                },
+                {
+                  "@type": "ListItem",
+                  "position": 2,
+                  "name": tool9SeoConfig.h1,
+                  "item": `${window.location.origin}${tool9SeoConfig.path}`
+                }
+              ]
+            },
+            {
+              "@type": "FAQPage",
+              "@id": `${window.location.origin}${tool9SeoConfig.path}#faq`,
+              "mainEntity": tool9SeoConfig.faqs.map((item) => ({
+                "@type": "Question",
+                "name": item.question,
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": item.answer
+                }
+              }))
+            }
+          ]
+        }
       : {
           "@context": "https://schema.org",
           "@graph": [
@@ -652,7 +795,7 @@ export default function App() {
                   "name": "Are all YouTikTools calculators and guides free on mobile and desktop?",
                   "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "Yes. All 40+ browser utilities and 95+ Knowledge Hub guides are free to access across iPhone, Android, Windows, and macOS without software installation."
+                    "text": `Yes. All ${TOTAL_TOOLS_COUNT} browser utilities and Knowledge Hub guides are free to access across iPhone, Android, Windows, and macOS without software installation.`
                   }
                 }
               ]
@@ -1343,6 +1486,60 @@ export default function App() {
       return <WirasatCalculatorPage onNavigate={navigate} />;
     }
 
+    // 38. LESCO Bill Check Online
+    if (currentPath === '/lesco-bill-check') {
+      return <LescoBillCheckPage onNavigate={navigate} />;
+    }
+
+    // 39. Income Tax Calculator (Pakistan, Salaried)
+    if (currentPath === '/income-tax-calculator') {
+      return <IncomeTaxCalculatorPage onNavigate={navigate} />;
+    }
+
+    // 40. Electricity Bill & Unit Calculator
+    if (currentPath === '/electricity-bill-calculator') {
+      return <ElectricityBillCalculatorPage onNavigate={navigate} />;
+    }
+
+    // 41. Currency Converter (PKR Focus)
+    if (currentPath === '/currency-converter') {
+      return <CurrencyConverterPage onNavigate={navigate} />;
+    }
+
+    // 42. CNIC Number Decoder
+    if (currentPath === '/cnic-decoder') {
+      return <CnicDecoderPage onNavigate={navigate} />;
+    }
+
+    // 43. Fancy Text Generator
+    if (currentPath === '/fancy-text-generator') {
+      return <FancyTextGeneratorPage onNavigate={navigate} />;
+    }
+
+    // 44. Passport / CNIC Photo Maker
+    if (currentPath === '/passport-photo-maker') {
+      return <PassportPhotoMakerPage onNavigate={navigate} />;
+    }
+
+    // 45. Audio Converter & MP3 Cutter
+    if (currentPath === '/audio-converter') {
+      return <AudioStudioPage initialMode="converter" onNavigate={navigate} />;
+    }
+
+    if (currentPath === '/mp3-cutter') {
+      return <AudioStudioPage initialMode="cutter" onNavigate={navigate} />;
+    }
+
+    // 46. Image to Text (OCR)
+    if (currentPath === '/image-to-text') {
+      return <ImageToTextPage onNavigate={navigate} />;
+    }
+
+    // 47. YouTube Earnings Calculator
+    if (currentPath === '/youtube-earnings-calculator') {
+      return <YouTubeEarningsCalculatorPage onNavigate={navigate} />;
+    }
+
     // Trust & Compliance Pages
     if (currentPath === '/about') {
       return <AboutPage onNavigate={navigate} />;
@@ -1459,7 +1656,7 @@ export default function App() {
       {/* Light Theme Footer with high-value SEO Navigation Links */}
       <footer className="mt-auto border-t border-slate-200 bg-white py-12 text-xs text-slate-500 shadow-xs">
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-8 mb-10">
+          <div className={`grid grid-cols-1 sm:grid-cols-2 ${HIDE_SOCIAL_TOOLS_FOR_ADSENSE_REVIEW ? 'md:grid-cols-4' : 'md:grid-cols-5'} gap-8 mb-10`}>
             {/* Col 1: Brand & Identity */}
             <div className="space-y-3 sm:col-span-2 md:col-span-1">
               <div 
@@ -1472,7 +1669,9 @@ export default function App() {
                 </span>
               </div>
               <p className="text-xs text-slate-600 leading-relaxed font-normal">
-                Browser-first utility hub featuring Islamic &amp; Pakistan calculators, university GPA &amp; property tools, private QR &amp; image converters, and authorized creator media utilities.
+                {HIDE_SOCIAL_TOOLS_FOR_ADSENSE_REVIEW
+                  ? 'Browser-first utility hub featuring Islamic & Pakistan calculators, university GPA & property tools, and private QR, OCR & image converters.'
+                  : 'Browser-first utility hub featuring Islamic & Pakistan calculators, university GPA & property tools, private QR & image converters, and authorized creator media utilities.'}
               </p>
               <p className="text-[11px] text-emerald-800 font-semibold flex items-center gap-1.5">
                 <ShieldCheck className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
@@ -1484,6 +1683,7 @@ export default function App() {
             </div>
 
             {/* Col 2: Downloader Tools */}
+            {!HIDE_SOCIAL_TOOLS_FOR_ADSENSE_REVIEW && (
             <div className="space-y-2">
               <h4 className="font-bold text-slate-900 text-xs uppercase tracking-wider">Media &amp; Creator</h4>
               <ul className="space-y-1.5">
@@ -1539,6 +1739,7 @@ export default function App() {
                 </li>
               </ul>
             </div>
+            )}
 
             {/* Col 3: Video Utilities */}
             <div className="space-y-2">
@@ -1548,7 +1749,7 @@ export default function App() {
               <ul className="space-y-1.5">
                 <li>
                   <a href="/tools" onClick={(e) => { e.preventDefault(); navigate('/tools'); }} className="text-slate-900 font-semibold hover:text-red-600 hover:underline cursor-pointer block">
-                    All 40+ Tools Directory →
+                    All {TOTAL_TOOLS_COUNT} Tools Directory →
                   </a>
                 </li>
                 <li>
@@ -1559,6 +1760,31 @@ export default function App() {
                 <li>
                   <a href="/image-converter" onClick={(e) => { e.preventDefault(); navigate('/image-converter'); }} className="text-slate-600 hover:text-red-600 hover:underline cursor-pointer block">
                     Image Format Converter
+                  </a>
+                </li>
+                <li>
+                  <a href="/passport-photo-maker" onClick={(e) => { e.preventDefault(); navigate('/passport-photo-maker'); }} className="text-slate-600 hover:text-red-600 hover:underline cursor-pointer block">
+                    Passport / CNIC Photo Maker
+                  </a>
+                </li>
+                <li>
+                  <a href="/audio-converter" onClick={(e) => { e.preventDefault(); navigate('/audio-converter'); }} className="text-slate-600 hover:text-red-600 hover:underline cursor-pointer block">
+                    Audio Converter (MP3/WAV)
+                  </a>
+                </li>
+                <li>
+                  <a href="/mp3-cutter" onClick={(e) => { e.preventDefault(); navigate('/mp3-cutter'); }} className="text-slate-600 hover:text-red-600 hover:underline cursor-pointer block">
+                    MP3 Cutter &amp; Ringtone Maker
+                  </a>
+                </li>
+                <li>
+                  <a href="/image-to-text" onClick={(e) => { e.preventDefault(); navigate('/image-to-text'); }} className="text-slate-600 hover:text-red-600 hover:underline cursor-pointer block">
+                    Image to Text (OCR)
+                  </a>
+                </li>
+                <li>
+                  <a href="/fancy-text-generator" onClick={(e) => { e.preventDefault(); navigate('/fancy-text-generator'); }} className="text-slate-600 hover:text-red-600 hover:underline cursor-pointer block">
+                    Fancy Text Generator
                   </a>
                 </li>
                 <li>
@@ -1653,16 +1879,20 @@ export default function App() {
                     QR Code Generator
                   </a>
                 </li>
-                <li>
-                  <a href="/youtube-thumbnail-downloader" onClick={(e) => { e.preventDefault(); navigate('/youtube-thumbnail-downloader'); }} className="text-slate-600 hover:text-red-600 hover:underline cursor-pointer block">
-                    YouTube Thumbnail Downloader
-                  </a>
-                </li>
-                <li>
-                  <a href="/youtube-tag-generator" onClick={(e) => { e.preventDefault(); navigate('/youtube-tag-generator'); }} className="text-slate-600 hover:text-red-600 hover:underline cursor-pointer block">
-                    YouTube Tag Generator
-                  </a>
-                </li>
+                {!HIDE_SOCIAL_TOOLS_FOR_ADSENSE_REVIEW && (
+                  <>
+                    <li>
+                      <a href="/youtube-thumbnail-downloader" onClick={(e) => { e.preventDefault(); navigate('/youtube-thumbnail-downloader'); }} className="text-slate-600 hover:text-red-600 hover:underline cursor-pointer block">
+                        YouTube Thumbnail Downloader
+                      </a>
+                    </li>
+                    <li>
+                      <a href="/youtube-tag-generator" onClick={(e) => { e.preventDefault(); navigate('/youtube-tag-generator'); }} className="text-slate-600 hover:text-red-600 hover:underline cursor-pointer block">
+                        YouTube Tag Generator
+                      </a>
+                    </li>
+                  </>
+                )}
                 <li>
                   <a href="/zakat-calculator" onClick={(e) => { e.preventDefault(); navigate('/zakat-calculator'); }} className="text-slate-600 hover:text-emerald-700 hover:underline cursor-pointer block">
                     Zakat Calculator
@@ -1686,6 +1916,36 @@ export default function App() {
                 <li>
                   <a href="/wirasat-calculator" onClick={(e) => { e.preventDefault(); navigate('/wirasat-calculator'); }} className="text-slate-600 hover:text-emerald-700 hover:underline cursor-pointer block">
                     Wirasat Calculator
+                  </a>
+                </li>
+                <li>
+                  <a href="/lesco-bill-check" onClick={(e) => { e.preventDefault(); navigate('/lesco-bill-check'); }} className="text-slate-600 hover:text-amber-700 hover:underline cursor-pointer block">
+                    LESCO Bill Check
+                  </a>
+                </li>
+                <li>
+                  <a href="/income-tax-calculator" onClick={(e) => { e.preventDefault(); navigate('/income-tax-calculator'); }} className="text-slate-600 hover:text-emerald-700 hover:underline cursor-pointer block">
+                    Income Tax Calculator
+                  </a>
+                </li>
+                <li>
+                  <a href="/electricity-bill-calculator" onClick={(e) => { e.preventDefault(); navigate('/electricity-bill-calculator'); }} className="text-slate-600 hover:text-amber-700 hover:underline cursor-pointer block">
+                    Electricity Bill Calculator
+                  </a>
+                </li>
+                <li>
+                  <a href="/currency-converter" onClick={(e) => { e.preventDefault(); navigate('/currency-converter'); }} className="text-slate-600 hover:text-emerald-700 hover:underline cursor-pointer block">
+                    Currency Converter (PKR)
+                  </a>
+                </li>
+                <li>
+                  <a href="/cnic-decoder" onClick={(e) => { e.preventDefault(); navigate('/cnic-decoder'); }} className="text-slate-600 hover:text-emerald-700 hover:underline cursor-pointer block">
+                    CNIC Number Decoder
+                  </a>
+                </li>
+                <li>
+                  <a href="/youtube-earnings-calculator" onClick={(e) => { e.preventDefault(); navigate('/youtube-earnings-calculator'); }} className="text-slate-600 hover:text-red-600 hover:underline cursor-pointer block">
+                    YouTube Earnings Calculator
                   </a>
                 </li>
                 <li>

@@ -499,6 +499,18 @@ export const PrayerTimesPage: React.FC<PrayerTimesPageProps> = ({ onNavigate }) 
       icon: '🎵',
     },
     {
+      name: 'Ramadan Timetable',
+      path: '/ramadan-timetable',
+      description: 'Check 30-day Sehri & Iftar schedules with Karachi Hanafi timing.',
+      icon: '🌙',
+    },
+    {
+      name: 'Hijri Date Converter',
+      path: '/hijri-date-converter',
+      description: 'Convert Hijri, Gregorian & Desi/Bikrami dates with Hilal offset.',
+      icon: '🗓️',
+    },
+    {
       name: 'All Tools Directory',
       path: '/tools',
       description: 'Browse all free browser utilities and calculators.',

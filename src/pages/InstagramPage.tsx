@@ -40,24 +40,24 @@ export const InstagramPage: React.FC<InstagramPageProps> = ({
 
   const faqs = [
     {
-      q: 'How do I download Instagram Reels in full 1080p quality?',
-      a: 'Copy the link from Instagram (tap the 3 dots or Share icon -> Copy Link), paste it into YouTikTools above, and click Download. YouTikTools extracts the highest available bitrate stream directly from Instagram CDN.'
+      q: 'How do I archive my published Instagram Reels in 1080p quality?',
+      a: 'Copy the link from Instagram (Share -> Copy Link), paste it into the inspection box above, and choose your preferred original MP4 stream for local creator backup.'
     },
     {
-      q: 'Can I extract and download the background music or audio from an Instagram Reel?',
-      a: 'Yes. Select the "Original Audio (MP3)" option to save the reel soundtrack as a clean, high-bitrate 320 kbps MP3 audio file.'
+      q: 'Can I export spoken audio from my own Reels or educational talks?',
+      a: 'Yes. Use the audio export option when archiving your own voiceovers, speeches, or authorized creator recordings.'
     },
     {
-      q: 'How do I save Instagram Reels directly to my iPhone Camera Roll?',
-      a: 'In Safari on iOS, tap Download. When the MP4 download completes, tap the blue Safari download icon in the navigation bar, open the video, tap Share, and select "Save Video" to place it right in your Photos Camera Roll.'
+      q: 'How do I save an archived MP4 Reel into my iPhone Camera Roll?',
+      a: 'In iOS Safari, open the Safari Downloads menu, tap your saved MP4 file, tap Share, and select "Save Video" to store it in Photos.'
     },
     {
-      q: 'Do I need an Instagram account or login to download videos?',
-      a: 'No. YouTikTools requires zero registration, no Instagram credentials, and no login. Your privacy is 100% protected.'
+      q: 'Do I need to enter my Instagram password or account login?',
+      a: 'No. YouTikTools never asks for social logins, cookies, or Instagram credentials.'
     },
     {
-      q: 'Can I download private Instagram posts or stories?',
-      a: 'No. To respect user privacy and creator rights, YouTikTools only processes publicly shared Reels, videos, and IGTV clips.'
+      q: 'Are private Instagram accounts or close-friends stories supported?',
+      a: 'No. To protect user privacy and account security, only publicly accessible creator posts and authorized links can be inspected.'
     }
   ];
 
@@ -83,7 +83,7 @@ export const InstagramPage: React.FC<InstagramPageProps> = ({
               <Instagram className="h-4 w-4" />
             </span>
             <h2 className="text-lg sm:text-xl font-bold text-slate-900">
-              Why Use YouTikTools for Instagram Video & Reel Downloads?
+              Creator Backup &amp; Multi-Slide Carousel Archive Features
             </h2>
           </div>
           <p className="text-xs text-slate-500 mb-6">
@@ -95,9 +95,9 @@ export const InstagramPage: React.FC<InstagramPageProps> = ({
               <div className="w-8 h-8 rounded-lg bg-pink-100 text-pink-800 font-bold flex items-center justify-center">
                 <Film className="h-4 w-4" />
               </div>
-              <h3 className="font-bold text-slate-900 text-sm">Original 1080p Resolution</h3>
+              <h3 className="font-bold text-slate-900 text-sm">Original 9:16 &amp; 4:5 Framing</h3>
               <p className="text-xs text-slate-600">
-                Direct extraction from Instagram edge servers without re-compression, preserving the creator's full vertical 9:16 clarity.
+                Preserves vertical 1080×1920 Reels and 1080×1350 carousel slides without re-compression so archived copies remain sharp.
               </p>
             </div>
 
@@ -105,9 +105,9 @@ export const InstagramPage: React.FC<InstagramPageProps> = ({
               <div className="w-8 h-8 rounded-lg bg-pink-100 text-pink-800 font-bold flex items-center justify-center">
                 <Music className="h-4 w-4" />
               </div>
-              <h3 className="font-bold text-slate-900 text-sm">Audio Soundtrack Ripper</h3>
+              <h3 className="font-bold text-slate-900 text-sm">Voiceover &amp; Audio Export</h3>
               <p className="text-xs text-slate-600">
-                Extract trending audio, original speeches, and background melodies straight to 320 kbps MP3 files for editing and archiving.
+                Save original creator voiceovers, spoken tutorials, or licensed soundtracks cleanly for editing and subtitle workflows.
               </p>
             </div>
 
@@ -115,9 +115,9 @@ export const InstagramPage: React.FC<InstagramPageProps> = ({
               <div className="w-8 h-8 rounded-lg bg-pink-100 text-pink-800 font-bold flex items-center justify-center">
                 <ShieldCheck className="h-4 w-4" />
               </div>
-              <h3 className="font-bold text-slate-900 text-sm">100% Anonymous & Secure</h3>
+              <h3 className="font-bold text-slate-900 text-sm">No Social Login Required</h3>
               <p className="text-xs text-slate-600">
-                No Instagram passwords or account linking needed. Video requests are handled directly over encrypted HTTPS connections.
+                Zero Instagram passwords or OAuth tokens required. All requests run over encrypted HTTPS without storing your session.
               </p>
             </div>
           </div>
@@ -126,7 +126,7 @@ export const InstagramPage: React.FC<InstagramPageProps> = ({
         {/* Step-by-Step Instructions */}
         <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-xs space-y-4">
           <h2 className="text-lg sm:text-xl font-bold text-slate-900">
-            How to Download Instagram Reels & Videos in 3 Easy Steps
+            How to Archive Authorized Instagram Media in 3 Steps
           </h2>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
@@ -134,9 +134,9 @@ export const InstagramPage: React.FC<InstagramPageProps> = ({
               <div className="w-7 h-7 rounded-lg bg-slate-900 text-white font-bold text-xs flex items-center justify-center">
                 1
               </div>
-              <h3 className="font-bold text-slate-900 text-sm">Copy the Reel Link</h3>
+              <h3 className="font-bold text-slate-900 text-sm">Copy Authorized URL</h3>
               <p className="text-xs text-slate-600 leading-relaxed">
-                In the Instagram mobile app or web browser, open the Reel or video, tap the paper airplane <strong>Share</strong> button, and tap <strong>Copy Link</strong>.
+                Open your published Reel or authorized public post, tap <strong>Share</strong>, and select <strong>Copy Link</strong>.
               </p>
             </div>
 
@@ -144,9 +144,9 @@ export const InstagramPage: React.FC<InstagramPageProps> = ({
               <div className="w-7 h-7 rounded-lg bg-slate-900 text-white font-bold text-xs flex items-center justify-center">
                 2
               </div>
-              <h3 className="font-bold text-slate-900 text-sm">Paste into YouTikTools</h3>
+              <h3 className="font-bold text-slate-900 text-sm">Inspect Media Items</h3>
               <p className="text-xs text-slate-600 leading-relaxed">
-                Paste the URL into the input field above and click <strong>Download</strong>. Our tool instantly extracts the source MP4.
+                Paste the URL above and click <strong>Inspect Link</strong> to list available Reels MP4 streams and carousel slides.
               </p>
             </div>
 
@@ -154,9 +154,9 @@ export const InstagramPage: React.FC<InstagramPageProps> = ({
               <div className="w-7 h-7 rounded-lg bg-slate-900 text-white font-bold text-xs flex items-center justify-center">
                 3
               </div>
-              <h3 className="font-bold text-slate-900 text-sm">Save to Your Device</h3>
+              <h3 className="font-bold text-slate-900 text-sm">Save Original Files</h3>
               <p className="text-xs text-slate-600 leading-relaxed">
-                Choose <strong>1080p HD</strong> or <strong>MP3 Audio</strong>. The video saves instantly to your phone gallery or laptop.
+                Store individual HD MP4 clips or high-resolution JPG slides neatly on your laptop or phone camera roll.
               </p>
             </div>
           </div>

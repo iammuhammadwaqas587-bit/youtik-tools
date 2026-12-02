@@ -1,6 +1,8 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { BLOG_POSTS } from '../data/blogPosts';
 import { POPULAR_TOOL_HUB_LINKS } from '../utils/blogInterlinking';
+import { TOTAL_TOOLS_COUNT } from '../data/toolsCatalog';
+import { isToolHiddenFromCrawlers } from '../config/crawlerVisibility';
 import { BookOpen, Clock, Calendar, ArrowRight, Search, Wrench, Sun, Moon } from 'lucide-react';
 
 interface BlogPageProps {
@@ -141,7 +143,7 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onNavigate }) => {
               }}
               className="font-bold text-red-600 dark:text-red-400 hover:underline shrink-0"
             >
-              All 25+ Tools →
+              All {TOTAL_TOOLS_COUNT} Tools →
             </a>
           </div>
           <div className="flex flex-wrap gap-1.5">
@@ -154,11 +156,14 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onNavigate }) => {
               { path: '/land-area-converter', label: 'Land Area Converter' },
               { path: '/gold-calculator', label: 'Gold Rate Calculator' },
               { path: '/gpa-calculator', label: 'GPA & CGPA Calculator' },
-              { path: '/qr-code-generator', label: 'QR Code Generator' },
+              { path: '/income-tax-calculator', label: 'Income Tax Calculator' },
+              { path: '/currency-converter', label: 'Currency Converter' },
               { path: '/youtube-thumbnail-downloader', label: 'YouTube Thumbnails' },
               { path: '/youtube-tag-generator', label: 'YouTube Tag Generator' },
               ...POPULAR_TOOL_HUB_LINKS.slice(0, 4),
-            ].map((tool) => (
+            ]
+              .filter((tool) => !isToolHiddenFromCrawlers(tool.path))
+              .map((tool) => (
               <a
                 key={tool.path}
                 href={tool.path}

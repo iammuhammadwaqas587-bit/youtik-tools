@@ -43,7 +43,19 @@ export const DisclaimerPage: React.FC<DisclaimerPageProps> = ({ onNavigate }) =>
       </section>
 
       <section className="bg-white border border-slate-200 rounded-2xl p-6 shadow-xs space-y-4">
-        <h2 className="text-base font-bold text-slate-900">2. Independent Third-Party Status</h2>
+        <h2 className="text-base font-bold text-slate-900">2. Tax, Electricity Tariff &amp; Currency Estimate Scope</h2>
+        <p>
+          Calculations produced by our Pakistan Income Tax Calculator, Electricity Bill Estimator, LESCO Bill Check helper, Currency Converter, and YouTube Earnings Estimator are indicative planning tools:
+        </p>
+        <ul className="list-disc pl-5 space-y-1.5 text-slate-600">
+          <li><strong>FBR Tax &amp; Payroll Deductions:</strong> Income tax results model standard salaried employment slabs with editable brackets; verify final tax certificates, rebates, and surcharge applicability with FBR portals or a chartered tax advisor.</li>
+          <li><strong>Utility Slabs &amp; DISCO Links:</strong> Electricity tariff slabs are editable estimates that exclude unpredictable monthly Fuel Price Adjustments (FPA), quarterly tariff adjustments, and municipal taxes unless manually entered. YouTikTools is not affiliated with LESCO, PITC, FESCO, IESCO, MEPCO, K-Electric, or any government department.</li>
+          <li><strong>Mid-Market Currency &amp; Ad RPM Variance:</strong> Currency conversions reflect public mid-market indicative rates rather than retail bank or exchange counter spreads, and creator RPM figures vary significantly by seasonality and viewer demographics.</li>
+        </ul>
+      </section>
+
+      <section className="bg-white border border-slate-200 rounded-2xl p-6 shadow-xs space-y-4">
+        <h2 className="text-base font-bold text-slate-900">3. Independent Third-Party Status</h2>
         <p>
           YouTikTools is an independent utility website and is <strong>NOT</strong> affiliated with, associated with, authorized by, endorsed by, or officially connected with:
         </p>
@@ -51,6 +63,7 @@ export const DisclaimerPage: React.FC<DisclaimerPageProps> = ({ onNavigate }) =>
           <li><strong>YouTube LLC</strong>, Google LLC, or Alphabet Inc.</li>
           <li><strong>TikTok</strong> or ByteDance Ltd.</li>
           <li><strong>Facebook</strong>, Instagram, or Meta Platforms Inc.</li>
+          <li><strong>PITC</strong>, LESCO, NADRA, FBR, or any Pakistani or international government authority.</li>
         </ul>
         <p>
           Third-party product names and marks belong to their respective owners and are referenced strictly for descriptive identification.
@@ -58,9 +71,9 @@ export const DisclaimerPage: React.FC<DisclaimerPageProps> = ({ onNavigate }) =>
       </section>
 
       <section className="bg-white border border-slate-200 rounded-2xl p-6 shadow-xs space-y-4">
-        <h2 className="text-base font-bold text-slate-900">3. No Hosting &amp; Authorized Media Use</h2>
+        <h2 className="text-base font-bold text-slate-900">4. No Hosting &amp; Authorized Media Use</h2>
         <p>
-          YouTikTools does not host, archive, or index third-party copyrighted videos on its servers. Media tools must be used strictly for personal backups, Creative Commons materials, accessibility transcripts, and authorized creative workflows in compliance with local copyright law.
+          YouTikTools does not host, archive, or index third-party copyrighted videos on its servers. Media tools must be used strictly for personal backups of content you own, Creative Commons materials, accessibility transcripts, and authorized creative workflows in compliance with local copyright law and platform terms.
         </p>
       </section>
     </div>
