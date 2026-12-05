@@ -70,20 +70,26 @@ export const AudioPage: React.FC<AudioPageProps> = ({
             If you already have local MP3, WAV, M4A, or OGG files on your device and want to convert formats offline or cut exact timestamps without uploading audio anywhere, use our browser-local Web Audio utilities:
           </p>
           <div className="flex flex-wrap gap-2.5 text-xs font-bold">
-            <button
-              type="button"
-              onClick={() => onNavigate('/audio-converter')}
+            <a
+              href="/audio-converter"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('/audio-converter');
+              }}
               className="px-4 py-2 rounded-xl bg-slate-900 text-white hover:bg-slate-800 transition-colors cursor-pointer"
             >
               Offline Audio Converter (MP3/WAV/OGG)
-            </button>
-            <button
-              type="button"
-              onClick={() => onNavigate('/mp3-cutter')}
+            </a>
+            <a
+              href="/mp3-cutter"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('/mp3-cutter');
+              }}
               className="px-4 py-2 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 hover:bg-amber-100 transition-colors cursor-pointer"
             >
               Visual Waveform MP3 Cutter
-            </button>
+            </a>
           </div>
         </div>
       </section>

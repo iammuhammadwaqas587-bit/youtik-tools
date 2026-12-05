@@ -27,7 +27,14 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onNavigate }) => {
     return 'All';
   });
 
-  const [visibleCount, setVisibleCount] = useState<number>(PAGE_SIZE);
+  const [currentPage, setCurrentPage] = useState<number>(() => {
+    if (typeof window !== 'undefined') {
+      const raw = parseInt(new URLSearchParams(window.location.search).get('page') || '1', 10);
+      return Number.isFinite(raw) && raw > 0 ? raw : 1;
+    }
+    return 1;
+  });
+
   const [isDark, setIsDark] = useState<boolean>(() => {
     if (typeof window !== 'undefined') {
       try {
@@ -73,18 +80,39 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onNavigate }) => {
     });
   }, [selectedCategory, query]);
 
+  const buildBlogHref = (cat: string, page: number) => {
+    const params = new URLSearchParams();
+    if (cat && cat !== 'All') params.set('category', cat);
+    if (page > 1) params.set('page', String(page));
+    const qs = params.toString();
+    return qs ? `/blog?${qs}` : '/blog';
+  };
+
   const handleCategorySelect = (cat: string) => {
     setSelectedCategory(cat);
-    setVisibleCount(PAGE_SIZE);
+    setCurrentPage(1);
+    if (typeof window !== 'undefined') {
+      window.history.replaceState({}, '', buildBlogHref(cat, 1));
+    }
   };
 
   const handleSearchChange = (value: string) => {
     setSearch(value);
-    setVisibleCount(PAGE_SIZE);
+    setCurrentPage(1);
   };
 
-  const visiblePosts = filteredPosts.slice(0, visibleCount);
-  const hasMore = visibleCount < filteredPosts.length;
+  const handlePageSelect = (page: number) => {
+    setCurrentPage(page);
+    if (typeof window !== 'undefined') {
+      window.history.replaceState({}, '', buildBlogHref(selectedCategory, page));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
+  const totalPages = Math.max(1, Math.ceil(filteredPosts.length / PAGE_SIZE));
+  const safePage = Math.min(currentPage, totalPages);
+  const startIdx = (safePage - 1) * PAGE_SIZE;
+  const visiblePosts = filteredPosts.slice(startIdx, startIdx + PAGE_SIZE);
 
   return (
     <div className={isDark ? 'dark' : ''}>
@@ -195,16 +223,19 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onNavigate }) => {
             </div>
 
             <div className="text-xs font-medium text-slate-500 dark:text-slate-400 shrink-0">
-              Showing {visiblePosts.length} of {filteredPosts.length} guides
+              Showing {visiblePosts.length} of {filteredPosts.length} guides (Page {safePage} of {totalPages})
             </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-1.5">
             {categories.map((cat) => (
-              <button
+              <a
                 key={cat}
-                type="button"
-                onClick={() => handleCategorySelect(cat)}
+                href={buildBlogHref(cat, 1)}
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleCategorySelect(cat);
+                }}
                 className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors cursor-pointer ${
                   selectedCategory === cat
                     ? 'bg-slate-900 dark:bg-red-600 text-white shadow-xs'
@@ -212,7 +243,7 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onNavigate }) => {
                 }`}
               >
                 {cat}
-              </button>
+              </a>
             ))}
           </div>
         </div>
@@ -223,16 +254,17 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onNavigate }) => {
             <p className="text-sm font-semibold text-slate-800 dark:text-slate-200">
               No articles matched your filter.
             </p>
-            <button
-              type="button"
-              onClick={() => {
+            <a
+              href="/blog"
+              onClick={(e) => {
+                e.preventDefault();
                 handleCategorySelect('All');
                 handleSearchChange('');
               }}
-              className="px-4 py-2 bg-red-600 hover:bg-red-500 text-white text-xs font-bold rounded-xl cursor-pointer"
+              className="inline-block px-4 py-2 bg-red-600 hover:bg-red-500 text-white text-xs font-bold rounded-xl cursor-pointer"
             >
               Reset Filters
-            </button>
+            </a>
           </div>
         ) : (
           <>
@@ -304,16 +336,53 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onNavigate }) => {
               ))}
             </div>
 
-            {hasMore && (
-              <div className="flex justify-center pt-2">
-                <button
-                  type="button"
-                  onClick={() => setVisibleCount((prev) => prev + PAGE_SIZE)}
-                  className="px-6 py-3 rounded-xl bg-slate-900 dark:bg-red-600 hover:bg-slate-800 dark:hover:bg-red-500 text-white font-bold text-xs sm:text-sm shadow-sm transition-colors cursor-pointer"
-                >
-                  Load more guides ({filteredPosts.length - visiblePosts.length} remaining)
-                </button>
-              </div>
+            {totalPages > 1 && (
+              <nav aria-label="Blog pagination" className="flex flex-wrap items-center justify-center gap-1.5 pt-4">
+                {safePage > 1 && (
+                  <a
+                    href={buildBlogHref(selectedCategory, safePage - 1)}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      handlePageSelect(safePage - 1);
+                    }}
+                    className="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:border-red-300 font-semibold text-xs transition-colors cursor-pointer"
+                  >
+                    ← Prev
+                  </a>
+                )}
+
+                {Array.from({ length: totalPages }, (_, idx) => idx + 1).map((pageNum) => (
+                  <a
+                    key={pageNum}
+                    href={buildBlogHref(selectedCategory, pageNum)}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      handlePageSelect(pageNum);
+                    }}
+                    aria-current={pageNum === safePage ? 'page' : undefined}
+                    className={`px-3 py-2 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
+                      pageNum === safePage
+                        ? 'bg-slate-900 dark:bg-red-600 text-white shadow-xs'
+                        : 'bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-red-300'
+                    }`}
+                  >
+                    {pageNum}
+                  </a>
+                ))}
+
+                {safePage < totalPages && (
+                  <a
+                    href={buildBlogHref(selectedCategory, safePage + 1)}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      handlePageSelect(safePage + 1);
+                    }}
+                    className="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:border-red-300 font-semibold text-xs transition-colors cursor-pointer"
+                  >
+                    Next →
+                  </a>
+                )}
+              </nav>
             )}
           </>
         )}

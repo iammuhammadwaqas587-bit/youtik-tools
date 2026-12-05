@@ -81,19 +81,27 @@ export const ToolLayout: React.FC<ToolLayoutProps> = ({
     <div className="space-y-10 max-w-4xl mx-auto px-4 py-4 sm:py-6">
       {/* Breadcrumb Navigation */}
       <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-slate-500 font-medium">
-        <button 
-          onClick={() => onNavigate('/')} 
+        <a
+          href="/"
+          onClick={(e) => {
+            e.preventDefault();
+            onNavigate('/');
+          }}
           className="hover:text-slate-900 hover:underline cursor-pointer transition-colors"
         >
           Home
-        </button>
+        </a>
         <ChevronRight className="h-3 w-3 text-slate-400" />
-        <button 
-          onClick={() => onNavigate('/tools')} 
+        <a
+          href="/tools"
+          onClick={(e) => {
+            e.preventDefault();
+            onNavigate('/tools');
+          }}
           className="hover:text-slate-900 hover:underline cursor-pointer transition-colors"
         >
           Tools
-        </button>
+        </a>
         <ChevronRight className="h-3 w-3 text-slate-400" />
         <span className="text-slate-900 font-semibold truncate">{title}</span>
       </nav>
@@ -237,20 +245,28 @@ export const ToolLayout: React.FC<ToolLayoutProps> = ({
               {relatedSubheading}
             </p>
           </div>
-          <button
-            onClick={() => onNavigate('/tools')}
+          <a
+            href="/tools"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('/tools');
+            }}
             className="text-xs font-bold text-red-600 hover:text-red-700 hover:underline flex items-center gap-1 cursor-pointer"
           >
             <span>All tools</span>
             <ArrowRight className="h-3.5 w-3.5" />
-          </button>
+          </a>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3.5">
           {visibleRelatedTools.map((tool) => (
-            <button
+            <a
               key={tool.path}
-              onClick={() => onNavigate(tool.path)}
+              href={tool.path}
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate(tool.path);
+              }}
               className="p-4 rounded-xl bg-white border border-slate-200 hover:border-slate-300 hover:shadow-sm text-left transition-all cursor-pointer group flex flex-col justify-between"
             >
               <div>
@@ -266,7 +282,7 @@ export const ToolLayout: React.FC<ToolLayoutProps> = ({
                 <span>Use Tool</span>
                 <ArrowRight className="h-3 w-3" />
               </div>
-            </button>
+            </a>
           ))}
         </div>
       </section>

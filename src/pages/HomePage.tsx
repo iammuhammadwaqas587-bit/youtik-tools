@@ -108,14 +108,17 @@ export const HomePage: React.FC<HomePageProps> = ({
                 Clear
               </button>
             ) : (
-              <button
-                type="button"
-                onClick={() => onNavigate('/tools')}
+              <a
+                href="/tools"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('/tools');
+                }}
                 className="mr-2 flex items-center gap-1.5 px-4 py-2.5 bg-slate-900 hover:bg-slate-800 text-white text-xs md:text-sm font-bold rounded-xl transition-all shrink-0 cursor-pointer"
               >
                 <span>All {TOTAL_TOOLS_COUNT} Tools</span>
                 <ArrowRight className="h-4 w-4" />
-              </button>
+              </a>
             )}
           </div>
 
@@ -124,10 +127,13 @@ export const HomePage: React.FC<HomePageProps> = ({
               {matchingTools.length > 0 ? (
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   {matchingTools.map((tool) => (
-                    <button
+                    <a
                       key={tool.id}
-                      type="button"
-                      onClick={() => onNavigate(tool.path)}
+                      href={tool.path}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        onNavigate(tool.path);
+                      }}
                       className="flex items-start gap-3 p-3 rounded-xl bg-slate-50 hover:bg-red-50/60 border border-slate-200 hover:border-red-200 text-left transition-all cursor-pointer"
                     >
                       <span className="text-lg shrink-0" aria-hidden="true">{tool.emoji}</span>
@@ -135,15 +141,22 @@ export const HomePage: React.FC<HomePageProps> = ({
                         <p className="text-xs font-bold text-slate-900 truncate">{tool.name}</p>
                         <p className="text-[11px] text-slate-600 line-clamp-1 mt-0.5">{tool.description}</p>
                       </div>
-                    </button>
+                    </a>
                   ))}
                 </div>
               ) : (
                 <p className="text-xs text-slate-500 text-center py-2">
                   No direct tool matches &quot;{heroSearch}&quot;. Try searching &quot;Zakat&quot;, &quot;Tax&quot;, &quot;Image&quot;, or{' '}
-                  <button type="button" onClick={() => onNavigate('/blog')} className="text-red-600 font-bold hover:underline cursor-pointer">
+                  <a
+                    href="/blog"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate('/blog');
+                    }}
+                    className="text-red-600 font-bold hover:underline cursor-pointer"
+                  >
                     search the Knowledge Hub
-                  </button>.
+                  </a>.
                 </p>
               )}
             </div>
@@ -152,54 +165,72 @@ export const HomePage: React.FC<HomePageProps> = ({
 
         {/* Quick Category Action Links */}
         <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5">
-          <button
-            type="button"
-            onClick={() => onNavigate('/zakat-calculator')}
+          <a
+            href="/zakat-calculator"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('/zakat-calculator');
+            }}
             className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-bold shadow-xs transition-colors cursor-pointer"
           >
             <Coins className="h-3.5 w-3.5" />
             <span>Zakat Calculator</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => onNavigate('/income-tax-calculator')}
+          </a>
+          <a
+            href="/income-tax-calculator"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('/income-tax-calculator');
+            }}
             className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold shadow-xs transition-colors cursor-pointer"
           >
             <Banknote className="h-3.5 w-3.5" />
             <span>Income Tax FY 25-26</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => onNavigate('/lesco-bill-check')}
+          </a>
+          <a
+            href="/lesco-bill-check"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('/lesco-bill-check');
+            }}
             className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 text-xs font-bold shadow-xs transition-colors cursor-pointer"
           >
             <Zap className="h-3.5 w-3.5 text-amber-600" />
             <span>LESCO Bill Check</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => onNavigate('/gpa-calculator')}
+          </a>
+          <a
+            href="/gpa-calculator"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('/gpa-calculator');
+            }}
             className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 text-xs font-bold shadow-xs transition-colors cursor-pointer"
           >
             <GraduationCap className="h-3.5 w-3.5 text-red-600" />
             <span>GPA &amp; CGPA</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => onNavigate('/image-converter')}
+          </a>
+          <a
+            href="/image-converter"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('/image-converter');
+            }}
             className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 text-xs font-bold shadow-xs transition-colors cursor-pointer"
           >
             <FileImage className="h-3.5 w-3.5 text-red-600" />
             <span>Image Converter</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => onNavigate('/blog')}
+          </a>
+          <a
+            href="/blog"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('/blog');
+            }}
             className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-xs font-bold transition-colors cursor-pointer"
           >
             <BookOpen className="h-3.5 w-3.5" />
             <span>Knowledge Hub ({BLOG_POSTS.length})</span>
-          </button>
+          </a>
         </div>
       </div>
 
@@ -214,21 +245,27 @@ export const HomePage: React.FC<HomePageProps> = ({
               Verified Islamic, Calendar &amp; Heritage Calculators
             </h2>
           </div>
-          <button
-            type="button"
-            onClick={() => onNavigate('/tools')}
+          <a
+            href="/tools"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('/tools');
+            }}
             className="text-xs font-bold text-slate-700 hover:text-red-600 flex items-center gap-1 cursor-pointer"
           >
             <span>Explore full directory</span>
             <ArrowRight className="h-3.5 w-3.5" />
-          </button>
+          </a>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          <button
-            type="button"
-            onClick={() => onNavigate('/zakat-calculator')}
-            className="p-5 rounded-2xl bg-white border border-slate-200 hover:border-emerald-300 hover:shadow-sm text-left transition-all cursor-pointer group space-y-2"
+          <a
+            href="/zakat-calculator"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('/zakat-calculator');
+            }}
+            className="block p-5 rounded-2xl bg-white border border-slate-200 hover:border-emerald-300 hover:shadow-sm text-left transition-all cursor-pointer group space-y-2"
           >
             <div className="flex items-center justify-between">
               <span className="text-xl" aria-hidden="true">💰</span>
@@ -238,12 +275,15 @@ export const HomePage: React.FC<HomePageProps> = ({
             <p className="text-xs text-slate-600 leading-relaxed">
               Compute annual 2.5% Zakat with Silver (52.5 tola) or Gold (7.5 tola) Nisab, purity-scaled 22K/21K/18K gold jewellery, and Fitrana.
             </p>
-          </button>
+          </a>
 
-          <button
-            type="button"
-            onClick={() => onNavigate('/wirasat-calculator')}
-            className="p-5 rounded-2xl bg-white border border-slate-200 hover:border-emerald-300 hover:shadow-sm text-left transition-all cursor-pointer group space-y-2"
+          <a
+            href="/wirasat-calculator"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('/wirasat-calculator');
+            }}
+            className="block p-5 rounded-2xl bg-white border border-slate-200 hover:border-emerald-300 hover:shadow-sm text-left transition-all cursor-pointer group space-y-2"
           >
             <div className="flex items-center justify-between">
               <Scale className="h-5 w-5 text-emerald-700" />
@@ -253,12 +293,15 @@ export const HomePage: React.FC<HomePageProps> = ({
             <p className="text-xs text-slate-600 leading-relaxed">
               Calculate exact Quranic shares, Awl, Radd, Umariyyatayn, and Hajb blocking rules with optional PKR estate distribution.
             </p>
-          </button>
+          </a>
 
-          <button
-            type="button"
-            onClick={() => onNavigate('/ramadan-timetable')}
-            className="p-5 rounded-2xl bg-white border border-slate-200 hover:border-emerald-300 hover:shadow-sm text-left transition-all cursor-pointer group space-y-2"
+          <a
+            href="/ramadan-timetable"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('/ramadan-timetable');
+            }}
+            className="block p-5 rounded-2xl bg-white border border-slate-200 hover:border-emerald-300 hover:shadow-sm text-left transition-all cursor-pointer group space-y-2"
           >
             <div className="flex items-center justify-between">
               <Moon className="h-5 w-5 text-emerald-700" />
@@ -268,12 +311,15 @@ export const HomePage: React.FC<HomePageProps> = ({
             <p className="text-xs text-slate-600 leading-relaxed">
               30-day Sehri and Iftar schedule for major Pakistani and international cities with fasting durations, .ics export, and A4 print view.
             </p>
-          </button>
+          </a>
 
-          <button
-            type="button"
-            onClick={() => onNavigate('/prayer-times')}
-            className="p-5 rounded-2xl bg-white border border-slate-200 hover:border-emerald-300 hover:shadow-sm text-left transition-all cursor-pointer group space-y-2"
+          <a
+            href="/prayer-times"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('/prayer-times');
+            }}
+            className="block p-5 rounded-2xl bg-white border border-slate-200 hover:border-emerald-300 hover:shadow-sm text-left transition-all cursor-pointer group space-y-2"
           >
             <div className="flex items-center justify-between">
               <Compass className="h-5 w-5 text-emerald-700" />
@@ -283,12 +329,15 @@ export const HomePage: React.FC<HomePageProps> = ({
             <p className="text-xs text-slate-600 leading-relaxed">
               Daily Fajr to Isha timings with Hanafi Asr setting, live next-prayer countdown, and bearing in degrees toward Makkah.
             </p>
-          </button>
+          </a>
 
-          <button
-            type="button"
-            onClick={() => onNavigate('/hijri-date-converter')}
-            className="p-5 rounded-2xl bg-white border border-slate-200 hover:border-emerald-300 hover:shadow-sm text-left transition-all cursor-pointer group space-y-2"
+          <a
+            href="/hijri-date-converter"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('/hijri-date-converter');
+            }}
+            className="block p-5 rounded-2xl bg-white border border-slate-200 hover:border-emerald-300 hover:shadow-sm text-left transition-all cursor-pointer group space-y-2"
           >
             <div className="flex items-center justify-between">
               <Calendar className="h-5 w-5 text-emerald-700" />
@@ -298,12 +347,15 @@ export const HomePage: React.FC<HomePageProps> = ({
             <p className="text-xs text-slate-600 leading-relaxed">
               Convert Islamic Hijri, Gregorian, and Punjabi Bikrami dates two ways with Pakistan Ruet-e-Hilal (-1) or Saudi (0) sighting offset.
             </p>
-          </button>
+          </a>
 
-          <button
-            type="button"
-            onClick={() => onNavigate('/islamic-baby-names')}
-            className="p-5 rounded-2xl bg-white border border-slate-200 hover:border-emerald-300 hover:shadow-sm text-left transition-all cursor-pointer group space-y-2"
+          <a
+            href="/islamic-baby-names"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('/islamic-baby-names');
+            }}
+            className="block p-5 rounded-2xl bg-white border border-slate-200 hover:border-emerald-300 hover:shadow-sm text-left transition-all cursor-pointer group space-y-2"
           >
             <div className="flex items-center justify-between">
               <Baby className="h-5 w-5 text-emerald-700" />
@@ -313,7 +365,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             <p className="text-xs text-slate-600 leading-relaxed">
               Browse authentic boy, girl, and unisex Muslim names with Urdu Nastaliq &amp; Arabic script, detailed meanings, and parent name combiner.
             </p>
-          </button>
+          </a>
         </div>
       </section>
 
@@ -329,90 +381,111 @@ export const HomePage: React.FC<HomePageProps> = ({
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          <button
-            type="button"
-            onClick={() => onNavigate('/gpa-calculator')}
-            className="p-5 rounded-2xl bg-white border border-slate-200 hover:border-red-300 hover:shadow-sm text-left transition-all cursor-pointer group space-y-2"
+          <a
+            href="/gpa-calculator"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('/gpa-calculator');
+            }}
+            className="block p-5 rounded-2xl bg-white border border-slate-200 hover:border-red-300 hover:shadow-sm text-left transition-all cursor-pointer group space-y-2"
           >
             <GraduationCap className="h-5 w-5 text-red-600" />
             <h3 className="text-sm font-bold text-slate-900 group-hover:text-red-600">GPA &amp; CGPA Calculator</h3>
             <p className="text-xs text-slate-600 leading-relaxed">
               Compute semester GPA, cumulative CGPA, HEC 4.0 or 5.0 scales, percentage marks conversion, and target CGPA planner.
             </p>
-          </button>
+          </a>
 
-          <button
-            type="button"
-            onClick={() => onNavigate('/land-area-converter')}
-            className="p-5 rounded-2xl bg-white border border-slate-200 hover:border-red-300 hover:shadow-sm text-left transition-all cursor-pointer group space-y-2"
+          <a
+            href="/land-area-converter"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('/land-area-converter');
+            }}
+            className="block p-5 rounded-2xl bg-white border border-slate-200 hover:border-red-300 hover:shadow-sm text-left transition-all cursor-pointer group space-y-2"
           >
             <Map className="h-5 w-5 text-emerald-700" />
             <h3 className="text-sm font-bold text-slate-900 group-hover:text-emerald-700">Marla, Kanal &amp; Land Converter</h3>
             <p className="text-xs text-slate-600 leading-relaxed">
               Convert Marla, Kanal, Acre, Sq Ft, and Bigha with 272.25 vs 225 sq ft housing society toggles and total plot cost estimation.
             </p>
-          </button>
+          </a>
 
-          <button
-            type="button"
-            onClick={() => onNavigate('/gold-calculator')}
-            className="p-5 rounded-2xl bg-white border border-slate-200 hover:border-amber-300 hover:shadow-sm text-left transition-all cursor-pointer group space-y-2"
+          <a
+            href="/gold-calculator"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('/gold-calculator');
+            }}
+            className="block p-5 rounded-2xl bg-white border border-slate-200 hover:border-amber-300 hover:shadow-sm text-left transition-all cursor-pointer group space-y-2"
           >
             <Coins className="h-5 w-5 text-amber-600" />
             <h3 className="text-sm font-bold text-slate-900 group-hover:text-amber-700">Gold Rate &amp; Tola Calculator</h3>
             <p className="text-xs text-slate-600 leading-relaxed">
               Convert Tola, Masha, Ratti, Grams, and Troy Ounce and estimate 24K, 22K, 21K, and 18K jewellery bills including wastage.
             </p>
-          </button>
+          </a>
 
-          <button
-            type="button"
-            onClick={() => onNavigate('/image-converter')}
-            className="p-5 rounded-2xl bg-white border border-slate-200 hover:border-red-300 hover:shadow-sm text-left transition-all cursor-pointer group space-y-2"
+          <a
+            href="/image-converter"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('/image-converter');
+            }}
+            className="block p-5 rounded-2xl bg-white border border-slate-200 hover:border-red-300 hover:shadow-sm text-left transition-all cursor-pointer group space-y-2"
           >
             <FileImage className="h-5 w-5 text-red-600" />
             <h3 className="text-sm font-bold text-slate-900 group-hover:text-red-600">Private Image Converter</h3>
             <p className="text-xs text-slate-600 leading-relaxed">
               Batch convert JPG, PNG, WebP, AVIF, SVG, and iPhone HEIC locally via HTML5 Canvas with zero server uploads.
             </p>
-          </button>
+          </a>
 
-          <button
-            type="button"
-            onClick={() => onNavigate('/qr-code-generator')}
-            className="p-5 rounded-2xl bg-white border border-slate-200 hover:border-red-300 hover:shadow-sm text-left transition-all cursor-pointer group space-y-2"
+          <a
+            href="/qr-code-generator"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('/qr-code-generator');
+            }}
+            className="block p-5 rounded-2xl bg-white border border-slate-200 hover:border-red-300 hover:shadow-sm text-left transition-all cursor-pointer group space-y-2"
           >
             <QrCode className="h-5 w-5 text-slate-900" />
             <h3 className="text-sm font-bold text-slate-900 group-hover:text-red-600">QR Code Generator &amp; Scanner</h3>
             <p className="text-xs text-slate-600 leading-relaxed">
               Design branded PNG/SVG QR codes for Wi-Fi, WhatsApp, URLs, and vCards, or scan QR codes directly in your browser.
             </p>
-          </button>
+          </a>
 
           {HIDE_SOCIAL_TOOLS_FOR_ADSENSE_REVIEW ? (
-            <button
-              type="button"
-              onClick={() => onNavigate('/video-compressor')}
-              className="p-5 rounded-2xl bg-white border border-slate-200 hover:border-red-300 hover:shadow-sm text-left transition-all cursor-pointer group space-y-2"
+            <a
+              href="/video-compressor"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('/video-compressor');
+              }}
+              className="block p-5 rounded-2xl bg-white border border-slate-200 hover:border-red-300 hover:shadow-sm text-left transition-all cursor-pointer group space-y-2"
             >
               <Film className="h-5 w-5 text-red-600" />
               <h3 className="text-sm font-bold text-slate-900 group-hover:text-red-600">Client-Side Video Compressor</h3>
               <p className="text-xs text-slate-600 leading-relaxed">
                 Shrink large MP4, MOV, and WebM video clips locally inside your browser for WhatsApp, Discord, and email.
               </p>
-            </button>
+            </a>
           ) : (
-            <button
-              type="button"
-              onClick={() => onNavigate('/youtube-player')}
-              className="p-5 rounded-2xl bg-white border border-slate-200 hover:border-red-300 hover:shadow-sm text-left transition-all cursor-pointer group space-y-2"
+            <a
+              href="/youtube-player"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('/youtube-player');
+              }}
+              className="block p-5 rounded-2xl bg-white border border-slate-200 hover:border-red-300 hover:shadow-sm text-left transition-all cursor-pointer group space-y-2"
             >
               <Tv className="h-5 w-5 text-red-600" />
               <h3 className="text-sm font-bold text-slate-900 group-hover:text-red-600">Distraction-Free Video Player</h3>
               <p className="text-xs text-slate-600 leading-relaxed">
                 Watch educational tutorials and lectures via YouTube&apos;s official privacy-enhanced embed without sidebar recommendations.
               </p>
-            </button>
+            </a>
           )}
         </div>
       </section>
@@ -435,22 +508,28 @@ export const HomePage: React.FC<HomePageProps> = ({
             </div>
 
             <div className="flex flex-wrap gap-2.5 shrink-0">
-              <button
-                type="button"
-                onClick={() => onNavigate('/youtube-tag-generator')}
+              <a
+                href="/youtube-tag-generator"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('/youtube-tag-generator');
+                }}
                 className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs transition-colors cursor-pointer"
               >
                 <Tag className="h-3.5 w-3.5" />
                 <span>SEO Tag Generator</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => onNavigate('/video-compressor')}
+              </a>
+              <a
+                href="/video-compressor"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('/video-compressor');
+                }}
                 className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-xs transition-colors cursor-pointer"
               >
                 <Film className="h-3.5 w-3.5" />
                 <span>Compress Video</span>
-              </button>
+              </a>
             </div>
           </div>
 
@@ -578,359 +657,464 @@ export const HomePage: React.FC<HomePageProps> = ({
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3.5">
-          <button
-            type="button"
-            onClick={() => onNavigate('/zakat-calculator')}
-            className="p-4 rounded-xl bg-white border border-slate-200 hover:border-emerald-300 hover:shadow-sm text-left transition-all cursor-pointer group"
+          <a
+            href="/zakat-calculator"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('/zakat-calculator');
+            }}
+            className="block p-4 rounded-xl bg-white border border-slate-200 hover:border-emerald-300 hover:shadow-sm text-left transition-all cursor-pointer group"
           >
             <span className="text-lg" aria-hidden="true">💰</span>
             <h3 className="text-xs font-bold text-slate-900 mt-2 group-hover:text-emerald-700">Zakat Calculator</h3>
             <p className="text-[11px] text-slate-500 mt-0.5">Silver &amp; Gold Nisab (PKR)</p>
-          </button>
+          </a>
 
-          <button
-            type="button"
-            onClick={() => onNavigate('/wirasat-calculator')}
-            className="p-4 rounded-xl bg-white border border-slate-200 hover:border-emerald-300 hover:shadow-sm text-left transition-all cursor-pointer group"
+          <a
+            href="/wirasat-calculator"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('/wirasat-calculator');
+            }}
+            className="block p-4 rounded-xl bg-white border border-slate-200 hover:border-emerald-300 hover:shadow-sm text-left transition-all cursor-pointer group"
           >
             <span className="text-lg" aria-hidden="true">⚖️</span>
             <h3 className="text-xs font-bold text-slate-900 mt-2 group-hover:text-emerald-700">Wirasat Calculator</h3>
             <p className="text-[11px] text-slate-500 mt-0.5">Hanafi Inheritance Shares</p>
-          </button>
+          </a>
 
-          <button
-            type="button"
-            onClick={() => onNavigate('/ramadan-timetable')}
-            className="p-4 rounded-xl bg-white border border-slate-200 hover:border-emerald-300 hover:shadow-sm text-left transition-all cursor-pointer group"
+          <a
+            href="/ramadan-timetable"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('/ramadan-timetable');
+            }}
+            className="block p-4 rounded-xl bg-white border border-slate-200 hover:border-emerald-300 hover:shadow-sm text-left transition-all cursor-pointer group"
           >
             <span className="text-lg" aria-hidden="true">🌙</span>
             <h3 className="text-xs font-bold text-slate-900 mt-2 group-hover:text-emerald-700">Ramadan Timetable</h3>
             <p className="text-[11px] text-slate-500 mt-0.5">Sehri &amp; Iftar Schedule</p>
-          </button>
+          </a>
 
-          <button
-            type="button"
-            onClick={() => onNavigate('/prayer-times')}
-            className="p-4 rounded-xl bg-white border border-slate-200 hover:border-emerald-300 hover:shadow-sm text-left transition-all cursor-pointer group"
+          <a
+            href="/prayer-times"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('/prayer-times');
+            }}
+            className="block p-4 rounded-xl bg-white border border-slate-200 hover:border-emerald-300 hover:shadow-sm text-left transition-all cursor-pointer group"
           >
             <span className="text-lg" aria-hidden="true">🕌</span>
             <h3 className="text-xs font-bold text-slate-900 mt-2 group-hover:text-emerald-700">Prayer Times &amp; Qibla</h3>
             <p className="text-[11px] text-slate-500 mt-0.5">Salah, countdown &amp; Qibla</p>
-          </button>
+          </a>
 
-          <button
-            type="button"
-            onClick={() => onNavigate('/hijri-date-converter')}
-            className="p-4 rounded-xl bg-white border border-slate-200 hover:border-emerald-300 hover:shadow-sm text-left transition-all cursor-pointer group"
+          <a
+            href="/hijri-date-converter"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('/hijri-date-converter');
+            }}
+            className="block p-4 rounded-xl bg-white border border-slate-200 hover:border-emerald-300 hover:shadow-sm text-left transition-all cursor-pointer group"
           >
             <span className="text-lg" aria-hidden="true">🗓️</span>
             <h3 className="text-xs font-bold text-slate-900 mt-2 group-hover:text-emerald-700">Hijri Date Converter</h3>
             <p className="text-[11px] text-slate-500 mt-0.5">Hijri, Gregorian &amp; Desi</p>
-          </button>
+          </a>
 
-          <button
-            type="button"
-            onClick={() => onNavigate('/islamic-baby-names')}
-            className="p-4 rounded-xl bg-white border border-slate-200 hover:border-emerald-300 hover:shadow-sm text-left transition-all cursor-pointer group"
+          <a
+            href="/islamic-baby-names"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('/islamic-baby-names');
+            }}
+            className="block p-4 rounded-xl bg-white border border-slate-200 hover:border-emerald-300 hover:shadow-sm text-left transition-all cursor-pointer group"
           >
             <span className="text-lg" aria-hidden="true">👶</span>
             <h3 className="text-xs font-bold text-slate-900 mt-2 group-hover:text-emerald-700">Islamic Baby Names</h3>
             <p className="text-[11px] text-slate-500 mt-0.5">500+ Urdu &amp; Arabic Names</p>
-          </button>
+          </a>
 
-          <button
-            type="button"
-            onClick={() => onNavigate('/gpa-calculator')}
-            className="p-4 rounded-xl bg-white border border-slate-200 hover:border-red-300 hover:shadow-sm text-left transition-all cursor-pointer group"
+          <a
+            href="/gpa-calculator"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('/gpa-calculator');
+            }}
+            className="block p-4 rounded-xl bg-white border border-slate-200 hover:border-red-300 hover:shadow-sm text-left transition-all cursor-pointer group"
           >
             <span className="text-lg" aria-hidden="true">🎓</span>
             <h3 className="text-xs font-bold text-slate-900 mt-2 group-hover:text-red-600">GPA &amp; CGPA Calculator</h3>
             <p className="text-[11px] text-slate-500 mt-0.5">4.0, 5.0 &amp; Marks Scale</p>
-          </button>
+          </a>
 
-          <button
-            type="button"
-            onClick={() => onNavigate('/land-area-converter')}
-            className="p-4 rounded-xl bg-white border border-slate-200 hover:border-emerald-300 hover:shadow-sm text-left transition-all cursor-pointer group"
+          <a
+            href="/land-area-converter"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('/land-area-converter');
+            }}
+            className="block p-4 rounded-xl bg-white border border-slate-200 hover:border-emerald-300 hover:shadow-sm text-left transition-all cursor-pointer group"
           >
             <span className="text-lg" aria-hidden="true">🗺️</span>
             <h3 className="text-xs font-bold text-slate-900 mt-2 group-hover:text-emerald-700">Land Area Converter</h3>
             <p className="text-[11px] text-slate-500 mt-0.5">Marla, Kanal, Acre &amp; PKR</p>
-          </button>
+          </a>
 
-          <button
-            type="button"
-            onClick={() => onNavigate('/gold-calculator')}
-            className="p-4 rounded-xl bg-white border border-slate-200 hover:border-amber-300 hover:shadow-sm text-left transition-all cursor-pointer group"
+          <a
+            href="/gold-calculator"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('/gold-calculator');
+            }}
+            className="block p-4 rounded-xl bg-white border border-slate-200 hover:border-amber-300 hover:shadow-sm text-left transition-all cursor-pointer group"
           >
             <span className="text-lg" aria-hidden="true">🪙</span>
             <h3 className="text-xs font-bold text-slate-900 mt-2 group-hover:text-amber-700">Gold Rate Calculator</h3>
             <p className="text-[11px] text-slate-500 mt-0.5">Tola, Gram &amp; Jewellery</p>
-          </button>
+          </a>
 
-          <button
-            type="button"
-            onClick={() => onNavigate('/lesco-bill-check')}
-            className="p-4 rounded-xl bg-white border border-slate-200 hover:border-amber-300 hover:shadow-sm text-left transition-all cursor-pointer group"
+          <a
+            href="/lesco-bill-check"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('/lesco-bill-check');
+            }}
+            className="block p-4 rounded-xl bg-white border border-slate-200 hover:border-amber-300 hover:shadow-sm text-left transition-all cursor-pointer group"
           >
             <span className="text-lg" aria-hidden="true">⚡</span>
             <h3 className="text-xs font-bold text-slate-900 mt-2 group-hover:text-amber-700">LESCO Bill Check</h3>
             <p className="text-[11px] text-slate-500 mt-0.5">Check &amp; download your bill</p>
-          </button>
+          </a>
 
-          <button
-            type="button"
-            onClick={() => onNavigate('/income-tax-calculator')}
-            className="p-4 rounded-xl bg-white border border-slate-200 hover:border-emerald-300 hover:shadow-sm text-left transition-all cursor-pointer group"
+          <a
+            href="/income-tax-calculator"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('/income-tax-calculator');
+            }}
+            className="block p-4 rounded-xl bg-white border border-slate-200 hover:border-emerald-300 hover:shadow-sm text-left transition-all cursor-pointer group"
           >
             <span className="text-lg" aria-hidden="true">💵</span>
             <h3 className="text-xs font-bold text-slate-900 mt-2 group-hover:text-emerald-700">Income Tax Calculator</h3>
             <p className="text-[11px] text-slate-500 mt-0.5">Pakistan FY 2025-26 salaried tax</p>
-          </button>
+          </a>
 
-          <button
-            type="button"
-            onClick={() => onNavigate('/electricity-bill-calculator')}
-            className="p-4 rounded-xl bg-white border border-slate-200 hover:border-amber-300 hover:shadow-sm text-left transition-all cursor-pointer group"
+          <a
+            href="/electricity-bill-calculator"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('/electricity-bill-calculator');
+            }}
+            className="block p-4 rounded-xl bg-white border border-slate-200 hover:border-amber-300 hover:shadow-sm text-left transition-all cursor-pointer group"
           >
             <span className="text-lg" aria-hidden="true">🧾</span>
             <h3 className="text-xs font-bold text-slate-900 mt-2 group-hover:text-amber-700">Electricity Bill Calc</h3>
             <p className="text-[11px] text-slate-500 mt-0.5">Units, appliances &amp; slabs</p>
-          </button>
+          </a>
 
-          <button
-            type="button"
-            onClick={() => onNavigate('/currency-converter')}
-            className="p-4 rounded-xl bg-white border border-slate-200 hover:border-indigo-300 hover:shadow-sm text-left transition-all cursor-pointer group"
+          <a
+            href="/currency-converter"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('/currency-converter');
+            }}
+            className="block p-4 rounded-xl bg-white border border-slate-200 hover:border-indigo-300 hover:shadow-sm text-left transition-all cursor-pointer group"
           >
             <span className="text-lg" aria-hidden="true">💱</span>
             <h3 className="text-xs font-bold text-slate-900 mt-2 group-hover:text-indigo-700">Currency Converter</h3>
             <p className="text-[11px] text-slate-500 mt-0.5">PKR to USD, SAR, AED &amp; more</p>
-          </button>
+          </a>
 
-          <button
-            type="button"
-            onClick={() => onNavigate('/cnic-decoder')}
-            className="p-4 rounded-xl bg-white border border-slate-200 hover:border-emerald-300 hover:shadow-sm text-left transition-all cursor-pointer group"
+          <a
+            href="/cnic-decoder"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('/cnic-decoder');
+            }}
+            className="block p-4 rounded-xl bg-white border border-slate-200 hover:border-emerald-300 hover:shadow-sm text-left transition-all cursor-pointer group"
           >
             <span className="text-lg" aria-hidden="true">🪪</span>
             <h3 className="text-xs font-bold text-slate-900 mt-2 group-hover:text-emerald-700">CNIC Number Decoder</h3>
             <p className="text-[11px] text-slate-500 mt-0.5">Check format, prefix &amp; gender</p>
-          </button>
+          </a>
 
-          <button
-            type="button"
-            onClick={() => onNavigate('/fancy-text-generator')}
-            className="p-4 rounded-xl bg-white border border-slate-200 hover:border-purple-300 hover:shadow-sm text-left transition-all cursor-pointer group"
+          <a
+            href="/fancy-text-generator"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('/fancy-text-generator');
+            }}
+            className="block p-4 rounded-xl bg-white border border-slate-200 hover:border-purple-300 hover:shadow-sm text-left transition-all cursor-pointer group"
           >
             <span className="text-lg" aria-hidden="true">✨</span>
             <h3 className="text-xs font-bold text-slate-900 mt-2 group-hover:text-purple-700">Fancy Text Generator</h3>
             <p className="text-[11px] text-slate-500 mt-0.5">40+ Unicode fonts &amp; symbols</p>
-          </button>
+          </a>
 
-          <button
-            type="button"
-            onClick={() => onNavigate('/passport-photo-maker')}
-            className="p-4 rounded-xl bg-white border border-slate-200 hover:border-indigo-300 hover:shadow-sm text-left transition-all cursor-pointer group"
+          <a
+            href="/passport-photo-maker"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('/passport-photo-maker');
+            }}
+            className="block p-4 rounded-xl bg-white border border-slate-200 hover:border-indigo-300 hover:shadow-sm text-left transition-all cursor-pointer group"
           >
             <span className="text-lg" aria-hidden="true">📷</span>
             <h3 className="text-xs font-bold text-slate-900 mt-2 group-hover:text-indigo-700">Passport Photo Maker</h3>
             <p className="text-[11px] text-slate-500 mt-0.5">Crop, background &amp; 300 DPI</p>
-          </button>
+          </a>
 
-          <button
-            type="button"
-            onClick={() => onNavigate('/audio-converter')}
-            className="p-4 rounded-xl bg-white border border-slate-200 hover:border-indigo-300 hover:shadow-sm text-left transition-all cursor-pointer group"
+          <a
+            href="/audio-converter"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('/audio-converter');
+            }}
+            className="block p-4 rounded-xl bg-white border border-slate-200 hover:border-indigo-300 hover:shadow-sm text-left transition-all cursor-pointer group"
           >
             <span className="text-lg" aria-hidden="true">🎵</span>
             <h3 className="text-xs font-bold text-slate-900 mt-2 group-hover:text-indigo-700">Audio Converter</h3>
             <p className="text-[11px] text-slate-500 mt-0.5">MP3, WAV, OGG &amp; batch ZIP</p>
-          </button>
+          </a>
 
-          <button
-            type="button"
-            onClick={() => onNavigate('/mp3-cutter')}
-            className="p-4 rounded-xl bg-white border border-slate-200 hover:border-indigo-300 hover:shadow-sm text-left transition-all cursor-pointer group"
+          <a
+            href="/mp3-cutter"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('/mp3-cutter');
+            }}
+            className="block p-4 rounded-xl bg-white border border-slate-200 hover:border-indigo-300 hover:shadow-sm text-left transition-all cursor-pointer group"
           >
             <span className="text-lg" aria-hidden="true">🎵</span>
             <h3 className="text-xs font-bold text-slate-900 mt-2 group-hover:text-indigo-700">MP3 Cutter &amp; Ringtone</h3>
             <p className="text-[11px] text-slate-500 mt-0.5">Waveform trim &amp; 30s clips</p>
-          </button>
+          </a>
 
-          <button
-            type="button"
-            onClick={() => onNavigate('/image-to-text')}
-            className="p-4 rounded-xl bg-white border border-slate-200 hover:border-indigo-300 hover:shadow-sm text-left transition-all cursor-pointer group"
+          <a
+            href="/image-to-text"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('/image-to-text');
+            }}
+            className="block p-4 rounded-xl bg-white border border-slate-200 hover:border-indigo-300 hover:shadow-sm text-left transition-all cursor-pointer group"
           >
             <span className="text-lg" aria-hidden="true">📝</span>
             <h3 className="text-xs font-bold text-slate-900 mt-2 group-hover:text-indigo-700">Image to Text (OCR)</h3>
             <p className="text-[11px] text-slate-500 mt-0.5">Extract text from photos &amp; PDF</p>
-          </button>
+          </a>
 
-          <button
-            type="button"
-            onClick={() => onNavigate('/youtube-earnings-calculator')}
-            className="p-4 rounded-xl bg-white border border-slate-200 hover:border-indigo-300 hover:shadow-sm text-left transition-all cursor-pointer group"
+          <a
+            href="/youtube-earnings-calculator"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('/youtube-earnings-calculator');
+            }}
+            className="block p-4 rounded-xl bg-white border border-slate-200 hover:border-indigo-300 hover:shadow-sm text-left transition-all cursor-pointer group"
           >
             <span className="text-lg" aria-hidden="true">📈</span>
             <h3 className="text-xs font-bold text-slate-900 mt-2 group-hover:text-indigo-700">YouTube Earnings Calc</h3>
             <p className="text-[11px] text-slate-500 mt-0.5">Estimate views in USD &amp; PKR</p>
-          </button>
+          </a>
 
-          <button
-            type="button"
-            onClick={() => onNavigate('/age-calculator')}
-            className="p-4 rounded-xl bg-white border border-slate-200 hover:border-red-300 hover:shadow-sm text-left transition-all cursor-pointer group"
+          <a
+            href="/age-calculator"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('/age-calculator');
+            }}
+            className="block p-4 rounded-xl bg-white border border-slate-200 hover:border-red-300 hover:shadow-sm text-left transition-all cursor-pointer group"
           >
             <span className="text-lg" aria-hidden="true">🎂</span>
             <h3 className="text-xs font-bold text-slate-900 mt-2 group-hover:text-red-600">Age Calculator</h3>
             <p className="text-[11px] text-slate-500 mt-0.5">Exact, Hijri &amp; Bikrami</p>
-          </button>
+          </a>
 
-          <button
-            type="button"
-            onClick={() => onNavigate('/qr-code-generator')}
-            className="p-4 rounded-xl bg-white border border-slate-200 hover:border-red-300 hover:shadow-sm text-left transition-all cursor-pointer group"
+          <a
+            href="/qr-code-generator"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('/qr-code-generator');
+            }}
+            className="block p-4 rounded-xl bg-white border border-slate-200 hover:border-red-300 hover:shadow-sm text-left transition-all cursor-pointer group"
           >
             <span className="text-lg" aria-hidden="true">📱</span>
             <h3 className="text-xs font-bold text-slate-900 mt-2 group-hover:text-red-600">QR Code Generator</h3>
             <p className="text-[11px] text-slate-500 mt-0.5">PNG, SVG, Logo &amp; Scanner</p>
-          </button>
+          </a>
 
-          <button
-            type="button"
-            onClick={() => onNavigate('/image-converter')}
-            className="p-4 rounded-xl bg-white border border-slate-200 hover:border-red-300 hover:shadow-sm text-left transition-all cursor-pointer group"
+          <a
+            href="/image-converter"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('/image-converter');
+            }}
+            className="block p-4 rounded-xl bg-white border border-slate-200 hover:border-red-300 hover:shadow-sm text-left transition-all cursor-pointer group"
           >
             <span className="text-lg" aria-hidden="true">🖼️</span>
             <h3 className="text-xs font-bold text-slate-900 mt-2 group-hover:text-red-600">Image Converter</h3>
             <p className="text-[11px] text-slate-500 mt-0.5">HEIC, WebP, PNG &amp; JPG</p>
-          </button>
+          </a>
 
-          <button
-            type="button"
-            onClick={() => onNavigate('/video-converter')}
-            className="p-4 rounded-xl bg-white border border-slate-200 hover:border-red-300 hover:shadow-sm text-left transition-all cursor-pointer group"
+          <a
+            href="/video-converter"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('/video-converter');
+            }}
+            className="block p-4 rounded-xl bg-white border border-slate-200 hover:border-red-300 hover:shadow-sm text-left transition-all cursor-pointer group"
           >
             <span className="text-lg" aria-hidden="true">🔄</span>
             <h3 className="text-xs font-bold text-slate-900 mt-2 group-hover:text-red-600">Video Converter</h3>
             <p className="text-[11px] text-slate-500 mt-0.5">MP4, WebM, MOV, MKV</p>
-          </button>
+          </a>
 
-          <button
-            type="button"
-            onClick={() => onNavigate('/video-compressor')}
-            className="p-4 rounded-xl bg-white border border-slate-200 hover:border-red-300 hover:shadow-sm text-left transition-all cursor-pointer group"
+          <a
+            href="/video-compressor"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('/video-compressor');
+            }}
+            className="block p-4 rounded-xl bg-white border border-slate-200 hover:border-red-300 hover:shadow-sm text-left transition-all cursor-pointer group"
           >
             <span className="text-lg" aria-hidden="true">🗜️</span>
             <h3 className="text-xs font-bold text-slate-900 mt-2 group-hover:text-red-600">Video Compressor</h3>
             <p className="text-[11px] text-slate-500 mt-0.5">Reduce file size locally</p>
-          </button>
+          </a>
 
-          <button
-            type="button"
-            onClick={() => onNavigate('/video-trimmer')}
-            className="p-4 rounded-xl bg-white border border-slate-200 hover:border-red-300 hover:shadow-sm text-left transition-all cursor-pointer group"
+          <a
+            href="/video-trimmer"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('/video-trimmer');
+            }}
+            className="block p-4 rounded-xl bg-white border border-slate-200 hover:border-red-300 hover:shadow-sm text-left transition-all cursor-pointer group"
           >
             <span className="text-lg" aria-hidden="true">✂️</span>
             <h3 className="text-xs font-bold text-slate-900 mt-2 group-hover:text-red-600">Video Trimmer</h3>
             <p className="text-[11px] text-slate-500 mt-0.5">Cut &amp; trim clips</p>
-          </button>
+          </a>
 
-          <button
-            type="button"
-            onClick={() => onNavigate('/video-to-gif')}
-            className="p-4 rounded-xl bg-white border border-slate-200 hover:border-red-300 hover:shadow-sm text-left transition-all cursor-pointer group"
+          <a
+            href="/video-to-gif"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('/video-to-gif');
+            }}
+            className="block p-4 rounded-xl bg-white border border-slate-200 hover:border-red-300 hover:shadow-sm text-left transition-all cursor-pointer group"
           >
             <span className="text-lg" aria-hidden="true">🎞️</span>
             <h3 className="text-xs font-bold text-slate-900 mt-2 group-hover:text-red-600">Video to GIF</h3>
             <p className="text-[11px] text-slate-500 mt-0.5">Animated GIF maker</p>
-          </button>
+          </a>
 
           {!HIDE_SOCIAL_TOOLS_FOR_ADSENSE_REVIEW && (
             <>
-              <button
-                type="button"
-                onClick={() => onNavigate('/youtube-thumbnail-downloader')}
-                className="p-4 rounded-xl bg-white border border-slate-200 hover:border-red-300 hover:shadow-sm text-left transition-all cursor-pointer group"
+              <a
+                href="/youtube-thumbnail-downloader"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('/youtube-thumbnail-downloader');
+                }}
+                className="block p-4 rounded-xl bg-white border border-slate-200 hover:border-red-300 hover:shadow-sm text-left transition-all cursor-pointer group"
               >
                 <span className="text-lg" aria-hidden="true">📸</span>
                 <h3 className="text-xs font-bold text-slate-900 mt-2 group-hover:text-red-600">YouTube Thumbnails</h3>
                 <p className="text-[11px] text-slate-500 mt-0.5">Maxres 1280×720 HD JPG</p>
-              </button>
+              </a>
 
-              <button
-                type="button"
-                onClick={() => onNavigate('/youtube-tag-generator')}
-                className="p-4 rounded-xl bg-white border border-slate-200 hover:border-red-300 hover:shadow-sm text-left transition-all cursor-pointer group"
+              <a
+                href="/youtube-tag-generator"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('/youtube-tag-generator');
+                }}
+                className="block p-4 rounded-xl bg-white border border-slate-200 hover:border-red-300 hover:shadow-sm text-left transition-all cursor-pointer group"
               >
                 <span className="text-lg" aria-hidden="true">🏷️</span>
                 <h3 className="text-xs font-bold text-slate-900 mt-2 group-hover:text-red-600">YouTube Tag Generator</h3>
                 <p className="text-[11px] text-slate-500 mt-0.5">SEO Tags, Hashtags &amp; Titles</p>
-              </button>
+              </a>
 
-              <button
-                type="button"
-                onClick={() => onNavigate('/video-captions-downloader')}
-                className="p-4 rounded-xl bg-white border border-slate-200 hover:border-emerald-300 hover:shadow-sm text-left transition-all cursor-pointer group"
+              <a
+                href="/video-captions-downloader"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('/video-captions-downloader');
+                }}
+                className="block p-4 rounded-xl bg-white border border-slate-200 hover:border-emerald-300 hover:shadow-sm text-left transition-all cursor-pointer group"
               >
                 <span className="text-lg" aria-hidden="true">🌐</span>
                 <h3 className="text-xs font-bold text-slate-900 mt-2 group-hover:text-emerald-600">Captions &amp; Subtitles</h3>
                 <p className="text-[11px] text-slate-500 mt-0.5">SRT, VTT, TXT export</p>
-              </button>
+              </a>
 
-              <button
-                type="button"
-                onClick={() => onNavigate('/video-script-transcript-downloader')}
-                className="p-4 rounded-xl bg-white border border-slate-200 hover:border-violet-300 hover:shadow-sm text-left transition-all cursor-pointer group"
+              <a
+                href="/video-script-transcript-downloader"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('/video-script-transcript-downloader');
+                }}
+                className="block p-4 rounded-xl bg-white border border-slate-200 hover:border-violet-300 hover:shadow-sm text-left transition-all cursor-pointer group"
               >
                 <span className="text-lg" aria-hidden="true">📝</span>
                 <h3 className="text-xs font-bold text-slate-900 mt-2 group-hover:text-violet-600">Script &amp; Transcript</h3>
                 <p className="text-[11px] text-slate-500 mt-0.5">Spoken video text</p>
-              </button>
+              </a>
 
-              <button
-                type="button"
-                onClick={() => onNavigate('/youtube-video-downloader')}
-                className="p-4 rounded-xl bg-white border border-slate-200 hover:border-red-300 hover:shadow-sm text-left transition-all cursor-pointer group"
+              <a
+                href="/youtube-video-downloader"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('/youtube-video-downloader');
+                }}
+                className="block p-4 rounded-xl bg-white border border-slate-200 hover:border-red-300 hover:shadow-sm text-left transition-all cursor-pointer group"
               >
                 <span className="text-lg" aria-hidden="true">🎬</span>
                 <h3 className="text-xs font-bold text-slate-900 mt-2 group-hover:text-red-600">YouTube Archive Tool</h3>
                 <p className="text-[11px] text-slate-500 mt-0.5">Authorized HD MP4 &amp; MP3</p>
-              </button>
+              </a>
 
-              <button
-                type="button"
-                onClick={() => onNavigate('/tiktok-video-downloader')}
-                className="p-4 rounded-xl bg-white border border-slate-200 hover:border-cyan-300 hover:shadow-sm text-left transition-all cursor-pointer group"
+              <a
+                href="/tiktok-video-downloader"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigate('/tiktok-video-downloader');
+                }}
+                className="block p-4 rounded-xl bg-white border border-slate-200 hover:border-cyan-300 hover:shadow-sm text-left transition-all cursor-pointer group"
               >
                 <span className="text-lg" aria-hidden="true">✨</span>
                 <h3 className="text-xs font-bold text-slate-900 mt-2 group-hover:text-cyan-700">TikTok Creator Saver</h3>
                 <p className="text-[11px] text-slate-500 mt-0.5">Authorized HD MP4 Backup</p>
-              </button>
+              </a>
             </>
           )}
 
-          <button
-            type="button"
-            onClick={() => onNavigate('/blog')}
-            className="p-4 rounded-xl bg-white border border-slate-200 hover:border-slate-400 hover:shadow-sm text-left transition-all cursor-pointer group"
+          <a
+            href="/blog"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('/blog');
+            }}
+            className="block p-4 rounded-xl bg-white border border-slate-200 hover:border-slate-400 hover:shadow-sm text-left transition-all cursor-pointer group"
           >
             <span className="text-lg" aria-hidden="true">📚</span>
             <h3 className="text-xs font-bold text-slate-900 mt-2 group-hover:text-slate-900">Knowledge Hub</h3>
             <p className="text-[11px] text-slate-500 mt-0.5">{BLOG_POSTS.length} Original Guides</p>
-          </button>
+          </a>
 
-          <button
-            type="button"
-            onClick={() => onNavigate('/tools')}
-            className="p-4 rounded-xl bg-red-50/70 border border-red-200 hover:border-red-300 hover:shadow-sm text-left transition-all cursor-pointer group"
+          <a
+            href="/tools"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('/tools');
+            }}
+            className="block p-4 rounded-xl bg-red-50/70 border border-red-200 hover:border-red-300 hover:shadow-sm text-left transition-all cursor-pointer group"
           >
             <span className="text-lg" aria-hidden="true">🛠️</span>
             <h3 className="text-xs font-bold text-slate-900 mt-2 group-hover:text-red-600">All {TOTAL_TOOLS_COUNT} Tools</h3>
             <p className="text-[11px] text-slate-500 mt-0.5">Complete Directory</p>
-          </button>
+          </a>
         </div>
       </section>
 
@@ -956,22 +1140,29 @@ export const HomePage: React.FC<HomePageProps> = ({
             </p>
           </div>
 
-          <button
-            type="button"
-            onClick={() => onNavigate('/blog')}
+          <a
+            href="/blog"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('/blog');
+            }}
             className="flex items-center gap-1 text-xs font-bold text-red-600 hover:text-red-700 hover:underline cursor-pointer"
           >
             <span>View all {BLOG_POSTS.length} articles</span>
             <ArrowRight className="h-3.5 w-3.5" />
-          </button>
+          </a>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {BLOG_POSTS.slice(0, 3).map((post) => (
-            <article
+            <a
               key={post.slug}
-              onClick={() => onNavigate(`/blog/${post.slug}`)}
-              className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-xs hover:shadow-md transition-all cursor-pointer group flex flex-col justify-between"
+              href={`/blog/${post.slug}`}
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate(`/blog/${post.slug}`);
+              }}
+              className="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-xs hover:shadow-md transition-all cursor-pointer group flex flex-col justify-between text-left"
             >
               <div>
                 <div className="aspect-video w-full overflow-hidden bg-slate-100">
@@ -1004,7 +1195,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 <span>Read guide</span>
                 <ArrowRight className="h-3.5 w-3.5" />
               </div>
-            </article>
+            </a>
           ))}
         </div>
       </section>

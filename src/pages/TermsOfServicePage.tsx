@@ -10,9 +10,9 @@ export const TermsOfServicePage: React.FC<TermsOfServicePageProps> = ({ onNaviga
     <div className="space-y-8 max-w-4xl mx-auto px-4 py-6 sm:py-8 text-slate-700 text-xs sm:text-sm leading-relaxed">
       {/* Breadcrumb */}
       <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-slate-500 font-medium">
-        <button onClick={() => onNavigate('/')} className="hover:text-slate-900 hover:underline cursor-pointer">
+        <a href="/" onClick={(e) => { e.preventDefault(); onNavigate('/'); }} className="hover:text-slate-900 hover:underline cursor-pointer">
           Home
-        </button>
+        </a>
         <ChevronRight className="h-3 w-3 text-slate-400" />
         <span className="text-slate-900 font-semibold">Terms of Service</span>
       </nav>
@@ -34,9 +34,9 @@ export const TermsOfServicePage: React.FC<TermsOfServicePageProps> = ({ onNaviga
         <h2 className="text-base font-bold text-slate-900">1. Acceptance of Terms</h2>
         <p>
           By accessing or using YouTikTools (&quot;the Service&quot;, located at youtiktools.com), you agree to comply with these Terms of Service and our{' '}
-          <button type="button" onClick={() => onNavigate('/privacy-policy')} className="text-red-600 font-semibold hover:underline cursor-pointer">
+          <a href="/privacy-policy" onClick={(e) => { e.preventDefault(); onNavigate('/privacy-policy'); }} className="text-red-600 font-semibold hover:underline cursor-pointer">
             Privacy Policy
-          </button>. If you do not agree with these terms, please discontinue use of the website.
+          </a>. If you do not agree with these terms, please discontinue use of the website.
         </p>
       </section>
 

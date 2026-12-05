@@ -4,6 +4,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import dns from 'dns';
 import { renderPageHtml, generateSitemapXml, generateRobotsTxt } from './src/seo/ssrRenderer';
+import { generateLlmTxt, generateLlmsFullTxt } from './src/seo/llmTxt';
 import { isToolHiddenFromCrawlers } from './src/config/crawlerVisibility';
 import { registerMediaRoutes } from './serverMediaHandlers.mjs';
 import { registerOcrRoutes } from './serverOcrHandler';
@@ -131,6 +132,22 @@ app.get(['/sitemap.xml', '/sitemap_index.xml'], (req, res) => {
   res.setHeader('Content-Type', 'application/xml; charset=utf-8');
   res.setHeader('Cache-Control', 'public, max-age=3600');
   res.send(generateSitemapXml(baseUrl));
+});
+
+// Dynamic /llm.txt and /llms.txt Markdown directory endpoints
+app.get(['/llm.txt', '/llms.txt'], (req, res) => {
+  const baseUrl = getCanonicalBaseUrl(req);
+  res.setHeader('Content-Type', 'text/markdown; charset=utf-8');
+  res.setHeader('Cache-Control', 'public, max-age=3600');
+  res.send(generateLlmTxt(baseUrl));
+});
+
+// Dynamic /llms-full.txt expanded Markdown reference endpoint
+app.get('/llms-full.txt', (req, res) => {
+  const baseUrl = getCanonicalBaseUrl(req);
+  res.setHeader('Content-Type', 'text/markdown; charset=utf-8');
+  res.setHeader('Cache-Control', 'public, max-age=3600');
+  res.send(generateLlmsFullTxt(baseUrl));
 });
 
 // Alias /sitemap to /sitemap.xml

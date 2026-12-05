@@ -873,6 +873,10 @@ export function renderPageHtml(pathname: string, canonicalDomain: string): {
             <li><a href="/tools" class="font-semibold text-slate-900 hover:text-red-600 hover:underline">All ${TOTAL_TOOLS_COUNT} Tools Directory →</a></li>
             <li><a href="/video-converter" class="hover:text-red-600 hover:underline">Video Converter (MP4/WebM)</a></li>
             <li><a href="/image-converter" class="hover:text-red-600 hover:underline">Image Format Converter</a></li>
+            <li><a href="/png-to-jpg" class="hover:text-red-600 hover:underline">PNG to JPG Converter</a></li>
+            <li><a href="/webp-to-png" class="hover:text-red-600 hover:underline">WebP to PNG Converter</a></li>
+            <li><a href="/heic-to-jpg" class="hover:text-red-600 hover:underline">HEIC to JPG Converter</a></li>
+            <li><a href="/jpg-to-webp" class="hover:text-red-600 hover:underline">JPG to WebP Converter</a></li>
             <li><a href="/passport-photo-maker" class="hover:text-red-600 hover:underline">Passport / CNIC Photo Maker</a></li>
             <li><a href="/audio-converter" class="hover:text-red-600 hover:underline">Audio Converter (MP3/WAV)</a></li>
             <li><a href="/mp3-cutter" class="hover:text-red-600 hover:underline">MP3 Cutter &amp; Ringtone Maker</a></li>
@@ -883,6 +887,8 @@ export function renderPageHtml(pathname: string, canonicalDomain: string): {
             <li><a href="/video-trimmer" class="hover:text-red-600 hover:underline">Video Trimmer &amp; Cutter</a></li>
             <li><a href="/video-merger" class="hover:text-red-600 hover:underline">Video Merger &amp; Combiner</a></li>
             <li><a href="/video-to-gif" class="hover:text-red-600 hover:underline">Video to GIF Maker</a></li>
+            <li><a href="/video-thumbnail" class="hover:text-red-600 hover:underline">Video Thumbnail Extractor</a></li>
+            <li><a href="/video-frame-extractor" class="hover:text-red-600 hover:underline">Video Frame Extractor</a></li>
             <li><a href="/video-metadata" class="hover:text-red-600 hover:underline">Video Metadata Inspector</a></li>
           </ul>
         </div>
@@ -905,6 +911,11 @@ export function renderPageHtml(pathname: string, canonicalDomain: string): {
             <li><a href="/cnic-decoder" class="hover:text-emerald-700 hover:underline">CNIC Number Decoder</a></li>
             <li><a href="/youtube-earnings-calculator" class="hover:text-red-600 hover:underline">YouTube Earnings Calculator</a></li>
             <li><a href="/age-calculator" class="hover:text-red-600 hover:underline">Age Calculator (Hijri &amp; Desi)</a></li>
+            <li><a href="/video-size-calculator" class="hover:text-red-600 hover:underline">Video File Size Calculator</a></li>
+            <li><a href="/video-resolution-checker" class="hover:text-red-600 hover:underline">Video Resolution Checker</a></li>
+            <li><a href="/aspect-ratio-calculator" class="hover:text-red-600 hover:underline">Aspect Ratio Calculator</a></li>
+            <li><a href="/bitrate-calculator" class="hover:text-red-600 hover:underline">Bitrate Calculator</a></li>
+            <li><a href="/fps-calculator" class="hover:text-red-600 hover:underline">FPS Calculator</a></li>
             ${hiddenCalcHubLinks}
             <li><a href="/blog" class="font-semibold text-slate-900 hover:text-red-600 hover:underline">Knowledge Hub &amp; Blog →</a></li>
           </ul>
@@ -918,6 +929,8 @@ export function renderPageHtml(pathname: string, canonicalDomain: string): {
             <li><a href="/terms-of-service" class="hover:text-slate-900 hover:underline">Terms of Service</a></li>
             <li><a href="/copyright-policy" class="hover:text-slate-900 hover:underline">Copyright &amp; DMCA</a></li>
             <li><a href="/disclaimer" class="hover:text-slate-900 hover:underline">Legal Disclaimer</a></li>
+            <li><a href="/sitemap.xml" class="hover:text-slate-900 hover:underline">XML Sitemap</a></li>
+            <li><a href="/llms.txt" class="hover:text-slate-900 hover:underline">LLMs Directory (/llms.txt)</a></li>
           </ul>
         </div>
       </div>
@@ -947,6 +960,7 @@ export function renderPageHtml(pathname: string, canonicalDomain: string): {
     <title>${escapeHtml(meta.title)}</title>
     <meta name="description" content="${escapeHtml(meta.description)}" />
     <link rel="canonical" href="${canonicalUrl}" />
+    <link rel="alternate" type="text/markdown" title="LLMs Directory" href="${canonicalDomain}/llms.txt" />
     <meta name="robots" content="${robotsContent}" />
     ${adsenseHeadTags}
 
@@ -1056,8 +1070,7 @@ function escapeHtml(str: string): string {
 }
 
 export function generateSitemapXml(baseUrl: string): string {
-  const isLocal = baseUrl.includes('localhost') || baseUrl.includes('127.0.0.1');
-  const cleanBase = isLocal ? baseUrl.replace(/\/+$/, '') : 'https://youtiktools.com';
+  const cleanBase = (baseUrl || 'https://youtiktools.com').trim().replace(/\/+$/, '') || 'https://youtiktools.com';
   const urls: string[] = [];
 
   for (const [path, info] of Object.entries(SEO_ROUTES)) {
@@ -1067,7 +1080,7 @@ export function generateSitemapXml(baseUrl: string): string {
     const loc = `${cleanBase}${path === '/' ? '' : path}`;
     urls.push(`  <url>
     <loc>${loc}</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>${info.changefreq}</changefreq>
     <priority>${info.priority}</priority>
   </url>`);
@@ -1090,8 +1103,7 @@ ${urls.join('\n')}
 }
 
 export function generateRobotsTxt(baseUrl: string): string {
-  const isLocal = baseUrl.includes('localhost') || baseUrl.includes('127.0.0.1');
-  const cleanBase = isLocal ? baseUrl.replace(/\/+$/, '') : 'https://youtiktools.com';
+  const cleanBase = (baseUrl || 'https://youtiktools.com').trim().replace(/\/+$/, '') || 'https://youtiktools.com';
   const disallowLines = HIDE_SOCIAL_TOOLS_FOR_ADSENSE_REVIEW
     ? Array.from(HIDDEN_SOCIAL_TOOL_PATHS)
         .map((p) => `Disallow: ${p}`)
@@ -1099,6 +1111,10 @@ export function generateRobotsTxt(baseUrl: string): string {
     : '';
 
   return `User-agent: *
+Allow: /llm.txt
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /sitemap.xml
 ${disallowLines}Allow: /
 
 User-agent: Mediapartners-Google

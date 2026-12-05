@@ -163,24 +163,36 @@ export const YouTubePage: React.FC<YouTubePageProps> = ({
             <p className="text-xs text-slate-500">Extract audio, subtitles, or tags from this video:</p>
           </div>
           <div className="flex flex-wrap gap-2 text-xs font-semibold">
-            <button
-              onClick={() => onNavigate('/youtube-to-mp3')}
+            <a
+              href="/youtube-to-mp3"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('/youtube-to-mp3');
+              }}
               className="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-800 hover:border-slate-300 transition-colors cursor-pointer"
             >
               Convert to MP3 (320kbps)
-            </button>
-            <button
-              onClick={() => onNavigate('/video-captions-downloader')}
+            </a>
+            <a
+              href="/video-captions-downloader"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('/video-captions-downloader');
+              }}
               className="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-800 hover:border-slate-300 transition-colors cursor-pointer"
             >
               Get Subtitles (.SRT)
-            </button>
-            <button
-              onClick={() => onNavigate('/youtube-tags-extractor')}
+            </a>
+            <a
+              href="/youtube-tags-extractor"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('/youtube-tags-extractor');
+              }}
               className="px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-800 hover:border-slate-300 transition-colors cursor-pointer"
             >
               Extract Video Tags
-            </button>
+            </a>
           </div>
         </div>
       </section>

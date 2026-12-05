@@ -11,9 +11,9 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
     <div className="space-y-8 max-w-4xl mx-auto px-4 py-6 sm:py-8 text-slate-700 text-xs sm:text-sm leading-relaxed">
       {/* Breadcrumb */}
       <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-slate-500 font-medium">
-        <button onClick={() => onNavigate('/')} className="hover:text-slate-900 hover:underline cursor-pointer">
+        <a href="/" onClick={(e) => { e.preventDefault(); onNavigate('/'); }} className="hover:text-slate-900 hover:underline cursor-pointer">
           Home
-        </button>
+        </a>
         <ChevronRight className="h-3 w-3 text-slate-400" />
         <span className="text-slate-900 font-semibold">About YouTikTools</span>
       </nav>
@@ -89,13 +89,13 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
         </p>
         <p>
           Our media utilities are designed solely for personal backups of your own uploads, Creative Commons educational materials, accessibility captioning, and authorized creator workflows. Need help or want to report a bug? Visit our{' '}
-          <button type="button" onClick={() => onNavigate('/contact')} className="text-red-600 font-semibold hover:underline cursor-pointer">
+          <a href="/contact" onClick={(e) => { e.preventDefault(); onNavigate('/contact'); }} className="text-red-600 font-semibold hover:underline cursor-pointer">
             Contact &amp; Support page
-          </button>
+          </a>
           {' '}or explore our{' '}
-          <button type="button" onClick={() => onNavigate('/blog')} className="text-red-600 font-semibold hover:underline cursor-pointer">
+          <a href="/blog" onClick={(e) => { e.preventDefault(); onNavigate('/blog'); }} className="text-red-600 font-semibold hover:underline cursor-pointer">
             Knowledge Hub
-          </button>.
+          </a>.
         </p>
       </section>
     </div>

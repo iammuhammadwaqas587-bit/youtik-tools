@@ -1659,15 +1659,19 @@ export default function App() {
           <div className={`grid grid-cols-1 sm:grid-cols-2 ${HIDE_SOCIAL_TOOLS_FOR_ADSENSE_REVIEW ? 'md:grid-cols-4' : 'md:grid-cols-5'} gap-8 mb-10`}>
             {/* Col 1: Brand & Identity */}
             <div className="space-y-3 sm:col-span-2 md:col-span-1">
-              <div 
-                onClick={() => navigate('/')}
+              <a
+                href="/"
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigate('/');
+                }}
                 className="flex items-center gap-2 cursor-pointer select-none group inline-flex"
               >
                 <CombinedLogo size={32} />
                 <span className="text-base font-extrabold tracking-tight text-slate-900">
                   YouTik<span className="text-red-600 font-bold">Tools</span>
                 </span>
-              </div>
+              </a>
               <p className="text-xs text-slate-600 leading-relaxed font-normal">
                 {HIDE_SOCIAL_TOOLS_FOR_ADSENSE_REVIEW
                   ? 'Browser-first utility hub featuring Islamic & Pakistan calculators, university GPA & property tools, and private QR, OCR & image converters.'
@@ -1760,6 +1764,26 @@ export default function App() {
                 <li>
                   <a href="/image-converter" onClick={(e) => { e.preventDefault(); navigate('/image-converter'); }} className="text-slate-600 hover:text-red-600 hover:underline cursor-pointer block">
                     Image Format Converter
+                  </a>
+                </li>
+                <li>
+                  <a href="/png-to-jpg" onClick={(e) => { e.preventDefault(); navigate('/png-to-jpg'); }} className="text-slate-600 hover:text-red-600 hover:underline cursor-pointer block">
+                    PNG to JPG Converter
+                  </a>
+                </li>
+                <li>
+                  <a href="/webp-to-png" onClick={(e) => { e.preventDefault(); navigate('/webp-to-png'); }} className="text-slate-600 hover:text-red-600 hover:underline cursor-pointer block">
+                    WebP to PNG Converter
+                  </a>
+                </li>
+                <li>
+                  <a href="/heic-to-jpg" onClick={(e) => { e.preventDefault(); navigate('/heic-to-jpg'); }} className="text-slate-600 hover:text-red-600 hover:underline cursor-pointer block">
+                    HEIC to JPG Converter
+                  </a>
+                </li>
+                <li>
+                  <a href="/jpg-to-webp" onClick={(e) => { e.preventDefault(); navigate('/jpg-to-webp'); }} className="text-slate-600 hover:text-red-600 hover:underline cursor-pointer block">
+                    JPG to WebP Converter
                   </a>
                 </li>
                 <li>
@@ -1995,6 +2019,16 @@ export default function App() {
                     Legal Disclaimer
                   </a>
                 </li>
+                <li>
+                  <a href="/sitemap.xml" className="text-slate-600 hover:text-slate-900 hover:underline cursor-pointer block">
+                    XML Sitemap
+                  </a>
+                </li>
+                <li>
+                  <a href="/llms.txt" className="text-slate-600 hover:text-slate-900 hover:underline cursor-pointer block">
+                    LLMs Directory (/llms.txt)
+                  </a>
+                </li>
               </ul>
             </div>
           </div>
@@ -2005,17 +2039,19 @@ export default function App() {
             </div>
 
             <div className="flex flex-wrap items-center gap-3 sm:gap-4 text-slate-500">
-              <button onClick={() => navigate('/about')} className="hover:text-slate-800 cursor-pointer">About</button>
+              <a href="/about" onClick={(e) => { e.preventDefault(); navigate('/about'); }} className="hover:text-slate-800 cursor-pointer">About</a>
               <span>·</span>
-              <button onClick={() => navigate('/contact')} className="hover:text-slate-800 cursor-pointer">Contact</button>
+              <a href="/contact" onClick={(e) => { e.preventDefault(); navigate('/contact'); }} className="hover:text-slate-800 cursor-pointer">Contact</a>
               <span>·</span>
-              <button onClick={() => navigate('/privacy-policy')} className="hover:text-slate-800 cursor-pointer">Privacy</button>
+              <a href="/privacy-policy" onClick={(e) => { e.preventDefault(); navigate('/privacy-policy'); }} className="hover:text-slate-800 cursor-pointer">Privacy</a>
               <span>·</span>
-              <button onClick={() => navigate('/terms-of-service')} className="hover:text-slate-800 cursor-pointer">Terms</button>
+              <a href="/terms-of-service" onClick={(e) => { e.preventDefault(); navigate('/terms-of-service'); }} className="hover:text-slate-800 cursor-pointer">Terms</a>
               <span>·</span>
-              <button onClick={() => navigate('/copyright-policy')} className="hover:text-slate-800 cursor-pointer">DMCA</button>
+              <a href="/copyright-policy" onClick={(e) => { e.preventDefault(); navigate('/copyright-policy'); }} className="hover:text-slate-800 cursor-pointer">DMCA</a>
               <span>·</span>
-              <button onClick={() => navigate('/disclaimer')} className="hover:text-slate-800 cursor-pointer">Disclaimer</button>
+              <a href="/disclaimer" onClick={(e) => { e.preventDefault(); navigate('/disclaimer'); }} className="hover:text-slate-800 cursor-pointer">Disclaimer</a>
+              <span>·</span>
+              <a href="/llms.txt" className="hover:text-slate-800 cursor-pointer">llms.txt</a>
             </div>
           </div>
         </div>
